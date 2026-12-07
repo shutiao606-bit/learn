@@ -113,6 +113,10 @@
   <span>随机抽一道题，出声说 60 秒；说不清就是还没懂</span>
 </a>
 
+<a class="nav-card" href="exam.html">
+  <strong>周考 · 过了才进下一周</strong>
+  <span>必会全对 + 总分 ≥ 80% 才算通过；没通过就重考</span>
+</a>
 <a class="nav-card" href="quiz.html">
   <strong>选择填空</strong>
   <span>18 道概念题，点一下就能答，交卷立刻出分并逐题讲解</span>
@@ -126,6 +130,12 @@
 <a class="nav-card" href="report.html">
   <strong>学习周报</strong>
   <span>每周日更新：你写对了什么、哪里还含糊、和上周比变了什么</span>
+</a>
+
+<h2>下一周</h2>
+<a class="nav-card" id="w2-card" href="exam.html">
+  <strong id="w2-title">第 2 周 · 程序怎么跑起来 🔒</strong>
+  <span id="w2-sub">先过第 1 周周考，才能解锁</span>
 </a>
 
 <h2>卡住的时候</h2>
@@ -204,6 +214,20 @@
 
 <script src="config.js"></script>
 <script src="net.js"></script>
+<script>
+(function () {
+  var t = document.getElementById('w2-title');
+  var sub = document.getElementById('w2-sub');
+  if (!t) return;
+  var rec = null;
+  try { rec = JSON.parse(localStorage.getItem('exam_w1') || 'null'); } catch (e) {}
+  if (rec && rec.pass) {
+    t.textContent = '第 2 周 · 程序怎么跑起来 ✅ 已解锁';
+    sub.textContent = '周考已过，等这一周内容上线';
+  }
+})();
+</script>
+
 <script src="nav.js"></script>
 </body>
 </html>
