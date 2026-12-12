@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
+<title>摸底诊断</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html">← 主页</a>
+  <span class="where">摸底诊断</span>
+</header>
+
+<h1>摸底诊断</h1>
+<p class="sub">24 题 ｜ 不判及格，只定位从哪开始</p>
+
+<div class="card">
+  <p><strong>这不是考试，是体检。</strong>分数低不等于你不行——它只是告诉你<strong>先补哪块最划算</strong>。</p>
+  <p class="hint">全部单选题，不确定就凭感觉选，别查资料。猜的总比对的不真实有用。</p>
+</div>
+
+<div class="qz-bar">
+  <span id="progress">0 / 0</span>
+  <button type="button" id="submit">交卷</button>
+</div>
+
+<div id="list"></div>
+
+<div class="card" id="result" style="display:none">
+  <p id="verdict" style="font-size:1.1em;font-weight:700"></p>
+  <p id="score-line"></p>
+</div>
+
+<div id="areas" style="display:none"></div>
+<div id="advice" style="display:none"></div>
+<div id="why" style="display:none"></div>
+
+<div class="btn-row" id="send-row" style="display:none">
+  <button type="button" id="send">提交给老师看</button>
+</div>
+
+<p class="foot">知道自己不知道，比假装会用有用</p>
+
+<script src="assessbank.js"></script>
+<script src="config.js"></script>
+<script src="net.js"></script>
+<script src="nav.js"></script>
+<script>
+(function () {
+  var B = window.ASSESS;
+  if (!B) return;
+  var list = document.getElementById('list');
+  var state = {};
+  var submitted = false;
+
+  function updateProgress() {
+    var done = B.questions.filter(function (q) { return state[q.q] !== undefined; }).length;
+    document.getElementById('progress').textContent = done + ' / ' + B.questions.length;
+  }
+
+  function render() {
+    list.innerHTML = '';
+    var lastArea = '';
+    B.questions.forEach(function (item, i) {
+      if (item.area !== lastArea) {
+        lastArea = item.area;
+        var area = B.areas.filter(function (a) { return a.key === item.area; })[0];
+        var h = document.createElement('h2');
+        h.textContent = area.name;
+        var sub = document.createElement('p');
+        sub.className = 'hint';
+        sub.textContent = area.job;
+        list.appendChild(h);
+        list.appendChild(sub);
+      }
+
+      var wrap = document.createElement('div');
+      wrap.className = 'qz';
+      var head = document.createElement('p');
+      head.className = 'qz-head';
+      head.innerHTML = '<span class="qz-n">' + (i + 1) + '.</span> ';
+      head.appendChild(document.createTextNode(item.q));
+      wrap.appendChild(head);
+
+      var box = document.createElement('div');
+      box.className = 'qz-opts';
+      item.options.forEach(function (opt, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'qz-opt';
+        b.textContent = String.fromCharCode(65 + idx) + '. ' + opt;
+        b.addEventListener('click', function () {
+          if (submitted) return;
+          state[item.q] = idx;
+          Array.prototype.forEach.call(box.children, function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          updateProgress();
+        });
+        box.appendChild(b);
+      });
+      wrap.appendChild(box);
+      list.appendChild(wrap);
+    });
+    updateProgress();
+  }
+
+  function grade() {
+    submitted = true;
+    var total = B.questions.length;
+    var right = 0;
+    var per = {};
+
+    B.areas.forEach(function (a) { per[a.key] = { right: 0, total: 0 }; });
+
+    Array.prototype.forEach.call(list.querySelectorAll('.qz'), function (q, i) {
+      var item = B.questions[i];
+      var ok = state[item.q] === item.answer;
+      if (ok) right++;
+      per[item.area].total++;
+      if (ok) per[item.area].right++;
+
+      q.classList.add(ok ? 'right' : 'wrong');
+      Array.prototype.forEach.call(q.querySelectorAll('.qz-opt'), function (b, idx) {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('ans');
+      });
+    });
+
+    var pct = Math.round(right / total * 100);
+    var band;
+    if (pct >= 80) band = '你比自评好很多——可以直接上项目，边做边补。';
+    else if (pct >= 55) band = '基础是能用的，短板集中，按下面的顺序补就行。';
+    else if (pct >= 30) band = '正常起点。0 基础第一年就是这个分数，不用慌。';
+    else band = '起点偏低，但这不是问题——问题是不知道从哪开始，下面给你顺序。';
+
+    document.getElementById('result').style.display = '';
+    document.getElementById('verdict').textContent = '总分 ' + right + ' / ' + total + '（' + pct + '%）';
+    document.getElementById('score-line').textContent = band;
+
+    // 维度柱状
+    var areasBox = document.getElementById('areas');
+    areasBox.style.display = '';
+    areasBox.innerHTML = '<h2>分维度</h2><div class="card" id="bars"></div>';
+    var bars = document.getElementById('bars');
+    var rows = B.areas.map(function (a) {
+      var p = per[a.key];
+      var r = p.total ? Math.round(p.right / p.total * 100) : 0;
+      return { name: a.name, r: r, right: p.right, total: p.total };
+    }).sort(function (x, y) { return y.r - x.r; });
+
+    rows.forEach(function (x) {
+      var div = document.createElement('div');
+      div.className = 'bar-row';
+      div.innerHTML = '<span class="bar-name"></span>' +
+        '<span class="bar-track"><span class="bar-fill" style="width:' + x.r + '%"></span></span>' +
+        '<span class="bar-num">' + x.right + '/' + x.total + '</span>';
+      div.querySelector('.bar-name').textContent = x.name;
+      bars.appendChild(div);
+    });
+
+    // 建议：最弱两块排前面
+    var weakest = rows.slice().reverse().slice(0, 2);
+    var advice = document.getElementById('advice');
+    advice.style.display = '';
+    advice.innerHTML = '<h2>接下来先补这两块</h2>';
+    weakest.forEach(function (w) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = '<p><strong></strong></p><p></p>';
+      card.children[0].children[0].textContent = w.name + '（' + w.right + '/' + w.total + '）';
+      card.children[1].textContent = {
+        pc: '先别学新东西。把"绝对/相对路径、进程、端口、退出码"这四件事在电脑上各摸一遍，一周就够。',
+        py: '从"变量、列表、字典、循环、函数"五个点开始，用 Python 写小脚本练，不要看教程视频，直接写。',
+        lnx: '先用 WSL 把 cd / ls / pwd / cat 用到不假思索，再碰 ROS2。ROS2 是建在 Linux 上的。',
+        math: '先补两样：复杂度的直觉（什么会变慢）+ 矩阵乘法。这两样够你读大部分论文的图。',
+        ai: '先搞清三件事：训练/测试为什么分开、什么是过拟合、微调是什么。这三个词每天都会遇到。',
+        drn: 'PX4、SITL、Gazebo 这三个词先建立印象，等基础补齐了再用最小仿真串起来。'
+      }[w.name === '电脑与终端' ? 'pc' : w.name === '编程基础' ? 'py' : w.name === 'Linux / ROS2' ? 'lnx' :
+        w.name === '数学与算法' ? 'math' : w.name === 'AI 概念' ? 'ai' : 'drn'];
+      advice.appendChild(card);
+    });
+
+    // 逐题讲解
+    var whyBox = document.getElementById('why');
+    whyBox.style.display = '';
+    whyBox.innerHTML = '<h2>逐题讲解</h2>';
+    B.questions.forEach(function (item, i) {
+      var ok = state[item.q] === item.answer;
+      var card = document.createElement('div');
+      card.className = 'card qz-why' + (ok ? ' ok' : '');
+      card.innerHTML = '<p><strong></strong></p><p class="qz-why-q"></p><p></p>';
+      card.children[0].children[0].textContent = (ok ? '✅ ' : '❌ ') + (i + 1) + '. ' + item.q;
+      card.querySelector('.qz-why-q').textContent = '正确答案：' +
+        String.fromCharCode(65 + item.answer) + '. ' + item.options[item.answer];
+      card.lastChild.textContent = item.why;
+      whyBox.appendChild(card);
+    });
+
+    document.getElementById('send-row').style.display = '';
+
+    try {
+      localStorage.setItem('assess_last', JSON.stringify({
+        t: new Date().toISOString(), right: right, total: total, per: per
+      }));
+    } catch (e) {}
+
+    document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.getElementById('submit').addEventListener('click', grade);
+
+  document.getElementById('send').addEventListener('click', function () {
+    var Net = window.Net;
+    if (!Net || !Net.configured()) { alert('云端没配置'); return; }
+    var lines = B.areas.map(function (a) {
+      var qs = B.questions.filter(function (q) { return q.area === a.key; });
+      var r = qs.filter(function (q) { return state[q.q] === q.answer; }).length;
+      var wrong = qs.filter(function (q) { return state[q.q] !== q.answer; })
+                    .map(function (q) { return '    ✗ ' + q.q; }).join('\n');
+      return a.name + '：' + r + '/' + qs.length + (wrong ? '\n' + wrong : '');
+    }).join('\n');
+    var payload = {
+      card: '🧪摸底诊断',
+      week: (window.SB && window.SB.week) || '',
+      body: '【摸底诊断】' + document.getElementById('verdict').textContent + '\n\n' + lines,
+      ua: navigator.userAgent.slice(0, 200)
+    };
+    var id = Net.outbox.push(payload, '');
+    this.textContent = '提交中…';
+    Net.send({ body: JSON.stringify(payload) }, 3).then(function (r) {
+      document.getElementById('send').textContent = Net.isOk(r.status) ? '已提交 ✓' : '失败，再点一次';
+      if (Net.isOk(r.status)) Net.outbox.remove(id);
+    }).catch(function () {
+      document.getElementById('send').textContent = '没连上，已存本机';
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1238,3 +1238,29 @@ button.secondary {
 .qz-why { font-size: .95em; }
 .qz-why.ok { border-left: 3px solid #2f9e44; }
 .qz-why p { margin: 0 0 4px; }
+
+/* ---------- 摸底诊断：维度条 ---------- */
+.bar-row {
+  display: grid;
+  grid-template-columns: 6.5em 1fr 3.2em;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+  font-size: .93em;
+}
+.bar-name { color: var(--fg); }
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #7c5cff);
+  transition: width .5s ease;
+}
+.bar-num { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.qz-why-q { margin: 0 0 4px; font-size: .93em; color: #2f9e44; }
