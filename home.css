@@ -147,3 +147,23 @@ body:has(#sheet[open]){overflow:hidden}
 }
 @media(max-width:368px){.mast .brand svg,.mast .brand img{display:none}.mast .brand{font-size:16px}.mast nav a{padding:10px 5px}}
 @media(max-width:340px){.mast nav a{font-size:13px;padding:11px 4px}}
+
+.miniLab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.miniLab a{position:relative;display:flex;align-items:center;gap:18px;border-radius:18px;padding:18px 22px;background:#dff1e8;color:#14463e;transition:transform .2s ease}
+.miniLab a+a{background:#e8edfb;color:#253964}
+.miniLab a:hover{transform:translateY(-2px)}
+.miniLab svg{width:77px;flex:none}
+.miniLab i{position:absolute;right:19px;top:14px;font-size:18px;font-style:normal}
+.home .miniLab small,.miniLab span{color:inherit;font-size:13px;opacity:.86}
+.miniLab b{display:block;font-size:20px;margin:3px 0}
+@media(prefers-color-scheme:dark){.miniLab a{background:#1d423b;color:#c5f5df}.miniLab a+a{background:#293956;color:#e0e9ff}}
+@media(max-width:780px){
+ .miniLab{gap:10px;margin:12px 0}
+ .miniLab a{padding:13px;display:block;border-radius:15px}
+ .miniLab svg{width:48px;display:block;margin-bottom:4px}
+ .miniLab i{right:12px;top:10px;font-size:15px}
+ .home .miniLab small{position:absolute;left:68px;top:32px;font-size:12px}
+ .miniLab b{font-size:16px;margin:0}
+ .miniLab span{font-size:12px;display:block;margin-top:2px}
+}
+@media(max-width:365px){.miniLab a{padding:10px}.home .miniLab small{left:59px;top:29px}.miniLab i{display:none}.miniLab b{font-size:15px}}

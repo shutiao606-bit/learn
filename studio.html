@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="lessons.css">
 </head>
 <body class="home studio">
 <header class="mast"><div class="shell">
@@ -19,7 +20,56 @@
 <section id="lab">
 <div class="intro"><div class="season">实验室　/　模拟练习</div><h1>边试边看，理解每一步</h1>
 <p>操作只在页面内模拟，不会改动电脑文件，也不计入实操验收。</p></div>
-<div class="switch"><a href="#lab">目录探索</a><a href="#trace">代码慢放</a></div>
+<div class="switch"><a href="#paths">路径动画</a><a href="#lab">目录探索</a><a href="#trace">代码慢放</a><a href="#verify">AI 核验</a></div>
+<article id="paths" hidden>
+<div class="layout">
+<section class="block">
+<div class="line"><h2>同一份文件，两种路径</h2><span class="tag" id="pathCount"></span></div>
+<p class="note">在 Windows 的 Linux 子系统（WSL）中，访问同一份实验记录时，文件地址会怎么写？这里采用默认挂载位置。</p>
+<div id="drives" role="group" aria-label="选择样例"></div>
+<div class="pathboard">
+<div class="pathlabel"><span>Windows</span><span>原路径</span></div>
+<div id="sourcePath" class="tokens"></div>
+<div id="linkway" aria-hidden="true"><span>↓</span></div>
+<div class="pathlabel"><span>WSL</span><span>对应路径</span></div>
+<div id="targetPath" class="tokens"></div>
+</div>
+<p id="stepNote" aria-live="polite"></p>
+<div class="controls" id="playback" hidden>
+<button id="backPart" class="soft">上一步</button>
+<button id="playParts" class="soft">播放</button>
+<button id="nextPart" class="solid">下一步</button>
+</div>
+</section>
+<section class="block" id="guessBox">
+<div class="line"><h2 id="guessTitle">先猜路径的开头</h2><button id="restartPath" class="text">重来</button></div>
+<div id="guesses" class="picks"></div>
+<div id="guessResult" role="status"></div>
+<div id="practiceLinks" hidden>
+<small>完整路径</small><code id="fullPath"></code>
+<a class="back" href="#lab">去模拟终端试一试 →</a>
+</div>
+<details><summary>为什么要练这个？</summary><p>以后你可能在 Windows 保存相机图片，再用 WSL 中的 Python 读取。写错开头，即使图片还在，程序也可能找不到它。</p>
+<a href="w1d.html">回顾路径课</a> · <a href="https://learn.microsoft.com/zh-cn/windows/wsl/filesystems" target="_blank" rel="noopener noreferrer">核对微软示例 ↗</a></details>
+</section></div>
+</article>
+<article id="verify" hidden>
+<div class="layout">
+<section class="block case">
+<div class="line"><h2 id="caseTitle"></h2><span class="tag" id="caseCount"></span></div>
+<div id="dots" aria-hidden="true"></div>
+<p class="note">你能观察到的现象</p><p id="observed"></p>
+<div class="quote"><b>AI 模拟回答</b><p id="claim"></p></div>
+<small>这是预设案例，不会向外部模型发送内容。</small>
+</section>
+<section class="block">
+<h2 id="askTitle" tabindex="-1">你会怎样判断？</h2>
+<div id="verdicts" class="picks"></div>
+<div id="rationale" aria-live="polite"></div>
+<div class="controls" id="judgeControls" hidden><button class="soft" id="againCase">重试</button><button class="solid" id="nextCase">下一题 →</button></div>
+</section>
+</div>
+</article>
 <article id="terminal">
 <div class="layout">
 <div class="block map">
@@ -85,5 +135,5 @@
 </section>
 <footer>飞行笔记　/　<a href="index.html">返回学习主页</a></footer>
 </main>
-<script src="quizbank.js"></script><script src="practice.js"></script><script src="studio.js"></script>
+<script src="quizbank.js"></script><script src="practice.js"></script><script src="studio.js"></script><script src="lessons.js"></script>
 </body></html>

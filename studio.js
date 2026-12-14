@@ -17,12 +17,15 @@
     const growth=['growth','research','project','jobs'].includes(section);
     $('lab').hidden=growth;
     $('growth').hidden=!growth;
-    $('trace').hidden=section!=='trace';
-    $('terminal').hidden=!$('trace').hidden;
+    const active=['paths','trace','verify'].includes(section)?section:'lab';
+    for(const key of ['paths','trace','verify','lab']){
+      $(key==='lab'?'terminal':key).hidden=growth||active!==key;
+    }
+    document.querySelector('.bridge').hidden=['paths','verify'].includes(active);
     $('bridgeHint').textContent=section==='trace'?'恢复上机后，再观察一次小车运行日志。把预计停车时间和日志里的实际时间对照，想一想差异从哪里来。':'从另一个文件夹出发，找到自己的练习文件，并说明你怎么确认位置。考试期可以留到恢复上机后再做。';
     $('bridgeLink').hidden=section==='trace';
     document.querySelectorAll('.mast a,.switch a').forEach(a=>{
-      const on=a.hash===(growth?'#growth':a.closest('.switch')&&section==='trace'?'#trace':'#lab');
+      const on=a.hash===(growth?'#growth':a.closest('.switch')?'#'+active:'#lab');
       if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
     if(growth){select(['growth','research','project','jobs'].indexOf(section));footprints();}
@@ -160,6 +163,8 @@
     const quiz=read('exam_w1',null), self=read('flight.lab1',[]);
     const list=[
       ['热身',sessions.length+' 组',!!sessions.length],
+      ['路径动画',read('flight.paths',null)?'已体验':'待体验',!!read('flight.paths',null)],
+      ['AI 核验',read('flight.verify',null)?'已体验':'待体验',!!read('flight.verify',null)],
       ['目录探索',read('flight.explore',null)?'已体验':'待体验',!!read('flight.explore',null)],
       ['代码慢放',read('flight.trace',null)?'已体验':'待体验',!!read('flight.trace',null)],
       ['理论周考',quiz?.pass?'已通过':quiz?'待重考':'暂无记录',quiz?.pass],

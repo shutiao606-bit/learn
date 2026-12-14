@@ -1,0 +1,71 @@
+.studio #lab .switch a{padding-inline:2px}
+.studio #verify,.studio #paths,.studio #trace{scroll-margin-top:420px}
+#paths .layout,#verify .layout{align-items:start}
+#drives{display:flex;gap:8px;margin:14px 0}
+#drives button{flex:1;font-weight:650;color:var(--muted);border:1px solid var(--line)}
+#drives button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.pathboard{position:relative;padding:18px 16px;color:#ddf8ee;background:radial-gradient(circle at 100% 0,#215a56,transparent 64%),#102e30;border-radius:16px}
+.pathlabel{display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.035em;font-size:14px}
+.pathlabel span+span{font-size:12px;color:#a8cdc7;font-weight:400}
+.tokens{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-height:39px;margin-top:6px;font:600 16px/1.5 Consolas,monospace}
+.tokens span{padding:4px 5px;border-radius:6px}
+.tokens .now{color:#172f30;background:#ffd78f}
+#targetPath .now{color:#123b36;background:#97ebcf;animation:arrive .48s ease-out both}
+.tokens .unknown{color:#c4e5dd;border:1px dashed #81bfae;min-width:70px;text-align:center}
+#linkway{height:44px;display:flex;align-items:center;gap:12px;color:#aadaca;position:relative}
+#linkway:before,#linkway:after{content:"";flex:1;border-top:1px dashed #56857d}
+#linkway span{display:grid;place-items:center;background:#245952;width:30px;height:30px;border-radius:50%;font-size:19px}
+#linkway.playing span{animation:descend 2s infinite ease-in-out}
+@keyframes descend{0%,100%{transform:translateY(-5px)}60%{transform:translateY(5px)}}
+@keyframes arrive{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+.studio #stepNote{margin-top:14px;min-height:3em;font-size:15px}
+.studio #playback{margin-bottom:0}
+.studio #playback button{padding:0 5px}
+.studio .picks{display:grid;gap:10px;margin:14px 0}
+.studio .picks button{display:flex;text-align:left;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);line-height:1.55;color:var(--fg);height:auto;white-space:normal;opacity:1}
+.studio .picks button span{flex:0 0 32px;background:var(--card);border-radius:9px;font:600 15px/32px monospace;text-align:center}
+.studio .picks button b{font-weight:500}
+#guesses b{font-family:Consolas,monospace;font-size:17px}
+.studio .picks :is(button:not(:disabled):hover,.rightChoice){border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.studio .picks .wrongChoice{border:2px dashed #c7703e}
+.studio .picks .rightChoice:after{content:'✓';margin-left:auto}
+.studio .picks .wrongChoice:after{content:'×';margin-left:auto}
+#guessResult:not(:empty),.studio .quote,.studio .followup{border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);font-size:15px;padding:15px}
+#guessBox details{margin-top:18px}
+#guessBox summary{font-size:14px}
+#practiceLinks{margin-top:16px}
+#dots{display:flex;gap:6px;margin:5px 0 22px}
+#dots i{background:var(--line);flex:1;height:5px;border-radius:5px}
+#dots .on{background:var(--accent)}
+.studio .quote{margin:18px 0 12px;background:#173f40;color:#f1fcf6;font-size:17px}
+.studio .quote b{display:block;font-size:13px;color:#a9e9c7;margin-bottom:9px}
+#rationale{scroll-margin:80px 0 70px;font-size:15px}
+#rationale p{margin:6px 0 15px;line-height:1.7}
+#rationale .followup{border-left:3px solid var(--accent)}
+@media(min-width:781px){.studio #badges{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:780px){
+  .studio #lab .switch{gap:2px}
+  .studio #lab .switch a{font-size:14px;white-space:nowrap}
+  .studio #lab:has(#paths:not([hidden]),#verify:not([hidden])) .intro{display:none}
+  #paths .block,#verify .block{padding:14px}
+  .studio #paths .line,.studio #verify .line{margin:0}
+  .pathboard{padding:12px}
+  .tokens{font-size:15px}
+  #linkway{height:30px}
+  #linkway span{font-size:17px;width:24px;height:24px}
+  #drives{margin:10px 0}
+  .studio .picks button{padding:9px}
+  #dots{margin:10px 0}
+  .studio .quote{margin:12px 0;font-size:16px}
+  .studio #stepNote{font-size:14px;min-height:0;margin-top:10px}
+}
+@media(max-width:360px){.studio #lab .switch a{font-size:13px}.tokens span{padding:3px}.tokens{font-size:14px}}
+
+
+.studio .controls button.solid{background:#096453;color:white;font-weight:600}
+.studio .controls button.soft{background:var(--accent-soft);color:var(--accent-ink)}
+.studio .controls button:disabled{opacity:.5}
+.studio #practiceLinks code{display:block;overflow-wrap:anywhere;padding:10px 12px;margin:8px 0 14px;user-select:all}
+.studio #lab .picks button:disabled{cursor:default}
+.studio .picks .rightChoice:after,.studio .picks .wrongChoice:after{font-weight:700;font-size:18px}
+.studio #verdicts button b{flex:1}
