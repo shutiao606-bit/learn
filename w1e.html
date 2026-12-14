@@ -94,16 +94,16 @@
   <tr><th>报错</th><th>中文意思</th><th>问题出在</th></tr>
   <tr><td><code>command not found</code></td><td>找不到这个命令</td><td>命令名打错，或这个程序不在 PATH 里</td></tr>
   <tr><td><code>No such file or directory</code><br><code>找不到路径</code></td><td>找不到这个文件/目录</td><td><strong>路径写错了</strong>，或者你站的位置不对（相对路径）</td></tr>
-  <tr><td><code>Permission denied</code><br><code>拒绝访问</code></td><td>不让你干</td><td>权限不够，需要管理员</td></tr>
+  <tr><td><code>Permission denied</code><br><code>拒绝访问</code></td><td>不让你干</td><td>先核对哪个操作被拒绝。不要直接提升权限。</td></tr>
 </table>
 <div class="card">
-  <p>练的时候报错是<strong>好事</strong>。每次报错，你就知道该看哪一层：</p>
+  <p>先保留完整的原命令与关键输出。拿不准时，回到<a href="w1b.html#debugSteps">模拟排错练习</a>。</p>
   <p>命令找不到 → 去看 PATH<br>路径找不到 → 先去 <code>pwd</code> 看自己站哪，再用 <code>ls</code> 看目标在不在</p>
 </div>
 
 <h2>八、这一周的任务</h2>
 <div class="card">
-  <p><strong>规则：命令自己敲，不许复制粘贴。</strong>复制是练手指，不是练脑子。</p>
+  <p>可以查自己的笔记、文档和使用补全。自己选择步骤，并能说明如何确认结果。</p>
   <ol>
     <li>进到 <code>C:\Users\Student\学习</code>，确认 <code>进度.md</code> 在里面</li>
     <li>在 <code>学习</code> 里进到 <code>site</code>，列出里面有几个 <code>.html</code> 文件</li>

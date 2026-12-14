@@ -18,41 +18,32 @@
 <p class="sub">想现在讨论就复制问题去 ChatGPT，想留到以后就保留本机草稿。</p>
 
 <button type="button" class="tutor-start" data-tutor>整理问题，去问 ChatGPT</button>
-<h2>一、怎样描述卡住的地方</h2>
+<h2>一、从一条观察说起</h2>
 <div class="card">
-  <p>说清楚已经试过什么，老师就能从你卡住的地方讲起。</p>
-  <p>"老师，跑不起来"这句话，谁也帮不了你。而下面这种，一句话就能定位：</p>
-  <div class="analogy" style="margin-top:var(--s3)">
-    "我在 WSL 里 <code>cd ~/ros2_ws</code>，报 <code>No such file or directory</code>。<br>
-    我 <code>ls ~</code> 看到的是 <code>ros_ws</code>。<br>
-    我猜是工作空间名字记错了。"
-  </div>
-  <p><strong>所以这个框分四格</strong>：你在做什么 → 实际报什么 → 你猜什么 → 你想问什么。<br>
-  只填最后一格也可以。</p>
+  <p>先写一句想问的事。需要排错时，再补上能让别人看到同一现象的信息。</p>
+  <details><summary>看一个例子</summary>
+    <p>我在 Linux 终端里想进入 <code>demo</code> 文件夹。在当前目录输入 <code>cd demo</code> 后，提示没有这个目录。列出这里的文件，只看到 <code>Demo</code>。</p>
+    <p>我猜是大小写不一样。能否只改文件夹名的大小写再验证？</p>
+  </details>
 </div>
-
-<h2>二、提问</h2>
-
+<h2>二、整理问题</h2>
 <div class="answer-box">
-  <label>1. 我正在做什么？（一句话，哪张卡、哪一步）</label>
-  <textarea id="q_what" placeholder="在读 ⑤ 的第 3 步，终端里 cd 进 site 目录"></textarea>
+  <label for="q_what">1. 在哪个系统、什么位置，做了哪一步？</label>
+  <textarea id="q_what" placeholder="例如，在 Linux 终端的练习目录，输入了一条命令……"></textarea>
 </div>
-
 <div class="answer-box">
-  <label>2. 实际看到了什么？（只保留关键报错，先删掉账号和密钥）</label>
-  <textarea id="q_err" placeholder="屏幕上那几行字，原样贴过来"></textarea>
+  <label for="q_err">2. 预期看到什么，实际看到了什么？</label>
+  <textarea id="q_err" placeholder="我以为会……实际却……只贴必要的脱敏输出。"></textarea>
 </div>
-
 <div class="answer-box">
-  <label>3. 我自己猜是为什么？（猜错也没关系，猜了才有得对）</label>
-  <textarea id="q_guess" placeholder="我猜可能是……"></textarea>
+  <label for="q_guess">3. 我猜是什么原因？已经验证了什么？</label>
+  <textarea id="q_guess" placeholder="试过只改一个条件吗？不确定可以留空。"></textarea>
 </div>
-
 <div class="answer-box">
-  <label>4. 我到底想问什么？（一句话）</label>
-  <textarea id="q_ask" placeholder="是不是……？/ 为什么……？/ 下一步该看哪儿？"></textarea>
+  <label for="q_ask">4. 我想请对方帮我判断什么？</label>
+  <textarea id="q_ask" placeholder="只填这一格也可以。"></textarea>
 </div>
-
+<p class="hint">发之前检查一下。别人能看懂你做了什么吗？请删去个人路径、账号、密钥和无关日志。</p>
 <div>
   <button class="tutor-start" type="button" id="tutor-form">用这四格问 ChatGPT</button>
 <p class="hint">点击后先预览。下方的云端留言是单独的功能。</p>

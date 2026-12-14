@@ -6,6 +6,7 @@
 <title>第 1 周 · ②A 一条命令怎么跑起来</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="checkpoints.css">
 </head>
 <body>
 
@@ -25,14 +26,14 @@
 
 <h2>一、为什么必须先懂这个</h2>
 <div class="card">
-  <p>因为你迟早会撞上这三句话，而它们对应的是<strong>完全不同的三个原因</strong>：</p>
+  <p>看到报错，先找两条线索。是谁在说话？它刚才想做什么？下面用 Linux 的命令解释器 Bash 作示例。它负责读懂你输入的命令、查找程序并尝试启动。</p>
   <table>
-    <tr><th>屏幕上的字</th><th>真正的原因</th></tr>
-    <tr><td><code>command not found</code></td><td>系统里<strong>没有这个程序</strong>，或者它不在搜索清单里</td></tr>
-    <tr><td><code>No such file or directory</code></td><td>程序<strong>找到了</strong>，但它要打开的那个文件不存在</td></tr>
-    <tr><td><code>Permission denied</code></td><td>程序和文件都在，但你<strong>没有权限</strong>动它</td></tr>
+    <tr><th>看到的片段</th><th>能说明什么</th></tr>
+    <tr><td><code>command not found</code></td><td>命令解释器没有找到这条命令。先核对名字。</td></tr>
+    <tr><td><code>No such file or directory</code></td><td>某个路径没有找到。需要看前文才能知道在找什么。</td></tr>
+    <tr><td><code>Permission denied</code></td><td>某个操作被拒绝。启动程序、访问目录和读文件时都有可能出现。</td></tr>
   </table>
-  <p>不懂这三个角色，你看到第一句只会想"是不是没装"。懂了，你第一反应是<strong>"它连程序都没找到，跟文件没关系"</strong>。</p>
+  <p>像听到一句“打不开”。先问清楚打不开的是程序，还是程序要读的文件。</p>
 </div>
 
 <h2>二、三个角色</h2>
@@ -66,61 +67,39 @@
   <strong>关键：</strong>如果单子上写的菜后厨没有，服务生当场就会告诉你"没有这道菜"（<code>command not found</code>），<strong>根本不会有厨师动手</strong>。
 </div>
 
-<h2>三、四步，一步不错</h2>
+<h2>三、沿着一条命令走四步</h2>
+<p>以在终端输入 <code>python3 demo.py</code> 为例。目标程序是 Python，脚本是它要读的文件。这里说的是外部程序，像 <code>cd</code> 这样的内置命令可以直接由命令解释器执行。</p>
 <div class="flow">
-  <div class="flow-step" style="--d:0s"><b>① 终端 · 取号机</b><span>收下你敲的一整行字。它自己一个字都不懂</span></div>
-  <div class="flow-arrow">这一行字 ↓</div>
-  <div class="flow-step" style="--d:1.5s"><b>② shell · 服务生</b><span>拆成几个词，拿第一个词去找程序</span></div>
-  <div class="flow-arrow">找到程序，把它启动 ↓</div>
-  <div class="flow-step" style="--d:3s"><b>③ 程序 · 厨师</b><span>真正干活的那个。跑起来就是一个进程</span></div>
-  <div class="flow-arrow">结果写回屏幕 ↓</div>
-  <div class="flow-step dim" style="--d:4.5s"><b>屏幕</b><span>你看到的那一屏字</span></div>
-</div>
-<p class="figcap">这张图每 6 秒从上往下亮一遍：亮到哪一步，就是哪一步在干活。</p>
-
-<div class="card">
-  <ol>
-    <li><strong>回车</strong> —— 终端把这一整行字交给 shell</li>
-    <li><strong>shell 拆词并找程序</strong> —— 第一个词当作"程序名"，去找它（<em>去哪找，是下一张的内容</em>）</li>
-    <li><strong>启动</strong> —— 找到了，就开一个新进程，把后面那些词一起交给它</li>
-    <li><strong>运行并回话</strong> —— 进程干活，结果写到屏幕，进程结束</li>
-  </ol>
-  <p><strong>记住第 2 步：</strong>只有第 2 步会失败得这么早。它一失败，第 3、4 步压根不会发生。</p>
-</div>
-
-<h2>四、报错断在哪——这是这张卡的全部意义</h2>
-<div class="card">
-  <table>
-    <tr><th>报错</th><th>断在第几步</th><th>说明什么</th></tr>
-    <tr><td><code>command not found</code></td><td><strong>第 2 步</strong></td><td>shell 没找到这个程序，厨师没上岗</td></tr>
-    <tr><td><code>No such file or directory</code></td><td><strong>第 4 步</strong></td><td>厨师上岗了，但它要开的文件不在</td></tr>
-    <tr><td><code>Permission denied</code></td><td><strong>第 4 步</strong></td><td>厨师上岗了，文件也在，但不让动</td></tr>
-  </table>
-  <p><strong>所以判断方法很简单：</strong>报错里出现的是<strong>"命令"</strong>这个词 → 第 2 步；出现的是<strong>文件路径</strong> → 第 4 步。</p>
-</div>
-
-<div class="analogy">
-  <strong>一句话记住：</strong>报错说的是"命令"，找的是<strong>服务生</strong>的麻烦；报错说的是"文件"，找的是<strong>厨师</strong>的麻烦。
-</div>
-
-<div class="flow flow-err">
-  <div class="flow-step"><b>① 终端</b><span>收下这行字</span></div>
+  <div class="flow-step"><b>① 输入</b><span>终端把这一行交给命令解释器。</span></div>
   <div class="flow-arrow">↓</div>
-  <div class="flow-step"><b>② shell 找程序</b><span>没找到 → 断在这里</span><span class="flow-x">command not found</span></div>
-  <div class="flow-arrow">↓ 找到了，启动</div>
-  <div class="flow-step"><b>③ 程序跑起来</b><span>要开的文件不在 / 不让动 → 断在这里</span><span class="flow-x">file / permission</span></div>
+  <div class="flow-step"><b>② 找程序</b><span>命令解释器查找 python3。</span></div>
+  <div class="flow-arrow">↓</div>
+  <div class="flow-step"><b>③ 尝试启动</b><span>系统尝试启动 Python。找到程序后仍可能启动失败。</span></div>
+  <div class="flow-arrow">↓</div>
+  <div class="flow-step"><b>④ 运行</b><span>Python 打开 demo.py，尝试执行里面的代码。</span></div>
 </div>
-<p class="figcap">红标就是报错的位置。看它断在第几层，就知道该查什么。</p>
 
-<h2>五、以后在无人机里怎么用</h2>
+<h2 id="locate">四、同样的报错，停在同一步吗？</h2>
+<div class="card">
+  <p>比如运行一个读记录的程序。屏幕先出现了程序自己打印的“准备读取记录”，再出现 <code>Permission denied</code>。有了第一行，你就知道它已经启动了。</p>
+  <p>如果只剩最后两个英文单词，先保留判断。找原命令、报错开头和前一行，再定位。</p>
+</div>
+<p class="hint">下面的 $ 代表终端在等输入，./ 表示从当前目录找。工作目录就是程序此刻所在的文件夹。</p>
+<section id="debugSteps" aria-label="模拟排错练习"></section>
+<details><summary>依据与适用范围</summary>
+<p>示例使用固定的 Linux 目录，Python 运行时不切换工作目录。相对路径从当时的工作目录开始找。这里没有读取你电脑里的文件。</p>
+<p><a href="https://man7.org/linux/man-pages/man2/execve.2.html">Linux 启动程序</a> · <a href="https://man7.org/linux/man-pages/man2/open.2.html">打开文件</a> · <a href="https://docs.python.org/3/builtins/functions.html#open">Python 文件路径</a></p>
+</details>
+
+<h2 id="caseEnd">五、在仿真项目中怎么用</h2>
 <div class="card">
   <table>
     <tr><th>以后你会打出来的字</th><th>对应这张卡的哪一步</th></tr>
     <tr><td><code>ros2 launch px4 ...</code> 一次拉起十几个节点</td><td>第 2 步：找 <code>ros2</code> 这个程序</td></tr>
-    <tr><td><code>ros2: command not found</code></td><td>第 2 步断了 —— 十有八九是没 <code>source</code> 环境（②B 讲）</td></tr>
-    <tr><td><code>Error: file not found: model.sdf</code></td><td>第 4 步断了 —— Gazebo 跑起来了，但模型文件路径不对</td></tr>
+    <tr><td><code>ros2: command not found</code></td><td>第 2 步未找到命令。先核对命令名和当前环境。</td></tr>
+    <tr><td><code>Error: file not found: model.sdf</code></td><td>若确认是已启动的仿真程序在报错，再查第 4 步的模型路径和文件。</td></tr>
   </table>
-  <p><strong>为什么这跟你有关：</strong>以后你在仿真里调半天，一半时间会花在这两类报错上。能一眼分出"是找不到程序"还是"是找不到文件"，排查时间能从半小时降到两分钟。</p>
+  <p>先定位停止的位置，再决定要检查哪一件事。一次只改一个条件。</p>
 </div>
 
 <h2>六、自测（先自己想，再点开）</h2>
@@ -136,8 +115,8 @@
 </details>
 
 <details>
-  <summary>3. 为什么"报错说的是命令还是文件"，能帮你判断断在哪？</summary>
-  <p>因为这两句话是不同角色喊出来的：第 2 步是 shell 在喊"没有这个命令"，第 4 步是程序在喊"没有这个文件"。</p>
+  <summary>3. 为什么要保留报错的前一行？</summary>
+  <p>它可能说明哪个程序已经在运行。没有这条线索时，直接说“目前还不能确定”也可以。</p>
 </details>
 
 <h2>七、答题区</h2>
@@ -149,8 +128,8 @@
 </div>
 
 <div class="answer-box">
-  <label><span class="lv lv-s">必会</span> Q2. 你敲了 <code>python3 实验.py</code>，屏幕回 <code>python3: command not found</code>。断在第几步？此刻有没有进程在跑？</label>
-  <textarea id="q2" placeholder="断在第…步，因为…；有没有进程…"></textarea>
+  <label><span class="lv lv-s">必会</span> Q2. 你敲了 <code>python3 实验.py</code>，屏幕回 <code>python3: command not found</code>。断在第几步？这次成功启动了目标 Python 程序吗？</label>
+  <textarea id="q2" placeholder="断在第…步，因为…；目标程序是否已启动…"></textarea>
 </div>
 
 <div class="answer-box">
@@ -246,6 +225,7 @@ function clearAll() {
 <script src="net.js"></script>
 <script src="submit.js"></script>
 
+<script src="checkpoints.js"></script>
 <script src="coach.js"></script>
 <script src="nav.js"></script>
 </body>

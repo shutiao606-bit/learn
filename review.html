@@ -79,6 +79,12 @@
     wrap.querySelector('.rv-q').appendChild(document.createTextNode(b.q));
     wrap.querySelector('.cmp-old').textContent = old || '（当时没写）';
 
+    if(['w1ba_q2','w1z_q2'].includes(b.key)){
+      const note=document.createElement('p');
+      note.className='hint';
+      note.textContent='这道题的问法已更新。对照时保留原来的思路，不按新问法重判旧答案。';
+      wrap.querySelector('.rv-q').after(note);
+    }
     var ta = wrap.querySelector('.rv-new');
     const oldPanel=wrap.querySelector('.cmp-old').parentNode;
     oldPanel.hidden=true;

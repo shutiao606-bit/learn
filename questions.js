@@ -98,7 +98,7 @@ window.BANK = [
   "title": "第 1 周 · ②A 一条命令怎么跑起来",
   "key": "w1ba_q2",
   "lv": "s",
-  "q": "Q2. 你敲了 python3 实验.py，屏幕回 python3: command not found。断在第几步？此刻有没有进程在跑？"
+  "q": "Q2. 你敲了 python3 实验.py，屏幕回 python3: command not found。断在第几步？这次成功启动了目标 Python 程序吗？"
  },
  {
   "file": "w1b.html",
@@ -341,7 +341,7 @@ window.BANK = [
   "title": "第 1 周 · 复盘与综合测验",
   "key": "w1z_q2",
   "lv": "s",
-  "q": "Q2. 你在终端敲 python 进度.md，报 No such file or directory。用\"四步\"分析：断在第几步？最可能的原因是什么？"
+  "q": "Q2. 你在终端敲 python 进度.md，报 No such file or directory。只凭这段能确定断在哪一步吗？还需要哪一条信息？"
  },
  {
   "file": "w1z.html",

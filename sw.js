@@ -1,11 +1,11 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-v6-guide';
+const CACHE = 'learn-v7-practice';
 
 const CORE = [
   './',
   './index.html',
-  './style.css', './home.css', './home.js', './coach.js', './ask.html', './flight.svg', './quizbank.js',
+  './style.css', './home.css', './home.js', './checkpoints.js', './checkpoints.css', './coach.js', './ask.html', './flight.svg', './quizbank.js',
   './quiz.html', './exam.html', './exambank.js', './submit.js',
   './w1a.html', './w1.html', './w1b.html', './w1b2.html', './w1c.html', './w1d.html', './w1e.html', './w1z.html',
   './lessons.js', './lessons.css', './nav.js', './practice.js', './studio.html', './studio.css', './studio.js', './icon.svg', './review.html', './papers.html',

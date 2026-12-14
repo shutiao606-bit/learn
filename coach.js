@@ -104,7 +104,7 @@
     if ($('tutor-form')) $('tutor-form').onclick = () => {
       const draft = ['q_what','q_err','q_guess','q_ask'].map((id,i) => {
         const value = $(id).value.trim();
-        return value && ['正在做的事','实际看到的情况','我的猜测','想问的问题'][i] + '\n' + value;
+        return value && ['环境与步骤','预期与实际','猜测与已验证的内容','想问的问题'][i] + '\n' + value;
       }).filter(Boolean).join('\n');
       open('',draft);
     };

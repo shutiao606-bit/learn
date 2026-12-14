@@ -232,3 +232,8 @@ body:has(#sheet[open]){overflow:hidden}
  #stages em{padding:3px 5px}
  #today .vista:before{background-size:auto 90px}
 }
+
+#route details strong,#route details a{color:var(--accent-ink)}
+#route details a{display:inline-block;padding:10px 0 16px;font-weight:600;font-size:15px}
+#route details p{font-size:15px;line-height:1.8}
+#route summary{line-height:1.65}

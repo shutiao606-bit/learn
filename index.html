@@ -58,14 +58,29 @@
 <button id="lab" class="plain">做完实操后，打开自查表</button></section>
 
 <section class="block" id="route">
-<div class="line"><h2>学习路线</h2><small>按掌握情况推进</small></div>
-<details><summary>01　计算机基础 · 当前第 1 周</summary>
-<p>文件与终端 → 程序运行 → 变量与顺序 → 函数与参数 → 对象与方法 → Linux 与 ROS 2</p>
-<p>本周先完成理论周考，再核对电脑实操。第 2 周内容待上线。</p></details>
-<details><summary>02　机器人软件开发</summary><p>用 Python 整理小车的运行日志，再用 C++ 实现一个相同的功能，比较结果。</p></details>
-<details><summary>03　视觉感知</summary><p>从图片中找出物体，用深度数据估计距离，分析哪些场景误差大。</p></details>
-<details><summary>04　导航与多机协同</summary><p>从单机仿真开始，在同一张虚拟地图对比单机与多机巡查表现。</p></details>
-<details><summary>05　具身智能</summary><p>把图像和文字指令结合起来，让虚拟助手选择下一步动作。先做简单规则，再尝试视觉语言动作模型（VLA）。</p></details>
+<div class="line"><h2>学习路线</h2><small>一次只走一个阶段</small></div>
+<p class="note">下面是衔接示例，供你了解每一段的用途。今天只看首页推荐的那一步。</p>
+<details><summary>01　计算机基础 · 从文件到程序</summary>
+<p><strong>从哪开始</strong>　能打开文件，就从它放在哪里开始。学过的卡片按需回看。</p>
+<p><strong>怎么走</strong>　辨认路径 → 看懂命令 → 判断程序是否启动 → 找到出错的环节。本周先周考，再上机和核验。</p>
+<p><strong>留下什么</strong>　一段自己找到文件、确认位置和解释结果的记录。</p>
+<a href="w1b.html#debugSteps">选做 · 判断一条报错</a></details>
+<details><summary>02　机器人软件 · 从日志到程序通信</summary>
+<p><strong>从哪开始</strong>　会定位并运行练习文件。先补 Python 的执行顺序、变量、条件、循环和函数，再按需要补类和对象。</p>
+<p><strong>怎么走</strong>　用 Python 读一份小车日志 → 在仿真里观察两个程序如何传消息 → 用 C++ 实现相同的小功能，比较输出。</p>
+<p><strong>留下什么</strong>　一组固定输入、两份输出及差异解释。若发现一处问题，先在本地写出别人能复现的步骤。</p></details>
+<details><summary>03　视觉感知 · 从图像到误差</summary>
+<p><strong>从哪开始</strong>　能读取和整理样本，知道程序收到了什么、输出了什么。</p>
+<p><strong>怎么走</strong>　用少量离线图像 → 对照标注看预测 → 只改一个条件，比较错在什么地方。需要计算时再补对应数学。</p>
+<p><strong>留下什么</strong>　一张结果对照表、一张误判图和复查方法。</p></details>
+<details><summary>04　导航与协同 · 从单车到多车仿真</summary>
+<p><strong>从哪开始</strong>　能看懂单车状态变化，并检查一次仿真结果。</p>
+<p><strong>怎么走</strong>　固定虚拟地图与任务 → 记录单车表现 → 改变车辆数量，再比较用时与遗漏。</p>
+<p><strong>留下什么</strong>　一份可重复的仿真配置和一段失败原因分析。</p></details>
+<details><summary>05　具身智能 · 从观察到动作</summary>
+<p><strong>从哪开始</strong>　能够分别检查感知结果和仿真中的动作。</p>
+<p><strong>怎么走</strong>　先用简单规则做一项虚拟任务，再看加入图像和文字指令后，系统在哪一步选错动作。</p>
+<p><strong>留下什么</strong>　一段虚拟演示、对照结果和能独立解释的个人贡献。</p></details>
 </section>
 </div>
 <div id="extras" hidden>
