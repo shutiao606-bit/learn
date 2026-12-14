@@ -131,3 +131,19 @@ body:has(#sheet[open]){overflow:hidden}
 .home #fab:after{content:' 随手记'}
 .home footer{padding-bottom:20px}
 }
+
+.newways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.newways a{display:flex;align-items:center;gap:12px;background:var(--card);padding:16px;border:1px solid var(--line);border-radius:16px}
+.newways a:hover{border-color:var(--accent)}
+.newways i{display:grid;place-items:center;border-radius:13px;background:#163e3a;color:#abefd1;width:45px;height:45px;flex:none;font:bold 21px monospace}
+.newways a:nth-child(2) i{background:#ffeccf;color:#93560b}
+.newways a:nth-child(3) i{background:#e1eafa;color:#36518a}
+.newways small{margin-top:2px}
+@media(max-width:780px){
+.newways{gap:7px;margin-top:12px}
+.newways a{display:grid;grid-template-rows:37px auto;text-align:center;justify-items:center;align-items:start;gap:7px;padding:12px 2px}
+.newways i{width:37px;height:37px;font-size:18px}.newways b{font-size:14px}.newways small{display:none}
+.mast nav a{padding:11px 6px;font-size:14px}
+}
+@media(max-width:368px){.mast .brand svg,.mast .brand img{display:none}.mast .brand{font-size:16px}.mast nav a{padding:10px 5px}}
+@media(max-width:340px){.mast nav a{font-size:13px;padding:11px 4px}}

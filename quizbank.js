@@ -1,6 +1,6 @@
 // 选择 / 填空题库
 // 规则：lv 按「不会它会怎样」分级；fill 题的 answer 是"可接受的写法"数组，
-// 比较时会去掉空格、统一大小写、把反斜杠当正斜杠，所以 cd ..\.. 和 cd ../.. 都算对。
+// Windows 命令可以统一大小写与路径分隔符，所以 cd ..\.. 和 cd ../.. 都算对。
 window.QUIZ = [
   {
     id: 'q1', lv: 's', type: 'choice',
@@ -79,7 +79,7 @@ window.QUIZ = [
     id: 'q10', lv: 's', type: 'fill',
     q: '当前在 C:\\Users\\Student\\学习\\site，要退回 C:\\Users\\Student，敲什么？（一条命令）',
     placeholder: 'cd ...',
-    answers: ['cd ../..', 'cd ..\\..', 'cd .. / ..'],
+    answers: ['cd ../..', 'cd ..\\..'],
     why: 'site → 学习 → Student 是两层。cd .. 一次退一层，所以用 cd ..\\..。'
   },
   {
@@ -99,15 +99,15 @@ window.QUIZ = [
   {
     id: 'q13', lv: 'a', type: 'choice',
     q: 'Chrome 一个标签崩了，别的标签还能用，为什么？',
-    options: ['它们端口不同', '每个标签是独立进程，互不影响', '内存自动隔离', '有缓存'],
+    options: ['它们端口不同', '不同标签可能由不同进程负责，能隔离部分崩溃', '内存自动隔离', '有缓存'],
     answer: 1,
     why: '这叫进程隔离。端口是收发数据的门牌号，跟崩溃传不传染没关系。'
   },
   {
     id: 'q14', lv: 'a', type: 'fill',
-    q: '想知道 Windows 上 python 到底住在哪个目录，敲什么命令？',
+    q: '在 Windows 的 cmd 里查找 python 程序的位置，用哪条 where 命令？',
     placeholder: 'where ...',
-    answers: ['where python', 'where'],
+    answers: ['where python', 'where.exe python'],
     why: 'where 程序名。Linux 上对应的是 which。'
   },
   {

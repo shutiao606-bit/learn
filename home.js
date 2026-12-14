@@ -64,9 +64,12 @@
     const date = today();
     const winter = date >= '2026-12-12' && date < '2027-01-11';
     const recent = read('flight.quick');
+    const amount=Practice.summary().due.length;
+    $('due').textContent=amount?'今日待复习 '+amount+' 题':'学习 · 科研 · 项目 · 就业';
     $('season').textContent = winter ? '期末轻练　·　约 5 分钟' : '第 1 周　·　计算机基础';
     $('hint').textContent = recent?.date === date ? '今天已热身，最近一次答对 '+recent.score+' / 3 题。' :
       winter ? '只复习旧题，1 月 11 日恢复主线。' : '从文件路径到程序运行，一次一题。';
+    if(amount) $('hint').textContent='今天有 '+amount+' 道复习题，优先练上次答错的。';
     $('alt').href = pass ? 'w1e.html' : 'exam.html';
     $('alt').textContent = pass ? '查看实操卡' : '第 1 周周考';
     if (date >= '2027-01-11' && !(pass && complete)) {
@@ -104,11 +107,7 @@
   };
   function start() {
     const pool = window.QUIZ.filter(q=>q.type==='choice');
-    const last = read('flight.quick');
-    const ids = last?.date === today() ? [] : ['q1','q5'];
-    const previous = Array.isArray(last?.ids) ? last.ids : [];
-    const rest = pool.filter(q=>!ids.includes(q.id)&&!previous.includes(q.id));
-    while(ids.length<3 && rest.length) ids.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0].id);
+    const ids = Practice.pick(pool);
     const round=ids.map(id=>pool.find(q=>q.id===id));
     const misses=[];
     function question(i){
@@ -126,7 +125,8 @@
     }
     function finish(){
       const score=3-misses.length;
-      const saved=save('flight.quick',{date:today(),score,ids});
+      const stored=Practice.record(ids,misses.map(q=>q.id));
+      const saved=save('flight.quick',{date:today(),score,ids}) && stored;
       show('热身完成');
       node('h2','答对 '+score+' / 3 题');
       node('p',saved?'这次成绩只保存在本机，不计入周考。':'浏览器未保存这次练习，不影响周考。','note');
@@ -138,7 +138,7 @@
     question(0);
   }
   function nav() {
-    const links=[...document.querySelectorAll('.mast nav a')];
+    const links=[...document.querySelectorAll('.mast nav a[href^="#"]')];
     const bottom=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3;
     const current=bottom ? links.at(-1) : links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=115).pop()||links[0];
     links.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));

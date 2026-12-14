@@ -65,7 +65,7 @@
       '<h3 class="rv-q"></h3>' +
       '<div class="cmp">' +
         '<div class="cmp-col"><span class="cmp-tag">当时</span><p class="cmp-old"></p></div>' +
-        '<div class="cmp-col"><span class="cmp-tag now">现在</span><textarea class="rv-new" placeholder="先别看上面，凭现在的理解重答一遍"></textarea></div>' +
+        '<div class="cmp-col"><span class="cmp-tag now">现在</span><textarea class="rv-new" placeholder="凭现在的理解重答，再对照旧答案"></textarea></div>' +
       '</div>' +
       '<div class="btn-row">' +
         '<a class="rv-link" href="' + b.file + '">回原卡看讲解</a>' +
@@ -79,12 +79,31 @@
     wrap.querySelector('.cmp-old').textContent = old || '（当时没写）';
 
     var ta = wrap.querySelector('.rv-new');
-    ta.value = now;
+    const oldPanel=wrap.querySelector('.cmp-old').parentNode;
+    oldPanel.hidden=true;
+    const reveal=document.createElement('button');
+    reveal.className='secondary';
+    reveal.textContent='对照旧答案';
+    reveal.disabled=true;
+    reveal.onclick=()=>{
+      oldPanel.hidden=!oldPanel.hidden;
+      reveal.textContent=oldPanel.hidden?'对照旧答案':'收起旧答案';
+    };
+    wrap.querySelector('.btn-row').prepend(reveal);
+    if(now){
+      const saved=document.createElement('p');
+      saved.className='note';
+      saved.textContent='上次重答　'+now;
+      oldPanel.append(saved);
+    }
+    if(now)ta.placeholder='上次重答已存本机。这次请先独立作答。';
     ta.addEventListener('input', function () {
-      localStorage.setItem('rv_' + b.key, ta.value);
+      reveal.disabled=!ta.value.trim();
+      if(reveal.disabled){oldPanel.hidden=true;reveal.textContent='对照旧答案';}
     });
 
     wrap.querySelector('.rv-save').addEventListener('click', function () {
+      if(!ta.value.trim()){ta.focus();return;}
       var btn = this;
       localStorage.setItem('rv_' + b.key, ta.value);
       btn.textContent = '已保存 ✓';

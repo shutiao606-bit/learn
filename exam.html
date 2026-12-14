@@ -67,7 +67,11 @@
   var graded = [];   // 参与计分的题（非简答）
 
   function norm(s) {
-    return String(s || '').toLowerCase().replace(/\s+/g, '').replace(/\\/g, '/').replace(/／/g, '/');
+    const text=String(s || '').trim();
+    if (/^(cd|where|where\.exe)\s/i.test(text)) {
+      return text.toLowerCase().replace(/\s+/g,' ').replace(/\\/g,'/');
+    }
+    return text;
   }
 
   function isRight(item) {

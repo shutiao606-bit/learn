@@ -1291,3 +1291,8 @@ body:has(.qz-bar) .topbar{position:relative}
   body:has(.qz-bar) #fab{position:static;display:block;margin:24px auto;padding:0}
   body:has(.qz-bar) .qz-bar{top:env(safe-area-inset-top)}
 }
+
+.studioLink{display:inline-block;color:var(--accent-ink);margin-top:16px;padding:10px 14px;background:var(--accent-soft);border-radius:12px;font-size:15px;font-weight:600}
+.cmp-col[hidden]{display:none}
+
+.cmp:has(.cmp-col[hidden]){grid-template-columns:1fr}

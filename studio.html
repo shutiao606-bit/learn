@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#106859">
+<title>互动与成长 · 飞行笔记</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body class="home studio">
+<header class="mast"><div class="shell">
+<a class="brand" href="index.html"><img src="icon.svg" width="34" height="34" alt="">飞行笔记</a>
+<nav aria-label="学习导航"><a href="index.html">今日</a><a href="index.html#cards">课程</a><a href="#lab">互动</a><a href="#growth">成长</a></nav>
+</div></header>
+<main class="shell">
+<section id="lab">
+<div class="intro"><div class="season">实验室　/　模拟练习</div><h1>边试边看，理解每一步</h1>
+<p>操作只在页面内模拟，不会改动电脑文件，也不计入实操验收。</p></div>
+<div class="switch"><a href="#lab">目录探索</a><a href="#trace">代码慢放</a></div>
+<article id="terminal">
+<div class="layout">
+<div class="block map">
+<div class="line"><h2>从 E 盘找到实验记录</h2><span class="tag" id="stage"></span></div>
+<p class="note">在 WSL 中，Windows 的 E 盘从 <code>/mnt/e</code> 开始。点文件夹或用下方命令移动，观察两种路径的变化。</p>
+<div id="tree" aria-label="模拟文件夹"></div>
+<div class="paths" aria-live="polite"><small>Windows</small><b id="win"></b><small>WSL</small><b id="linux"></b></div>
+</div>
+<div class="block">
+<div class="line"><h2>模拟终端</h2><button class="text" id="reset">重新开始</button></div>
+<p id="task" class="mission" aria-live="polite"></p>
+<div class="console"><div id="output" role="log"></div>
+<form id="cmd"><span>$</span><input id="input" aria-label="模拟命令" placeholder="输入命令" spellcheck="false" autocomplete="off" maxlength="100"><button>执行</button></form></div>
+<div id="chips"></div>
+<details><summary>需要提示？</summary><p>pwd 显示当前位置，ls 列出这里的内容。cd 加空格和文件夹名可以进入下一层，cd .. 返回上一层。可以点快捷命令试用，也可以自己输入。</p></details>
+<a class="back" href="w1d.html">回到路径转换卡 →</a>
+</div></div>
+</article>
+<article id="trace" hidden>
+<div class="layout">
+<div class="block">
+<div class="line"><h2>小车什么时候停？</h2><span class="tag" id="step"></span></div>
+<p class="note">小车每秒检查一次时间。调整停车时间，先猜第几秒停车。黄色箭头指向下一行。</p>
+<label class="range">停车时间 <input type="range" min="2" max="7" value="5" id="limit"><output id="seconds"></output></label>
+<svg viewBox="0 0 340 104" class="track" role="img" aria-label="模拟小车在直线上按时间移动">
+<path d="M0 68 65 23 87 41 137 5 205 57 261 26 340 62V104H0Z" fill="#cee8de"/>
+<path d="M0 78H340V104H0Z" fill="#9ac9bc"/><path d="M0 88H340" stroke="#fff" stroke-dasharray="9 8" stroke-width="2"/>
+<g id="stopline"><path stroke="#ad581b" stroke-width="2" d="M0 80V16"/><path fill="#e48335" d="M0 16h20L12 23l8 7H0Z"/></g>
+<g id="car"><rect x="2" y="53" width="37" height="18" rx="5" fill="#126353"/><path fill="#164541" d="M6 55l5-12h14l8 12z"/><path stroke="#a4e0d7" stroke-width="7" d="M13 49h11"/><circle cx="10" cy="71" r="7" fill="#133436"/><circle cx="31" cy="71" r="7" fill="#133436"/></g></svg>
+<div class="states"><div>已用时间<b id="elapsed"></b></div><div>速度<b id="speed"></b></div><div>距离<b id="distance"></b></div></div>
+</div>
+<div class="block">
+<div class="line"><h2>Python 执行顺序</h2><button id="restart" class="text">复位</button></div>
+<p class="note">黄色箭头指向下一行。每次只执行一行，观察哪些数值发生变化。</p>
+<div class="console" id="code"></div>
+<p class="mission" id="explain" aria-live="polite"></p>
+<div class="controls"><button class="soft" id="prev">上一步</button><button class="solid" id="advance">执行下一行 →</button></div>
+<small>这里演示固定示例的执行过程。实际小车的计时可能有偏差。</small>
+</div></div>
+</article>
+<div class="bridge"><b>下次用电脑时</b><p id="bridgeHint">从另一个文件夹出发，找到自己的练习文件，并说明你怎么确认位置。考试期可以留到恢复上机后再做。</p><a id="bridgeLink" href="w1e.html">查看电脑实践卡 →</a></div>
+</section>
+<section id="growth" hidden>
+<div class="intro"><div class="season">个人空间　/　仅当前浏览器</div><h1>我的成长档案</h1>
+<p>按真实经历积累成果。模拟练习、周考和电脑实操单独记录。</p></div>
+<article class="block"><div class="line"><h2>学习足迹</h2><a href="index.html#route">查看路线 ↗</a></div>
+<div id="badges"></div>
+<div id="reviewPlan"></div>
+</article>
+<div class="switch" id="areas"><button data-area="0">学习</button><button data-area="1">科研</button><button data-area="2">项目</button><button data-area="3">就业</button></div>
+<div class="layout archive"><article class="block"><div class="line"><h2 id="formTitle"></h2><a id="resource"></a></div>
+<form id="record"><label id="titleLabel" for="name"></label><input id="name" required maxlength="80">
+<label id="detailLabel" for="detail"></label><textarea id="detail" rows="4" required maxlength="1500"></textarea>
+<label id="nextLabel" for="todo"></label><input id="todo" maxlength="150">
+<div class="controls"><button class="solid" id="save">保存到本机</button><button type="button" class="soft" id="cancel" hidden>取消编辑</button></div></form>
+<small>仅适合简短摘要。请勿记录账号、身份信息、未公开论文或实验室机密。</small></article>
+<article class="block"><div class="line"><h2 id="listTitle"></h2><span class="tag" id="amount"></span></div><div id="entries"></div></article></div>
+<p id="notice" role="status"></p>
+<details class="block backup"><summary>本地备份与换设备</summary>
+<p>仅包含这里的四类档案。导出文件是明文，请自行保管。清除浏览器数据会丢失记录。导入会合并新增条目，同名不同内容会同时保留，请自行核对。答题、热身、周考和实操数据不会随档案迁移。</p>
+<div class="controls"><button class="soft" id="download">导出档案</button><button class="soft" id="upload">导入档案</button><input hidden type="file" id="file" accept="application/json,.json"></div>
+<p role="status" id="importStatus"></p></details>
+</section>
+<footer>飞行笔记　/　<a href="index.html">返回学习主页</a></footer>
+</main>
+<script src="quizbank.js"></script><script src="practice.js"></script><script src="studio.js"></script>
+</body></html>

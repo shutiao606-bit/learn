@@ -20,7 +20,7 @@
 
 <div class="card">
   <p>这些题考的是<strong>「看一眼就知道对不对」的知识点</strong>——概念、路径、报错位置。写不出来的时候先用它找回手感。</p>
-  <p class="hint">填空不区分大小写、不计较反斜杠正斜杠。答完点「交卷」一次性对答案。</p>
+  <p class="hint">Linux 路径请核对大小写和斜杠，命令与参数之间要有空格。答完点「交卷」一次性对答案。</p>
 </div>
 
 <div class="qz-bar">
@@ -57,11 +57,11 @@
   var active = ALL.slice();
 
   function norm(s) {
-    return String(s || '')
-      .toLowerCase()
-      .replace(/\s+/g, '')
-      .replace(/\\/g, '/')
-      .replace(/／/g, '/');
+    const text=String(s || '').trim();
+    if (/^(cd|where|where\.exe)\s/i.test(text)) {
+      return text.toLowerCase().replace(/\s+/g,' ').replace(/\\/g,'/');
+    }
+    return text;
   }
 
   function isRight(item) {
