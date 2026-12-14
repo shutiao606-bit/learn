@@ -15,7 +15,7 @@
   <span class="where">周考</span>
 </header>
 
-<h1>周考</h1>
+<h1>第 2 步 · 理论周考</h1>
 <p class="sub">第 1 周 · 理论考核与电脑实操分开记录</p>
 
 <div class="card">
@@ -40,6 +40,7 @@
   <p id="verdict" style="font-size:1.15em;font-weight:700"></p>
   <p id="score-line"></p>
   <p id="lv-line" class="hint"></p>
+  <a id="afterExam" class="exam-next"></a>
   <div class="btn-row">
     <button type="button" id="retry">重考一次</button>
     <button type="button" id="send" class="secondary">提交给老师</button>
@@ -181,13 +182,18 @@
       }
       var card = document.createElement('div');
       card.className = 'card qz-why' + (ok ? ' ok' : '');
-      card.innerHTML = '<p><strong>' + (ok ? '✅ 对' : '❌ 错') + '：</strong></p><p></p>';
+      card.innerHTML = '<p><strong>第 ' + (i+1) + ' 题 · ' + (ok ? '正确' : '再想想') + '</strong></p><p></p>';
+      var stem=document.createElement('p');stem.textContent=item.q;card.firstChild.after(stem);
       card.lastChild.textContent = item.why || '';
       whyBox.appendChild(card);
     });
 
     result.style.display = '';
-    document.getElementById('verdict').textContent = pass ? '周考通过，请回主页核对电脑实操' : '未通过 ❌';
+    document.getElementById('verdict').textContent = pass ? '周考通过，接下来做电脑实操' : '先看错题讲解，再试一次';
+    var onward = document.getElementById('afterExam');
+    onward.href = pass ? 'w1e.html' : '#why';
+    onward.textContent = pass ? '第 3 步 · 打开电脑实操' : '查看逐题讲解';
+    document.getElementById('retry').classList.toggle('secondary',pass);
     document.getElementById('verdict').style.color = pass ? '#2f9e44' : '#c92a2a';
     document.getElementById('score-line').innerHTML =
       '计分题：<strong>' + right + ' / ' + total + '</strong>（需 ≥ ' +
@@ -198,7 +204,10 @@
 
     var rec = { w: 'w1', pass: pass, right: right, total: total, sRight: sRight, sAll: sAll.length,
                 t: new Date().toISOString() };
-    try { localStorage.setItem('exam_w1', JSON.stringify(rec)); } catch (e) {}
+    try {
+      localStorage.setItem('exam_w1', JSON.stringify(rec));
+      localStorage.setItem('flight.studyStart',JSON.stringify('main'));
+    } catch (e) {document.getElementById('lv-line').textContent+=' 本次成绩无法保存在浏览器，请保留结果。'}
     showStatus();
     result.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }

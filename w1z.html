@@ -11,11 +11,11 @@
 
 <header class="topbar">
   <a href="index.html">← 主页</a>
-  <span class="where">第 1 周 · ⑥ 复盘与测验</span>
+  <span class="where">第 1 周 · 基础课</span>
 </header>
 
 <h1>第 1 周 · 复盘</h1>
-<p class="sub">把五张卡串成一条线</p>
+<p class="sub">把学过的概念串起来，复盘后再参加正式周考。</p>
 <p class="lv-sum"><span class="lv lv-s">必会</span> 3 道 · <span class="lv lv-a">该懂</span> 7 道 · <span class="lv lv-b">知道</span> 2 道</p>
 
 <h2>一、一张图串起来</h2>
@@ -51,11 +51,11 @@
   <p>除了上面那条主链，这一周还顺手装进了五个词。它们不是重点，但<strong>以后一定会撞上</strong>：</p>
   <table>
     <tr><th>词</th><th>一句话</th><th>在哪张卡</th></tr>
-    <tr><td><strong>扩展名</strong></td><td>名字末尾的标签，不是身份证明</td><td>①</td></tr>
-    <tr><td><strong>退出码</strong></td><td>进程结束时留下的数字，0 = 成功</td><td>②</td></tr>
-    <tr><td><strong>端口</strong></td><td>进程向系统要的"房间号"</td><td>③</td></tr>
-    <tr><td><strong>挂载</strong></td><td>把一块设备接到树上的某个目录</td><td>④</td></tr>
-    <tr><td><strong>历史命令</strong></td><td><code>↑</code> 和 <code>Ctrl+R</code>，别再重敲</td><td>⑤</td></tr>
+    <tr><td><strong>扩展名</strong></td><td>名字末尾的标签，不是身份证明</td><td>路径与目录</td></tr>
+    <tr><td><strong>退出码</strong></td><td>进程结束时留下的数字，0 = 成功</td><td>电脑怎么找到程序</td></tr>
+    <tr><td><strong>端口</strong></td><td>进程向系统要的"房间号"</td><td>程序与进程</td></tr>
+    <tr><td><strong>挂载</strong></td><td>把一块设备接到树上的某个目录</td><td>两种系统的路径</td></tr>
+    <tr><td><strong>历史命令</strong></td><td><code>↑</code> 和 <code>Ctrl+R</code>，别再重敲</td><td>电脑实操</td></tr>
   </table>
 </div>
 
@@ -137,25 +137,12 @@
 <textarea id="out" placeholder="点「生成答题卡」，这里会出现可以复制的文字"></textarea>
 <p class="hint" id="msg"></p>
 
-<h2>五、过线的标准</h2>
+<h2>五、复盘后怎么走</h2>
 <div class="card">
-  <p><strong>能独立做到下面四件事，才算第 1 周过关：</strong></p>
-  <ol>
-    <li>给你一个路径，你能说出它是哪个系统、绝对还是相对</li>
-    <li>终端里给你一个目标目录，你能自己走过去并确认到了</li>
-    <li>屏幕上出现一条报错，你能说出它断在"找命令 / 找文件 / 权限"哪一层</li>
-    <li>有人问你"刚才那条命令成功了吗"，你知道要去哪里看，而不是回答"屏幕上没报错"</li>
-  </ol>
-  <p>做不到第 2 条，就别进第 2 周 —— 第 2 周讲"程序怎么跑起来"，全程要在终端里操作。</p>
+  <p>这里是复习题。接下来参加理论周考，必会题全对且计分题至少答对 80% 才通过。没通过时，先看讲解再重考。</p>
+  <p>通过后在电脑上独立找到文件并确认位置，说明路径属于哪个系统、是绝对还是相对，以及报错发生在哪一步。做完自查，再把实际操作交给老师核验。</p>
 </div>
-
-<div class="todo">
-  <h2>下周预告：程序怎么跑起来</h2>
-  <p>第 2 周只有一个问题：<strong>你写的 <code>.py</code> 文件，是怎么变成屏幕上那些字的？</strong></p>
-  <p>答案是中间站着一个叫<strong>解释器</strong>的东西。你会第一次看清：源码 → 解释器 → 进程这条线，以及为什么"装了 Python 却跑不了 python"是常见病。</p>
-</div>
-
-<p class="foot">答完提交，才算这周过关。没提交 = 没答。</p>
+<p class="foot">周考和实操分别记录。</p>
 
 <script>
 const ids = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12'];

@@ -167,3 +167,68 @@ body:has(#sheet[open]){overflow:hidden}
  .miniLab span{font-size:12px;display:block;margin-top:2px}
 }
 @media(max-width:365px){.miniLab a{padding:10px}.home .miniLab small{left:59px;top:29px}.miniLab i{display:none}.miniLab b{font-size:15px}}
+
+/* 今日路线 */
+#library[hidden],#extras[hidden],#today[hidden]{display:none}
+#today .vista{margin-bottom:18px}
+#today .actions{margin-top:22px}
+#today .heroCopy{padding-block:34px}
+#today #hint{max-width:57%;text-wrap:pretty}
+#today .guideGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.home .plain{flex:none;min-height:44px;display:inline-flex;align-items:center;background:none;color:var(--accent-ink);font-size:15px;font-weight:650;padding:0}
+.plain:hover{text-decoration:underline}
+.guideGrid .line{min-height:44px;margin-top:-6px}
+.guideGrid ol{padding:0;margin:14px 0 0;list-style:none}
+.guideGrid li{padding:0;display:flex;align-items:flex-start;gap:14px;position:relative;margin:0}
+#stages li+li{margin-top:19px}
+#stages li:not(:last-child):after{content:'';position:absolute;width:2px;top:34px;bottom:-16px;left:15px;background:var(--line)}
+#stages li>span{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line-strong);border-radius:50%;color:var(--muted);font-weight:650;font-size:15px;flex:none}
+#stages b{font-size:16px}
+#stages small{margin-top:2px;font-size:14px}
+#stages [aria-current] b{color:var(--accent-ink)}
+#stages [aria-current] span{background:#106859;border-color:#106859;color:white;box-shadow:0 0 0 4px var(--accent-soft)}
+#stages em{background:var(--accent-soft);color:var(--accent-ink);border-radius:9px;font-size:13px;font-weight:650;font-style:normal;padding:4px 9px;margin-left:auto;white-space:nowrap}
+#steps{counter-reset:line-number}
+#steps li{counter-increment:line-number;padding:5px 0 17px;line-height:1.65}
+#steps li:before{content:counter(line-number,decimal-leading-zero);font:bold 14px/1.85 monospace;color:var(--accent-ink)}
+#finish-note{border-top:1px solid var(--line);padding-top:16px;font-size:15px;line-height:1.7;color:var(--muted)}
+.home .local-note{margin:18px auto 0;font-size:14px;color:var(--muted);text-align:center}
+#library,#extras{padding-top:24px}
+#cards{margin-top:0}
+#cards .lessons{grid-template-columns:1fr;gap:8px}
+#cards .lessons a{padding:12px 18px}
+#cards .after-title{margin-top:22px}
+#library .note,#extras .note{margin-top:7px}
+#lab.plain{margin-top:8px}
+#quick{width:100%;border-radius:0;border-top:1px solid var(--line)}
+#tools,#library,#extras,#today{scroll-margin-top:92px}
+.home:not(.studio) footer{padding-top:22px}
+@media(max-width:780px){
+ #today .guideGrid{grid-template-columns:1fr;gap:12px}
+ #today .heroCopy{padding-block:22px}
+ #today .vista{margin-bottom:12px}
+ #today #hint{max-width:60%}
+ #stages li+li{margin-top:16px}
+ .guideGrid ol{margin-top:10px}
+ #steps li{padding-bottom:10px}
+ #stages li{gap:12px}
+ #stages em{font-size:12px;padding:4px 7px}
+}
+@media(max-width:580px){
+ #today #hint{max-width:100%;font-size:15px}
+ #today .heroCopy{padding:20px 18px 26px}
+ #today .actions{margin-top:28px}
+ #today .vista:before{background-size:auto 112px;mask-image:linear-gradient(to top,black 68px,transparent 108px)}
+ #today h1{font-size:clamp(21px,6.4vw,28px)}
+ #begin{font-size:15px}
+ #cards .lessons a{padding:11px;gap:10px}
+ #cards .lessons small{font-size:13px}
+ .home .local-note{font-size:13px}
+}
+@media(max-width:370px){
+ #stages small{font-size:13px}
+ #stages li{gap:10px}
+ #stages b{font-size:15px}
+ #stages em{padding:3px 5px}
+ #today .vista:before{background-size:auto 90px}
+}

@@ -1324,3 +1324,10 @@ body:has(#tutor[open]){overflow:hidden}
  #tutor-modes,.tutor-actions{gap:5px}
  #tutor #tutor-preview{height:clamp(112px,21dvh,168px)}
 }
+
+.course-location{display:flex;align-items:center;justify-content:space-between;margin:18px 0 0;color:var(--accent-ink);font-size:14px}
+.course-location a{padding:10px 0}
+.pager a.next,.exam-next,.home a.exam-next{color:white;background:#096453;border-radius:12px}
+.pager a.next span,.pager a.next:hover span{color:white}
+.exam-next,.home a.exam-next{display:block;text-align:center;margin:15px 0;padding:13px 14px;font-weight:650;text-decoration:none;font-size:16px}
+#why{scroll-margin-top:104px}

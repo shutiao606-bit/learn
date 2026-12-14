@@ -12,6 +12,7 @@
     if (page === 'index.html' || page === 'ask.html') return '';
     if (page !== 'studio.html') return document.title;
     switch (location.hash) {
+      case '#start':
       case '#paths': return ['Windows 与 WSL 路径转换', $('sourcePath').textContent, $('stepNote').textContent].join('\n');
       case '#verify': return '判断一段模拟回答是否可靠。以下说法有待核实。\n' + $('caseTitle').textContent + '\n' + $('claim').textContent;
       case '#trace': return ['小车计时模拟，停车时间 ' + $('limit').value + ' 秒', $('step').textContent,
@@ -119,6 +120,10 @@
         if (label) attach(box, document.title + '\n' + label.textContent.trim(), '拿这道题问 ChatGPT');
       });
     }
-    if (page === 'index.html' && location.hash === '#ask') open('');
+    if(page==='index.html'){
+      const ask=()=>{if(location.hash==='#ask'&&!panel?.open)open('');};
+      addEventListener('hashchange',ask);
+      ask();
+    }
   });
 })();

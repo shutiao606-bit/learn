@@ -14,7 +14,7 @@
 <body class="home studio">
 <header class="mast"><div class="shell">
 <a class="brand" href="index.html"><img src="icon.svg" width="34" height="34" alt="">飞行笔记</a>
-<nav aria-label="学习导航"><a href="index.html">今日</a><a href="index.html#cards">课程</a><a href="#lab">互动</a><a href="#growth">成长</a></nav>
+<nav aria-label="学习导航"><a href="index.html">今天</a><a href="index.html#cards">课程</a><a href="#lab">互动</a><a href="#growth">成长</a></nav>
 </div></header>
 <main class="shell">
 <section id="lab">
@@ -22,6 +22,7 @@
 <p>操作只在页面内模拟，不会改动电脑文件，也不计入实操验收。</p></div>
 <div class="switch"><a href="#paths">路径动画</a><a href="#lab">目录探索</a><a href="#trace">代码慢放</a><a href="#verify">AI 核验</a></div>
 <button type="button" class="tutor-start" data-tutor>带着这一步问 ChatGPT</button>
+<div class="guided-only" id="pathIntro"><a href="index.html#today">返回今天</a><h1>先选盘符，再看路径怎么变</h1><p>只练下面这一个例子。看完后，试着用自己的话说一遍规则。</p></div>
 <article id="paths" hidden>
 <div class="layout">
 <section class="block">
@@ -48,6 +49,7 @@
 <div id="guessResult" role="status"></div>
 <div id="practiceLinks" hidden>
 <small>完整路径</small><code id="fullPath"></code>
+<div class="guided-only"><p>遮住上面的答案，试着说说盘符和分隔符分别怎么变。今天到这里就够了。</p><a class="exam-next" href="index.html#today">热身完成，回到今天</a></div>
 <a class="back" href="#lab">去模拟终端试一试 →</a>
 </div>
 <details><summary>为什么要练这个？</summary><p>以后你可能在 Windows 保存相机图片，再用 WSL 中的 Python 读取。写错开头，即使图片还在，程序也可能找不到它。</p>

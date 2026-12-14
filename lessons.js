@@ -64,6 +64,15 @@
     el('nextPart').textContent=final?'再练一题':'下一步';
     if(!timer) el('playParts').textContent=final?'重播':'播放';
     el('practiceLinks').hidden=!final;
+    const guided=location.hash==='#start';
+    el('nextPart').hidden=guided&&final;
+    if(final&&guided) {
+      el('playParts').textContent='重播';
+      el('guessTitle').textContent='最后，用自己的话说一遍';
+    } else el('guessTitle').textContent=drive+' 盘在 WSL 里怎么写？';
+    if(guided&&final&&innerWidth<=780){
+      requestAnimationFrame(()=>el('practiceLinks').scrollIntoView({block:'nearest'}));
+    }
     if(final) el('fullPath').textContent=prefix+'/'+parts.slice(1).join('/');
     if(final&&!activity('paths'))el('stepNote').textContent+=' 浏览器未保存本次体验。';
   }
@@ -103,9 +112,12 @@
   el('playParts').onclick=play;
   el('backPart').onclick=()=>{pause();step=Math.max(0,step-1);renderPath();};
   el('nextPart').onclick=()=>{pause();advance();};
-  pickPath(0);
+  function initialSample(){
+    return location.hash==='#start' ? Math.floor(Date.parse(Practice.day())/86400000)%paths.length : 0;
+  }
+  pickPath(initialSample());
   function stopPlayback(){if(timer){pause();renderPath();}}
-  addEventListener('hashchange',stopPlayback);
+  addEventListener('hashchange',()=>{stopPlayback();if(['#start','#paths'].includes(location.hash))pickPath(initialSample());});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayback();});
   reduced.addEventListener('change',stopPlayback);
 

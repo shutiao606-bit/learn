@@ -12,37 +12,64 @@
 <body class="home">
 <header class="mast"><div class="shell">
 <a class="brand" href="#today"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#10685a"/><path fill="#e3f7c7" d="M6 19 33 8 22 34l-4-11 8-9-10 7z"/></svg>飞行笔记</a>
-<nav aria-label="学习导航"><a href="#today">今日</a><a href="#cards">课程</a><a href="studio.html#lab">互动</a><a href="studio.html#growth">成长</a><a href="#tools">工具</a></nav>
+<nav aria-label="学习导航"><a href="#today">今天</a><a href="#cards">课程</a><a href="#tools">工具</a><a href="studio.html#growth">成长</a></nav>
 </div></header>
-<main class="shell" id="today">
+<main class="shell">
+<div id="progress" aria-live="polite"></div>
+<section id="today">
 <section class="vista">
 <div class="heroCopy">
 <div class="season" id="season">第 1 周 · 计算机基础</div>
-<h1 id="headline">今天，练三道题</h1>
-<p id="hint">从文件路径到程序运行，一次一题，答完看讲解。</p>
-<div class="actions"><button id="begin">开始热身 <span>→</span></button><a href="exam.html" id="alt">第 1 周周考</a></div>
+<h1 id="headline">今天练路径转换</h1>
+<p id="hint">先猜盘符，再看同一份文件在两个系统里的位置。</p>
+<div class="actions"><button id="begin">开始热身</button></div>
 </div></section>
-<div id="progress" aria-live="polite"></div>
-<div class="dashboard">
-<section class="block tracker">
-<div class="line"><h2>本周进度</h2><small>当前浏览器</small></div>
-<div class="meters">
-<a href="#cards"><small>卡片已答</small><b id="count">— / 8</b></a>
-<a href="exam.html"><small>理论周考</small><b id="theory">暂无记录</b></a>
-<button id="lab"><small>电脑实操 ↗</small><b id="practice">待自查</b></button>
-</div>
-<div class="segments" aria-hidden="true"></div>
-<p class="note" id="next">周考与实操分开记录，完成后再进入下一周。</p>
+<div class="guideGrid">
+<section class="block itinerary">
+<div class="line"><h2>本周学习顺序</h2><button id="adjust" class="plain">调整起点</button></div>
+<ol id="stages" aria-label="第 1 周学习顺序"></ol>
 </section>
-<section class="block shortcuts"><div class="line"><h2>常用工具</h2><a href="#tools">全部工具 ↗</a></div>
-<div class="short">
-<a href="quiz.html"><i><svg viewBox="0 0 24 24"><path d="M6 5h14v16H4V5h2M9 3h6v4H9zM8 14l3 3 5-6"/></svg></i>选择填空</a>
-<a href="review.html"><i><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6M12 7v6l3 2"/></svg></i>旧题回访</a>
-<a href="glossary.html"><i><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></i>术语词典</a>
-<a href="oral.html"><i><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></i>每日一述</a>
+<section class="block instructions">
+<div class="line"><h2 id="plan-title">这次怎么做</h2><small id="device"></small></div>
+<ol id="steps"></ol>
+<p id="finish-note"></p>
+</section>
 </div>
-<button type="button" class="tutor-start" data-tutor>带着问题问 ChatGPT</button>
-</section></div>
+<p class="local-note">进度只保存在当前浏览器。换过设备？用「调整起点」接着学。</p>
+</section>
+<div id="library" hidden><section id="cards">
+<div class="line"><h2>第 1 周 · 基础课</h2><a href="levels.html">题目分级 ↗</a></div>
+<p class="note">从上往下读，每张卡底部都有下一步。已读过的内容可以跳过。</p>
+<a id="resume" hidden></a>
+<div class="lessons">
+<a href="w1a.html"><span>01</span><div><b>这一周怎么学</b><small>时间安排与学习方法</small></div><em></em></a>
+<a href="w1.html"><span>02</span><div><b>路径与目录</b><small>绝对路径和相对路径</small></div><em></em></a>
+<a href="w1b.html"><span>03</span><div><b>一条命令怎么运行</b><small>终端、Shell 和程序</small></div><em></em></a>
+<a href="w1b2.html"><span>04</span><div><b>电脑怎么找到程序</b><small>PATH、参数与退出码</small></div><em></em></a>
+<a href="w1c.html"><span>05</span><div><b>程序与进程</b><small>区分文件与运行中的程序</small></div><em></em></a>
+<a href="w1d.html"><span>06</span><div><b>Windows 与 Linux 路径</b><small>盘符和 WSL 路径转换</small></div><em></em></a>
+<a href="w1z.html"><span>07</span><div><b>考前复盘</b><small>用场景题串起这一周</small></div><em></em></a>
+</div>
+<h2 class="after-title">读完后，按顺序验证</h2>
+<div class="lessons">
+<a href="exam.html"><span>考</span><div><b>第 1 周周考</b><small>必会全对，计分题至少答对 80%</small></div><em id="theory"></em></a>
+<a href="w1e.html"><span>练</span><div><b>电脑实操</b><small>进入目录、列文件、确认位置</small></div><em></em></a>
+</div>
+<button id="lab" class="plain">做完实操后，打开自查表</button></section>
+
+<section class="block" id="route">
+<div class="line"><h2>学习路线</h2><small>按掌握情况推进</small></div>
+<details><summary>01　计算机基础 · 当前第 1 周</summary>
+<p>文件与终端 → 程序运行 → 变量与顺序 → 函数与参数 → 对象与方法 → Linux 与 ROS 2</p>
+<p>本周先完成理论周考，再核对电脑实操。第 2 周内容待上线。</p></details>
+<details><summary>02　机器人软件开发</summary><p>用 Python 整理小车的运行日志，再用 C++ 实现一个相同的功能，比较结果。</p></details>
+<details><summary>03　视觉感知</summary><p>从图片中找出物体，用深度数据估计距离，分析哪些场景误差大。</p></details>
+<details><summary>04　导航与多机协同</summary><p>从单机仿真开始，在同一张虚拟地图对比单机与多机巡查表现。</p></details>
+<details><summary>05　具身智能</summary><p>把图像和文字指令结合起来，让虚拟助手选择下一步动作。先做简单规则，再尝试视觉语言动作模型（VLA）。</p></details>
+</section>
+</div>
+<div id="extras" hidden>
+<section><h2>互动练习</h2><p class="note">需要补某个知识点时再来，不必逐个做完。</p></section>
 <section class="miniLab" aria-label="本周互动练习">
 <a href="studio.html#paths">
 <svg viewBox="0 0 78 74" aria-hidden="true">
@@ -62,37 +89,16 @@
 <section class="newways" aria-label="练习与成果">
 <a href="studio.html#lab"><i>›_</i><div><b>目录探索</b><small>模拟终端 · 三个小目标</small></div></a>
 <a href="studio.html#trace"><i>▷</i><div><b>代码慢放</b><small>逐行观察小车状态</small></div></a>
-<a href="studio.html#growth"><i>✧</i><div><b>成长档案</b><small id="due">学习 · 科研 · 项目 · 就业</small></div></a>
+<a href="studio.html#growth"><i>✧</i><div><b>成长档案</b><small>学习 · 科研 · 项目 · 就业</small></div></a>
 </section>
-<section id="cards">
-<div class="line"><h2>第 1 周 · 电脑、文件与终端</h2><a href="levels.html">题目分级 ↗</a></div>
-<a id="resume" hidden></a>
-<div class="lessons">
-<a href="w1a.html"><span>00</span><div><b>这一周怎么学</b><small>时间安排与学习方法</small></div><em></em></a>
-<a href="w1.html"><span>01</span><div><b>路径与目录</b><small>绝对路径和相对路径</small></div><em></em></a>
-<a href="w1b.html"><span>02A</span><div><b>一条命令怎么运行</b><small>终端、Shell 和程序</small></div><em></em></a>
-<a href="w1b2.html"><span>02B</span><div><b>电脑怎么找到程序</b><small>PATH、参数与退出码</small></div><em></em></a>
-<a href="w1c.html"><span>03</span><div><b>程序与进程</b><small>区分文件与运行中的程序</small></div><em></em></a>
-<a href="w1d.html"><span>04</span><div><b>Windows 与 Linux 路径</b><small>盘符和 WSL 路径转换</small></div><em></em></a>
-<a href="w1e.html"><span>05</span><div><b>电脑实操</b><small>进入目录、列文件、确认位置</small></div><em></em></a>
-<a href="w1z.html"><span>06</span><div><b>复盘与综合测验</b><small>用场景题串起这一周</small></div><em></em></a>
-</div></section>
-<section class="block" id="route">
-<div class="line"><h2>学习路线</h2><small>按掌握情况推进</small></div>
-<details open><summary>01　计算机基础 · 当前第 1 周</summary>
-<p>文件与终端 → 程序运行 → 变量与顺序 → 函数与参数 → 对象与方法 → Linux 与 ROS 2</p>
-<p>本周先完成理论周考，再核对电脑实操。第 2 周内容待上线。</p></details>
-<details><summary>02　机器人软件开发</summary><p>用 Python 整理小车的运行日志，再用 C++ 实现一个相同的功能，比较结果。</p></details>
-<details><summary>03　视觉感知</summary><p>从图片中找出物体，用深度数据估计距离，分析哪些场景误差大。</p></details>
-<details><summary>04　导航与多机协同</summary><p>从单机仿真开始，在同一张虚拟地图对比单机与多机巡查表现。</p></details>
-<details><summary>05　具身智能</summary><p>把图像和文字指令结合起来，让虚拟助手选择下一步动作。先做简单规则，再尝试视觉语言动作模型（VLA）。</p></details>
-</section>
-<section id="tools"><h2>全部工具</h2>
+<button type="button" class="tutor-start" data-tutor>带着问题问 ChatGPT</button>
+<section id="tools"><h2>按需使用</h2>
 <div class="toolGrid">
-<div class="block"><b>练习与测验</b><a href="quiz.html">选择填空<span>↗</span></a><a href="exam.html">第 1 周周考<span>↗</span></a><a href="oral.html">每日一述<span>↗</span></a><a href="assess.html">摸底诊断<span>↗</span></a></div>
+<div class="block"><b>练习与测验</b><button id="quick" class="plain">三题热身</button><small id="due"></small><a href="quiz.html">选择填空<span>↗</span></a><a href="exam.html">第 1 周周考<span>↗</span></a><a href="oral.html">每日一述<span>↗</span></a><a href="assess.html">摸底诊断<span>↗</span></a></div>
 <div class="block"><b>复习与资料</b><a href="review.html">旧题回访<span>↗</span></a><a href="report.html">学习周报<span>↗</span></a><a href="glossary.html">术语词典<span>↗</span></a><a href="levels.html">题目分级<span>↗</span></a></div>
 <div class="block"><b>拓展与帮助</b><a href="weekly.html">往期精选<span>↗</span></a><a href="studio.html#research">科研记录<span>↗</span></a><a href="studio.html#project">项目里程碑<span>↗</span></a><a href="studio.html#jobs">就业准备<span>↗</span></a><a href="papers.html">论文卡<span>↗</span></a><a href="ask.html">提问与点子<span>↗</span></a><a href="diag.html">网络自检<span>↗</span></a></div>
 </div></section>
+</div>
 <footer>飞行笔记　/　无人机集群与具身智能</footer>
 </main>
 <dialog id="sheet" aria-labelledby="title">

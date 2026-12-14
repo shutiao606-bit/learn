@@ -69,3 +69,25 @@
 .studio #lab .picks button:disabled{cursor:default}
 .studio .picks .rightChoice:after,.studio .picks .wrongChoice:after{font-weight:700;font-size:18px}
 .studio #verdicts button b{flex:1}
+
+.guided-only,.guided #lab>.intro,.guided #lab>.switch,.guided #lab>[data-tutor],.guided #drives,.guided #practiceLinks>.back,.guided .mast nav{display:none}
+.guided .guided-only{display:block}
+.guided #pathIntro{padding:20px 0}
+.guided #pathIntro a{font-size:15px;font-weight:600;color:var(--accent-ink)}
+.guided #pathIntro h1{font-size:clamp(21px,4.3vw,30px);margin:10px 0 4px}
+.guided #pathIntro p{font-size:15px;color:var(--muted)}
+.guided #practiceLinks p{font-size:16px;line-height:1.65;margin-top:12px}
+.guided #guessBox:has(#practiceLinks:not([hidden])) :is(#guesses,#guessResult){display:none}
+.guided #guessBox:has(#practiceLinks:not([hidden])){border-color:var(--accent)}
+.guided #playback button[hidden]{display:none}
+.guided #lab .layout{align-items:start}
+@media(max-width:780px){
+ .guided #pathIntro{padding:10px 0 14px}
+ .guided #paths .layout{gap:12px}
+ .guided #paths .block{padding:14px}
+ .guided #paths .pathboard{margin:12px 0}
+ .guided #paths .block>.note{display:none}
+}
+
+.guided #practiceLinks>small,.guided #practiceLinks>code{display:none}
+.guided #practiceLinks{padding:0;background:transparent}

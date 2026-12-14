@@ -17,7 +17,9 @@
     const growth=['growth','research','project','jobs'].includes(section);
     $('lab').hidden=growth;
     $('growth').hidden=!growth;
-    const active=['paths','trace','verify'].includes(section)?section:'lab';
+    const guided=section==='start';
+    document.body.classList.toggle('guided',guided);
+    const active=guided?'paths':['paths','trace','verify'].includes(section)?section:'lab';
     for(const key of ['paths','trace','verify','lab']){
       $(key==='lab'?'terminal':key).hidden=growth||active!==key;
     }
