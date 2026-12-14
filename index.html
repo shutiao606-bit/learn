@@ -2,236 +2,80 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
-<title>学习主页</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c6558">
+<title>飞行笔记 · 学习主页</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
-
-<header class="hero">
-  <p class="chip">第 1 周 · 11/16 开课</p>
-  <h1>学习主页</h1>
-  <p class="lede">无人机集群 + VLA ｜ 手机读，电脑练</p>
-</header>
-
-<h2>当前进度</h2>
-<div class="card" id="progress">
-  <p><strong>11/13</strong> 第 1 周内容已更新：<strong>11/16（周一）开课</strong>，从 ⓪ 开课卡开始读。</p>
-  <p class="hint">这一行在推送网页时同步更新。</p>
+<body class="home">
+<header class="mast"><div class="shell">
+<a class="brand" href="#today"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#10685a"/><path fill="#e3f7c7" d="M6 19 33 8 22 34l-4-11 8-9-10 7z"/></svg>飞行笔记</a>
+<nav aria-label="学习导航"><a href="#today">今日</a><a href="#cards">卡片</a><a href="#route">路线</a><a href="#tools">工具</a></nav>
+</div></header>
+<main class="shell" id="today">
+<section class="vista">
+<div class="heroCopy">
+<div class="season" id="season">第 1 周 · 计算机基础</div>
+<h1 id="headline">今天，练三道题</h1>
+<p id="hint">从文件路径到程序运行，一次一题，答完看讲解。</p>
+<div class="actions"><button id="begin">开始热身 <span>→</span></button><a href="exam.html" id="alt">第 1 周周考</a></div>
+</div></section>
+<div id="progress" aria-live="polite"></div>
+<div class="dashboard">
+<section class="block tracker">
+<div class="line"><h2>本周进度</h2><small>当前浏览器</small></div>
+<div class="meters">
+<a href="#cards"><small>卡片已答</small><b id="count">— / 8</b></a>
+<a href="exam.html"><small>理论周考</small><b id="theory">暂无记录</b></a>
+<button id="lab"><small>电脑实操 ↗</small><b id="practice">待自查</b></button>
 </div>
-
-<h2>本周热门 · 第 1 期</h2>
-<p class="hint">每周日刷新，10 分钟看完，目的是不闭门造车。</p>
-
-<div class="hot">
-  <h3>aerial-autonomy-stack ｜ 660★ ｜ 昨天还在更新</h3>
-  <p class="why">PX4/ArduPilot/Betaflight + ROS2 + YOLO + Jetson，开发/仿真/部署一条龙。这就是你 6 周后要自己搭的东西的"标准答案版本"。</p>
-  <p class="meta">只看 <code>start_here/</code> 里那份 BOM</p>
-</div>
-
-<div class="hot">
-  <h3>Langostino ｜ 553★ ｜ Python</h3>
-  <p class="why">树莓派 + iNav 固件 + 激光雷达的另一条路线——和 AAS 的 PX4 路线对照着看，才知道"自主飞行"不止一种搭法。</p>
-  <p class="meta">两个仓库的顶层目录对照着看</p>
-</div>
-
-<div class="hot">
-  <h3>FlowPilot（北理工，11/2 接收）</h3>
-  <p class="why">世界-动作模型直接输出飞行动作，砍掉"感知→规划→控制"三段式——正是"集群 + 具身智能"的交汇点。</p>
-  <p class="meta">只看摘要第一句和结论一句</p>
-</div>
-
-<a class="nav-card" href="weekly.html">
-  <strong>看全部 5 条 →</strong>
-  <span>本期还有小米 VLA、Psi0 人形模型；附「怎么靠目录读一个仓库」和术语小抄</span>
-</a>
-
-<h2>优先级</h2>
-<div class="card">
-  <p>每道题前面标了等级，按<strong>"不会它会怎样"</strong>分级，不是按难易：</p>
-  <p><span class="lv lv-s">必会</span> 不会就卡住后面，这周必须拿下<br>
-     <span class="lv lv-a">该懂</span> 这周答不出也行，下周还会再见<br>
-     <span class="lv lv-b">知道</span> 说一句就行<br>
-     <span class="lv lv-c">可跳</span> 现在跳过没关系</p>
-  <p class="hint">15 分钟档只答「必会」，45 分钟答「必会+该懂」，3 小时全做。</p>
-</div>
-<a class="nav-card" href="levels.html">
-  <strong>四级怎么定的 · 详细规则</strong>
-  <span>为什么这么分 · 每级的下限是什么 · 按时间档怎么用</span>
-</a>
-
-<h2>本周 · 第 1 周（电脑、文件、终端）</h2>
-<p class="hint">七张卡按顺序读，读完一张答一张。前面没答完，不进下一张。</p>
-
-<a class="nav-card" href="w1a.html">
-  <strong>⓪ 开课：这一周怎么学</strong>
-  <span>三档时间 → 六天怎么排 → 三条铁律 → Anki 怎么建</span>
-</a>
-<a class="nav-card" href="w1.html">
-  <strong>① 路径与目录</strong>
-  <span>为什么需要路径 → 绝对 vs 相对 → 三个必须记住的词</span>
-</a>
-<a class="nav-card" href="w1b.html">
-  <strong>②A 一条命令怎么跑起来</strong>
-  <span>只讲三个角色：终端 / shell / 程序 → 四步 → 报错断在哪一步</span>
-</a>
-<a class="nav-card" href="w1b2.html">
-  <strong>②B 它凭什么找得到</strong>
-  <span>只讲 PATH 和参数 → 程序名靠通讯录，参数靠当前目录 → 退出码</span>
-</a>
-<a class="nav-card" href="w1c.html">
-  <strong>③ 进程是什么</strong>
-  <span>程序 vs 进程 → PID → 对上 PX4 / Gazebo / YOLO</span>
-</a>
-<a class="nav-card" href="w1d.html">
-  <strong>④ Windows 路径 vs Linux 路径</strong>
-  <span>几栋楼 vs 一棵树 → 对比表 → WSL 的 /mnt/c → 四个坑</span>
-</a>
-<a class="nav-card" href="w1e.html">
-  <strong>⑤ 电脑实操：进目录、列文件、看路径</strong>
-  <span>三条命令 → 五步走 → Tab 补全 → 五种报错 → 本周任务清单</span>
-</a>
-<a class="nav-card" href="w1z.html">
-  <strong>⑥ 复盘与综合测验</strong>
-  <span>五句话串起整周 → 7 道混合题 → 过关标准</span>
-</a>
-
-<h2>手机上随手用</h2>
-<a class="nav-card" href="glossary.html">
-  <strong>术语词典</strong>
-  <span>52 个词，一句话 + 一个类比；带搜索，读论文卡住时查</span>
-</a>
-<a class="nav-card" href="papers.html">
-  <strong>论文卡</strong>
-  <span>6 篇和方向对得上的文献，每条写清「什么时候该读」；附 10 分钟读法</span>
-</a>
-<a class="nav-card" href="oral.html">
-  <strong>每日一述</strong>
-  <span>随机抽一道题，出声说 60 秒；说不清就是还没懂</span>
-</a>
-
-<a class="nav-card" href="assess.html">
-  <strong>摸底诊断 · 看看从哪开始</strong>
-  <span>24 道题，分六个维度出分，告诉你先补哪两块</span>
-</a>
-<a class="nav-card" href="exam.html">
-  <strong>周考 · 过了才进下一周</strong>
-  <span>必会全对 + 总分 ≥ 80% 才算通过；没通过就重考</span>
-</a>
-<a class="nav-card" href="quiz.html">
-  <strong>选择填空</strong>
-  <span>18 道概念题，点一下就能答，交卷立刻出分并逐题讲解</span>
-</a>
-
-<h2>回头看</h2>
-<a class="nav-card" href="review.html">
-  <strong>旧题回访</strong>
-  <span>随机抽 3 道你答过的题，用现在的水平重答，和当时的答案并排看</span>
-</a>
-<a class="nav-card" href="report.html">
-  <strong>学习周报</strong>
-  <span>每周日更新：你写对了什么、哪里还含糊、和上周比变了什么</span>
-</a>
-
-<h2>下一周</h2>
-<a class="nav-card" id="w2-card" href="exam.html">
-  <strong id="w2-title">第 2 周 · 程序怎么跑起来 🔒</strong>
-  <span id="w2-sub">先过第 1 周周考，才能解锁</span>
-</a>
-
-<h2>卡住的时候</h2>
-<a class="nav-card" href="ask.html">
-  <strong>提问 · 记点子</strong>
-  <span>四格填完再问，一半问题自己就解决了；顺手想到的点子也记这儿</span>
-</a>
-<a class="nav-card" href="diag.html">
-  <strong>网络自检</strong>
-  <span>提交不上时先开这个：五步测出是网络不通，还是这个浏览器不让发</span>
-</a>
-
-<h2>怎么用</h2>
-<div class="card">
-  <ol>
-    <li><strong>手机上一张一张读</strong>，一屏一屏往下滑</li>
-    <li>读完在卡片底部<strong>答题区</strong>写答案</li>
-    <li>点 <strong>「提交到云端」</strong> —— 下次开对话我直接读，你什么都不用贴</li>
-    <li>提交不了（某台设备网络不通）就点「复制」，把文字贴回对话框，效果一样</li>
-  </ol>
-</div>
-<div class="analogy">
-  <strong>提交这一步不能省。</strong>我看不到你脑子里想的，只能看到你写下来的。没提交的答案 = 没答。
-</div>
-
-<h2>主线（一条路，不分叉）</h2>
-<ul class="route">
-  <li class="now">
-    <strong>计算机基础</strong>（6 周）
-    <span class="when">现在 · 第 1 周 · 11/16 开始</span>
-  </li>
-  <li>
-    Python / ROS2 复盘
-    <span class="when">基础打完后</span>
-  </li>
-  <li>
-    PX4 SITL / Gazebo 最小仿真
-    <span class="when">无人机集群的地基</span>
-  </li>
-  <li>
-    无人机集群
-    <span class="when">多机命名空间、状态与任务</span>
-  </li>
-  <li>
-    VLA 具身智能小项目
-    <span class="when">先做能跑通的小的</span>
-  </li>
-</ul>
-
-<h2>这一周怎么安排</h2>
-<table>
-  <tr><th>日期</th><th>卡片</th><th>设备</th></tr>
-  <tr><td>11/16 一</td><td>⓪ 开课 + ① 路径与目录</td><td>手机</td></tr>
-  <tr><td>11/17 二</td><td>②A 三个角色</td><td>手机</td></tr>
-  <tr><td>11/18 三</td><td>②B 凭什么找得到</td><td>手机</td></tr>
-  <tr><td>11/19 四</td><td>③ 进程是什么</td><td>手机</td></tr>
-  <tr><td>11/20 五</td><td>④ Windows vs Linux 路径</td><td>手机</td></tr>
-  <tr><td><strong>11/21 六</strong></td><td><strong>⑤ 电脑实操（固定时段）</strong></td><td><strong>电脑 20:00–22:00</strong></td></tr>
-  <tr><td>11/22 日</td><td>⑥ 复盘 + 周报 + 回访</td><td>手机</td></tr>
-</table>
-
-<h2>6 周计划</h2>
-<table>
-  <tr><th>周</th><th>主题</th><th>状态</th></tr>
-  <tr><td>1</td><td>电脑、文件、终端（路径 / 目录 / 进程）</td><td>待开始</td></tr>
-  <tr><td>2</td><td>程序怎么跑起来</td><td>—</td></tr>
-  <tr><td>3</td><td>读代码：顺序与变量</td><td>—</td></tr>
-  <tr><td>4</td><td>读代码：函数与参数</td><td>—</td></tr>
-  <tr><td>5</td><td>读代码：对象与方法</td><td>—</td></tr>
-  <tr><td>6</td><td>Linux + ROS2 复盘</td><td>—</td></tr>
-</table>
-<p class="hint">顺序不是日历。本周的电脑实操没做完，就不进下一周。</p>
-<p class="hint"><strong>电脑操作统一在周六 20:00–22:00 做</strong>，平时手机读卡不碰电脑，断了再续很麻烦。</p>
-
-<p class="foot">C:\Users\24281\学习\site</p>
-
-<script src="config.js"></script>
-<script src="net.js"></script>
-<script>
-(function () {
-  var t = document.getElementById('w2-title');
-  var sub = document.getElementById('w2-sub');
-  if (!t) return;
-  var rec = null;
-  try { rec = JSON.parse(localStorage.getItem('exam_w1') || 'null'); } catch (e) {}
-  if (rec && rec.pass) {
-    t.textContent = '第 2 周 · 程序怎么跑起来 ✅ 已解锁';
-    sub.textContent = '周考已过，等这一周内容上线';
-  }
-})();
-</script>
-
-<script src="nav.js"></script>
-</body>
-</html>
+<div class="segments" aria-hidden="true"></div>
+<p class="note" id="next">周考与实操分开记录，完成后再进入下一周。</p>
+</section>
+<section class="block shortcuts"><div class="line"><h2>常用工具</h2><a href="#tools">全部工具 ↗</a></div>
+<div class="short">
+<a href="quiz.html"><i><svg viewBox="0 0 24 24"><path d="M6 5h14v16H4V5h2M9 3h6v4H9zM8 14l3 3 5-6"/></svg></i>选择填空</a>
+<a href="review.html"><i><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6M12 7v6l3 2"/></svg></i>旧题回访</a>
+<a href="glossary.html"><i><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></i>术语词典</a>
+<a href="oral.html"><i><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></i>每日一述</a>
+</div></section></div>
+<section id="cards">
+<div class="line"><h2>第 1 周 · 电脑、文件与终端</h2><a href="levels.html">题目分级 ↗</a></div>
+<a id="resume" hidden></a>
+<div class="lessons">
+<a href="w1a.html"><span>00</span><div><b>这一周怎么学</b><small>时间安排与学习方法</small></div><em></em></a>
+<a href="w1.html"><span>01</span><div><b>路径与目录</b><small>绝对路径和相对路径</small></div><em></em></a>
+<a href="w1b.html"><span>02A</span><div><b>一条命令怎么运行</b><small>终端、Shell 和程序</small></div><em></em></a>
+<a href="w1b2.html"><span>02B</span><div><b>电脑怎么找到程序</b><small>PATH、参数与退出码</small></div><em></em></a>
+<a href="w1c.html"><span>03</span><div><b>程序与进程</b><small>区分文件与运行中的程序</small></div><em></em></a>
+<a href="w1d.html"><span>04</span><div><b>Windows 与 Linux 路径</b><small>盘符和 WSL 路径转换</small></div><em></em></a>
+<a href="w1e.html"><span>05</span><div><b>电脑实操</b><small>进入目录、列文件、确认位置</small></div><em></em></a>
+<a href="w1z.html"><span>06</span><div><b>复盘与综合测验</b><small>用场景题串起这一周</small></div><em></em></a>
+</div></section>
+<section class="block" id="route">
+<div class="line"><h2>学习路线</h2><small>按掌握情况推进</small></div>
+<details open><summary>01　计算机基础 · 当前第 1 周</summary>
+<p>文件与终端 → 程序运行 → 变量与顺序 → 函数与参数 → 对象与方法 → Linux 与 ROS 2</p>
+<p>本周先完成理论周考，再核对电脑实操。第 2 周内容待上线。</p></details>
+<details><summary>02　机器人软件开发</summary><p>用 Python 整理小车的运行日志，再用 C++ 实现一个相同的功能，比较结果。</p></details>
+<details><summary>03　视觉感知</summary><p>从图片中找出物体，用深度数据估计距离，分析哪些场景误差大。</p></details>
+<details><summary>04　导航与多机协同</summary><p>从单机仿真开始，在同一张虚拟地图对比单机与多机巡查表现。</p></details>
+<details><summary>05　具身智能</summary><p>把图像和文字指令结合起来，让虚拟助手选择下一步动作。先做简单规则，再尝试视觉语言动作模型（VLA）。</p></details>
+</section>
+<section id="tools"><h2>全部工具</h2>
+<div class="toolGrid">
+<div class="block"><b>练习与测验</b><a href="quiz.html">选择填空<span>↗</span></a><a href="exam.html">第 1 周周考<span>↗</span></a><a href="oral.html">每日一述<span>↗</span></a><a href="assess.html">摸底诊断<span>↗</span></a></div>
+<div class="block"><b>复习与资料</b><a href="review.html">旧题回访<span>↗</span></a><a href="report.html">学习周报<span>↗</span></a><a href="glossary.html">术语词典<span>↗</span></a><a href="levels.html">题目分级<span>↗</span></a></div>
+<div class="block"><b>拓展与帮助</b><a href="weekly.html">往期精选<span>↗</span></a><a href="papers.html">论文卡<span>↗</span></a><a href="ask.html">提问与点子<span>↗</span></a><a href="diag.html">网络自检<span>↗</span></a></div>
+</div></section>
+<footer>飞行笔记　/　无人机集群与具身智能</footer>
+</main>
+<dialog id="sheet" aria-labelledby="title">
+<div class="line"><b id="title"></b><button id="close" aria-label="关闭">×</button></div>
+<div id="content" aria-live="polite"></div>
+</dialog>
+<script src="config.js"></script><script src="net.js"></script>
+<script src="nav.js"></script><script src="quizbank.js"></script><script src="home.js"></script>
+</body></html>

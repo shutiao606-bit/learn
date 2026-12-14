@@ -77,10 +77,10 @@ window.EXAMS = {
       },
       {
         lv: 's', type: 'fill',
-        q: '当前在 C:\\Users\\24281\\学习\\site，退回 C:\\Users\\24281 要在 Windows 里敲什么？',
+        q: '当前在 C:\\Users\\Student\\学习\\site，退回 C:\\Users\\Student 要在 Windows 里敲什么？',
         placeholder: 'cd ...',
         accept: ['cd ../..', 'cd ..\\..'],
-        why: 'site → 学习 → 24281 是两层，cd .. 一次退一层。'
+        why: 'site → 学习 → Student 是两层，cd .. 一次退一层。'
       },
       {
         lv: 'a', type: 'choice',

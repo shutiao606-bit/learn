@@ -16,7 +16,7 @@
 </header>
 
 <h1>选择填空</h1>
-<p class="sub">点一下就能答，答完立刻知道对错</p>
+<p class="sub">第 1 周 · 交卷后查看得分与逐题讲解</p>
 
 <div class="card">
   <p>这些题考的是<strong>「看一眼就知道对不对」的知识点</strong>——概念、路径、报错位置。写不出来的时候先用它找回手感。</p>
@@ -132,6 +132,8 @@
   }
 
   function markAll() {
+    if (submitted) return;
+    document.getElementById('submit').disabled=true;
     submitted = true;
     var whyBox = document.getElementById('why');
     whyBox.innerHTML = '<h2>逐题讲解</h2>';
@@ -191,6 +193,7 @@
     if (!wrong.length) { alert('全对，没有错题。'); return; }
     active = wrong;
     wrong.forEach(function (x) { delete state[x.id]; });
+    document.getElementById('submit').disabled=false;
     submitted = false;
     document.getElementById('result').style.display = 'none';
     document.getElementById('why').style.display = 'none';

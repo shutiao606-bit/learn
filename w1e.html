@@ -15,7 +15,7 @@
 </header>
 
 <h1>第 1 周 · 电脑实操</h1>
-<p class="sub">进目录、列文件、看自己站在哪 ｜ 11/20 · 第 5 张</p>
+<p class="sub">进目录、列文件、看自己站在哪</p>
 <p class="lv-sum"><span class="lv lv-s">必会</span> 5 道 · <span class="lv lv-a">该懂</span> 1 道 · <span class="lv lv-b">知道</span> 1 道</p>
 
 <h2>一、为什么必须动手</h2>
@@ -41,10 +41,10 @@
 
 <h2>三、打开终端</h2>
 <div class="card">
-  <p><strong>方法一（推荐）</strong>：<code>Win + X</code> → 选「终端」或「终端(管理员)」</p>
+  <p><strong>方法一（推荐）</strong>：<code>Win + X</code> → 选「终端」（普通权限即可）</p>
   <p><strong>方法二</strong>：<code>Win + R</code> → 输入 <code>powershell</code> → 回车</p>
   <p><strong>方法三</strong>：在任意文件夹的地址栏里直接输入 <code>powershell</code> 回车 —— <strong>终端会直接开在这个文件夹里</strong>，这个技巧以后很省事。</p>
-  <p>打开后默认位置一般是 <code>C:\Users\24281</code>。</p>
+  <p>先用 <code>pwd</code> 确认位置。示例中的 Student 代表你的用户名，请替换为自己的目录名。示例主目录为 <code>C:\Users\Student</code>。</p>
 </div>
 
 <h2>四、五步走（每一步先猜，再看）</h2>
@@ -54,7 +54,7 @@
     <li><strong>看这儿有什么</strong> —— 敲 <code>ls</code>。<br>找找有没有「学习」这个文件夹。</li>
     <li><strong>走进去</strong> —— 敲 <code>cd 学习</code>，然后再 <code>pwd</code> 确认。<br>如果 <code>pwd</code> 变了，说明你真的进去了。</li>
     <li><strong>再看一眼</strong> —— <code>ls</code>，找 <code>进度.md</code> 在不在。<br>在，就证明你这个"位置"是对的。</li>
-    <li><strong>退回来</strong> —— <code>cd ..</code>，再 <code>pwd</code>，应该回到 <code>C:\Users\24281</code>。</li>
+    <li><strong>退回来</strong> —— <code>cd ..</code>，再 <code>pwd</code>，应该回到 <code>C:\Users\Student</code>。</li>
   </ol>
 </div>
 <div class="analogy">
@@ -66,7 +66,7 @@
 <div class="card">
   <p>敲 <code>cd 学</code>，然后按 <strong>Tab</strong> 键 —— 会自动补成 <code>cd 学习</code>。</p>
   <p>如果补全了，说明名字对；如果没反应或补成别的，说明你打错了。这是<strong>最便宜的纠错方式</strong>。</p>
-  <p>长路径尤其有用：<code>cd C:\Users\24281\学习\site</code> 敲成 <code>cd C:\Us</code> + Tab + <code>学</code> + Tab 就行。</p>
+  <p>长路径尤其有用：<code>cd C:\Users\Student\学习\site</code> 敲成 <code>cd C:\Us</code> + Tab + <code>学</code> + Tab 就行。</p>
   <p>已经敲错一个字母，Tab 救不了你 —— 它是补全，不是纠错。但它会<strong>立刻暴露</strong>你敲错了。</p>
 </div>
 
@@ -104,11 +104,11 @@
 <div class="card">
   <p><strong>规则：命令自己敲，不许复制粘贴。</strong>复制是练手指，不是练脑子。</p>
   <ol>
-    <li>进到 <code>C:\Users\24281\学习</code>，确认 <code>进度.md</code> 在里面</li>
+    <li>进到 <code>C:\Users\Student\学习</code>，确认 <code>进度.md</code> 在里面</li>
     <li>在 <code>学习</code> 里进到 <code>site</code>，列出里面有几个 <code>.html</code> 文件</li>
-    <li>从 <code>site</code> 一路退回 <code>C:\Users\24281</code>（<strong>不许用绝对路径，只能用 <code>..</code></strong>）</li>
+    <li>从 <code>site</code> 一路退回 <code>C:\Users\Student</code>（<strong>不许用绝对路径，只能用 <code>..</code></strong>）</li>
     <li>跨盘：去 <code>E:\研究生\研一\学习资料\练习</code>，到了用 <code>pwd</code> 确认</li>
-    <li>回到 <code>C:\Users\24281\学习</code>，全程记录你敲了哪些命令</li>
+    <li>回到 <code>C:\Users\Student\学习</code>，全程记录你敲了哪些命令</li>
   </ol>
   <p class="hint">第 3 步和第 4 步是这周的真考点：一个考"相对路径走回来"，一个考"跨盘要显式切盘"。</p>
 </div>
@@ -141,7 +141,7 @@
 </div>
 
 <div class="answer-box">
-  <label><span class="lv lv-s">必会</span> Q3. 从 <code>C:\Users\24281\学习\site</code> 退回 <code>C:\Users\24281</code>，你需要敲几次 <code>cd ..</code>？为什么？</label>
+  <label><span class="lv lv-s">必会</span> Q3. 从 <code>C:\Users\Student\学习\site</code> 退回 <code>C:\Users\Student</code>，你需要敲几次 <code>cd ..</code>？为什么？</label>
   <textarea id="q3" placeholder="...次，因为..."></textarea>
 </div>
 

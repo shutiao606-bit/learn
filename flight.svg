@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 310" fill="none">
+<defs>
+ <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#b9dfdb"/><stop offset="1" stop-color="#f3efca"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#e3f3e8"/><stop offset=".3" stop-color="#e3f3e8" stop-opacity=".97"/><stop offset=".68" stop-color="#e3f3e8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="front" x2=".2" y2="1"><stop stop-color="#25857b"/><stop offset="1" stop-color="#12534e"/></linearGradient>
+ <g id="rotor"><ellipse rx="57" ry="9" stroke="#155850" stroke-width="1" fill="#f5ffff" opacity=".55"/><path d="M-53 2Q-32 -5 0 -2L50 -3Q26 4 0 2Z" fill="#174842"/><path d="M-9 1h18v14H-9z" fill="#153f40"/><rect x="-10" y="-1" width="20" height="7" fill="#f9fcf3" rx="3"/><path d="M-6 9H7" stroke="#f1a851" stroke-width="3"/></g>
+ <g id="pine"><path d="M0 0l-5 15h2l-5 10h3l-5 10h20L5 25h3L3 15h2z"/></g>
+ <pattern id="forest" width="56" height="47" patternUnits="userSpaceOnUse"><g fill="#114f4b"><use href="#pine" x="9" y="11"/><use href="#pine" x="23" y="1"/><use href="#pine" x="40" y="8"/><path d="M0 37h56v10H0z"/></g></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H1100V310H0z"/>
+<circle cx="922" cy="103" r="72" fill="#fff7d3"/>
+<g stroke="#fff" opacity=".67" stroke-width="2"><path d="M521 95h135m-102-7h70m367 12h109M708 37h68m-48-7h20"/></g>
+<path fill="#a5cfc3" d="M211 284l206-91 88 11 101-56 32 15 47-27 102 65 51-13 74-40 25 7 83-65 80 51v169H211Z"/>
+<path fill="#75b2a7" d="M304 271l230-56 63 7 131-59 45 21 56 17 105 54 90-60 76-24v139H304Z"/>
+<path fill="#53998f" d="M578 310l100-41 84-17 130-37 76-40 29 5 103-58v188Z"/>
+<path fill="url(#front)" d="M341 310l202-49 58-2 78-25 77 15 105 39 68-22 71-51 100-30v125Z"/>
+<path fill="#114f4b" d="M792 310l112-27 119-18 77-24v69Z"/>
+<path fill="url(#forest)" d="M883 295v-32h57v-12h57v-16h103v75Z"/>
+<g fill="#114f4b"><use href="#pine" transform="translate(1075 182) scale(2.5)"/><use href="#pine" transform="translate(1041 199) scale(1.7)"/><use href="#pine" transform="translate(1016 219) scale(1.6)"/></g>
+<path d="M356 232C560 260 625 112 550 126C472 143 581 275 772 160" stroke="#19756b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 8"/>
+<g transform="translate(814 101) rotate(-9)">
+<path d="M-23 6l-77-30m128 30 74-30" stroke="#21575a" stroke-width="13" stroke-linecap="round"/>
+<use href="#rotor" x="-100" y="-37"/><use href="#rotor" x="100" y="-37"/>
+<path d="M-38 10l-7 38m83-38 7 38" stroke="#123c3d" stroke-width="7" stroke-linecap="round"/>
+<path d="M-62-6Q-51-23-24-25h48Q51-22 62-6L44 23 23 31h-46l-21-8z" fill="#174849"/>
+<path d="M-62-6Q-51-23-24-25h48Q51-22 62-6L45 9H-45Z" fill="#fcfff5"/>
+<path d="M-48 -13L-27-21H30L47-13 24-9H-26Z" fill="#c2ddd5"/>
+<path d="M-35 6l-88 18m158-18 88 18" stroke="#255457" stroke-width="15" stroke-linecap="round"/>
+<path d="M-34 2l-88 18m156-18 88 18" stroke="#f1f6e8" stroke-width="9" stroke-linecap="round"/>
+<use href="#rotor" x="-125" y="9"/><use href="#rotor" x="125" y="9"/>
+<rect x="-19" y="16" width="38" height="31" rx="8" fill="#102e36" stroke="#578381" stroke-width="3"/>
+<circle cy="31" r="10" fill="#1a5960" stroke="#b7e6da" stroke-width="2"/><circle cx="-3" cy="28" r="3" fill="white"/>
+<path d="M-25 3h50" stroke="#205855" stroke-width="5" stroke-linecap="round"/></g>
+<path fill="url(#mist)" d="M0 0H1100V310H0z"/></svg>

@@ -16,7 +16,7 @@
 </header>
 
 <h1>周考</h1>
-<p class="sub">过了才进下一周</p>
+<p class="sub">第 1 周 · 理论考核与电脑实操分开记录</p>
 
 <div class="card">
   <p><strong>判定规则（两条都要满足）：</strong></p>
@@ -143,6 +143,8 @@
   }
 
   function grade() {
+    if (submitted) return;
+    document.getElementById('submit').disabled=true;
     submitted = true;
     graded = E.questions.filter(function (q) { return q.type !== 'short'; });
     var right = graded.filter(isRight).length;
@@ -181,7 +183,7 @@
     });
 
     result.style.display = '';
-    document.getElementById('verdict').textContent = pass ? '通过 ✅ 下一周解锁' : '未通过 ❌';
+    document.getElementById('verdict').textContent = pass ? '周考通过，请回主页核对电脑实操' : '未通过 ❌';
     document.getElementById('verdict').style.color = pass ? '#2f9e44' : '#c92a2a';
     document.getElementById('score-line').innerHTML =
       '计分题：<strong>' + right + ' / ' + total + '</strong>（需 ≥ ' +
@@ -213,6 +215,7 @@
 
   document.getElementById('retry').addEventListener('click', function () {
     state = {};
+    document.getElementById('submit').disabled=false;
     submitted = false;
     result.style.display = 'none';
     whyBox.style.display = 'none';

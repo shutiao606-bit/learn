@@ -17,10 +17,6 @@
     return f || 'index.html';
   }
 
-  function isDone(f) {
-    try { return !!localStorage.getItem('done_' + f); } catch (e) { return false; }
-  }
-
   var cur = here();
 
   // ---- 离线缓存（PWA）：只在 https/localhost 下注册 ----
@@ -63,41 +59,7 @@
   }
   showPending();
 
-  // 首页：给答过的卡片加角标
-  if (cur === 'index.html') {
-    // 进度环
-    var card = document.getElementById('progress');
-    if (card) {
-      var done = 0;
-      for (var j = 0; j < CARDS.length; j++) {
-        if (isDone(CARDS[j].f)) done++;
-      }
-      var C = 113.1; // 2πr，r = 18
-      var wrap = document.createElement('div');
-      wrap.className = 'ring-wrap';
-      wrap.innerHTML =
-        '<svg class="ring" viewBox="0 0 44 44">' +
-        '<circle class="ring-bg" cx="22" cy="22" r="18"></circle>' +
-        '<circle class="ring-fg" cx="22" cy="22" r="18" ' +
-        'stroke-dasharray="' + C + '" ' +
-        'stroke-dashoffset="' + (C * (1 - done / CARDS.length)) + '"></circle>' +
-        '</svg>' +
-        '<span class="ring-num">' + done + '/' + CARDS.length + '</span>';
-      card.insertBefore(wrap, card.firstChild);
-    }
-
-    var links = document.querySelectorAll('a.nav-card');
-    for (var i = 0; i < links.length; i++) {
-      var href = links[i].getAttribute('href');
-      if (href && isDone(href)) {
-        var s = document.createElement('span');
-        s.className = 'done-badge';
-        s.textContent = '✓ 已答';
-        links[i].appendChild(s);
-      }
-    }
-    return;
-  }
+  if (cur === 'index.html') return;
 
   // 卡片页：底部插入上一张 / 下一张
   var idx = -1;
@@ -105,6 +67,47 @@
     if (CARDS[k].f === cur) { idx = k; break; }
   }
   if (idx < 0) return;
+
+  document.querySelectorAll('table').forEach(table => {
+    const scroller = document.createElement('div');
+    scroller.className='tableScroll';
+    scroller.tabIndex=0;
+    scroller.setAttribute('aria-label','对照表，可横向滑动');
+    table.before(scroller);
+    scroller.append(table);
+    if (scroller.scrollWidth > scroller.clientWidth + 1) {
+      const cue=document.createElement('small');
+      cue.className='hint';
+      cue.textContent='左右滑动查看完整表格 →';
+      scroller.before(cue);
+    }
+  });
+
+  // 章节跳转和本机续读，不改变答题状态
+  const headings = Array.from(document.querySelectorAll('h2'));
+  const intro = document.querySelector('.sub') || document.querySelector('h1');
+  if (headings.length && intro) {
+    const menu = document.createElement('details');
+    menu.className = 'chapters';
+    const title = document.createElement('summary');
+    title.textContent = '本卡目录 · ' + headings.length + ' 节';
+    menu.append(title);
+    headings.forEach((h,i) => {
+      if (!h.id) h.id = 'part-' + i;
+      const jump = document.createElement('a');
+      jump.href = '#' + h.id;
+      jump.textContent = h.textContent;
+      jump.onclick = () => { menu.open = false; };
+      menu.append(jump);
+    });
+    intro.after(menu);
+    function remember() {
+      const part = headings.filter(h => h.getBoundingClientRect().top < innerHeight * 0.38).pop();
+      try { localStorage.setItem('flight.resume',JSON.stringify({file:cur,id:part?.id || '',name:part?.textContent || ''})); } catch {}
+    }
+    window.addEventListener('pagehide',remember);
+    document.addEventListener('visibilitychange',()=>{if (document.hidden) remember();});
+  }
 
   var prev = CARDS[idx - 1];
   var next = CARDS[idx + 1];

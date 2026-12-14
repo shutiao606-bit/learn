@@ -1,12 +1,12 @@
 {
-  "name": "学习卡片",
+  "name": "飞行笔记 · 学习卡片",
   "short_name": "学习",
-  "description": "无人机集群 + VLA 的每周学习卡片",
+  "description": "无人机集群 + VLA 的每周飞行笔记 · 学习卡片",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f6f8",
-  "theme_color": "#2563eb",
+  "background_color": "#f5f8f7",
+  "theme_color": "#106859",
   "lang": "zh-CN",
   "icons": [
     {

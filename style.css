@@ -17,16 +17,16 @@
   --s6: 32px;
   --s7: 48px;
 
-  --bg: #f5f6f8;
+  --bg: #f5f8f7;
   --card: #ffffff;
   --fg: #16181d;
   --muted: #5f6672;
   --line: #e4e7ec;
   --line-strong: #d0d5dd;
 
-  --accent: #2563eb;
-  --accent-ink: #1d4ed8;
-  --accent-soft: #eaf1ff;
+  --accent: #106859;
+  --accent-ink: #07594d;
+  --accent-soft: #e1f3eb;
 
   --warn: #b45309;
   --warn-soft: #fff8ea;
@@ -53,9 +53,9 @@
     --line: #262b35;
     --line-strong: #343b48;
 
-    --accent: #7aa2ff;
-    --accent-ink: #a8c2ff;
-    --accent-soft: #1a2333;
+    --accent: #69cab1;
+    --accent-ink: #93dcc7;
+    --accent-soft: #1b3834;
 
     --warn: #f0c674;
     --warn-soft: #221d15;
@@ -370,7 +370,7 @@ textarea::placeholder { color: var(--muted); opacity: .8; }
 textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, .18);            /* 兜底 */
+  box-shadow: 0 0 0 3px rgba(16, 104, 89, .18);            /* 兜底 */
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
@@ -605,14 +605,14 @@ button.cloud { background: #15803d; }
 /* 1. 页面底：顶部一层极淡色晕，白卡自然浮起来 */
 body {
   background:
-    radial-gradient(900px 380px at 50% -160px, rgba(37, 99, 235, .10), transparent 72%),
+    radial-gradient(900px 380px at 50% -160px, rgba(16, 104, 89, .10), transparent 72%),
     var(--bg);
   background-attachment: fixed, scroll;
 }
 @media (prefers-color-scheme: dark) {
   body {
     background:
-      radial-gradient(900px 380px at 50% -160px, rgba(122, 162, 255, .14), transparent 72%),
+      radial-gradient(900px 380px at 50% -160px, rgba(106, 201, 177, .14), transparent 72%),
       var(--bg);
   }
 }
@@ -630,7 +630,7 @@ h2 {
   letter-spacing: -.008em;
   padding-left: var(--s3);
   border-left: 3px solid transparent;
-  border-image: linear-gradient(180deg, var(--accent), #7c5cff) 1;
+  border-image: linear-gradient(180deg, var(--accent), #34a488) 1;
   border-image-slice: 1;
   border-radius: 0;
 }
@@ -677,8 +677,8 @@ h2 {
 
 /* 6. 按钮：主按钮带一点纵向渐变和投影 */
 button {
-  background: linear-gradient(180deg, #3b74f5, #2563eb);
-  box-shadow: 0 1px 2px rgba(16, 24, 40, .12), 0 6px 16px -12px rgba(37, 99, 235, .8);
+  background: linear-gradient(180deg, #188071, #106859);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .12), 0 6px 16px -12px rgba(16, 104, 89, .8);
   border-radius: 13px;
 }
 button.cloud {
@@ -690,7 +690,7 @@ button.secondary {
   box-shadow: none;
 }
 @media (prefers-color-scheme: dark) {
-  button { background: linear-gradient(180deg, #4d82ff, #3466e8); }
+  button { background: linear-gradient(180deg, #217c70, #136959); }
   button.cloud { background: linear-gradient(180deg, #37a86b, #2b8a58); }
   button.secondary { background: var(--card); }
 }
@@ -757,7 +757,7 @@ button.secondary {
   z-index: 60;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, var(--accent), #7c5cff);
+  background: linear-gradient(90deg, var(--accent), #34a488);
   animation: rbar-grow linear;
   animation-timeline: scroll(root block);
   pointer-events: none;
@@ -918,7 +918,7 @@ button.secondary {
   height: 100%;
   width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), #7c5cff);
+  background: linear-gradient(90deg, var(--accent), #34a488);
   transition: width 1s linear;
 }
 .oral-hist { margin: 0; padding-left: 1.1em; line-height: 1.9; }
@@ -936,8 +936,8 @@ button.secondary {
   font-size: 26px;
   line-height: 1;
   color: #fff;
-  background: linear-gradient(140deg, var(--accent), #7c5cff);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, .38);
+  background: linear-gradient(140deg, var(--accent), #34a488);
+  box-shadow: 0 6px 20px rgba(16, 104, 89, .38);
   z-index: 60;
   cursor: pointer;
 }
@@ -985,7 +985,7 @@ button.secondary {
 .fab-tab.on {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(37, 99, 235, .08);
+  background: rgba(16, 104, 89, .08);
 }
 #fab-text { width: 100%; box-sizing: border-box; min-height: 84px; }
 
@@ -995,7 +995,7 @@ button.secondary {
   align-items: center;
   gap: var(--s2);
   padding: 10px var(--s4);
-  background: linear-gradient(90deg, rgba(37, 99, 235, .12), rgba(124, 92, 255, .12));
+  background: linear-gradient(90deg, rgba(16, 104, 89, .12), rgba(124, 92, 255, .12));
   border-bottom: 1px solid var(--line);
   font-size: .95em;
 }
@@ -1085,7 +1085,7 @@ button.secondary {
 
 @keyframes flowPulse {
   0%, 72%, 100% { border-color: var(--line); box-shadow: none; }
-  8%, 26% { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, .13); }
+  8%, 26% { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16, 104, 89, .13); }
 }
 
 .flow-arrow {
@@ -1186,7 +1186,7 @@ button.secondary {
   color: #fff;
   font-family: inherit;
   font-size: .95em;
-  background: linear-gradient(140deg, var(--accent), #7c5cff);
+  background: linear-gradient(140deg, var(--accent), #34a488);
 }
 
 .qz {
@@ -1213,7 +1213,7 @@ button.secondary {
 }
 .qz-opt.on {
   border-color: var(--accent);
-  background: rgba(37, 99, 235, .09);
+  background: rgba(16, 104, 89, .09);
 }
 .qz-opt.ans {
   border-color: #2f9e44;
@@ -1259,8 +1259,35 @@ button.secondary {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), #7c5cff);
+  background: linear-gradient(90deg, var(--accent), #34a488);
   transition: width .5s ease;
 }
 .bar-num { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .qz-why-q { margin: 0 0 4px; font-size: .93em; color: #2f9e44; }
+
+/* 课程阅读与手机交互 */
+.chapters{margin:18px 0;padding:0 16px;border-radius:15px;border:1px solid var(--line);background:var(--card)}
+.chapters summary{font-size:15px;padding:12px 0;cursor:pointer;color:var(--accent-ink);font-weight:600}
+.chapters a{display:block;border-top:1px solid var(--line);font-size:15px;padding:10px 0}
+body:not(.home) h2{scroll-margin-top:80px}
+body:not(.home) .topbar{min-height:55px}
+body:has(.qz-bar) .topbar{position:relative}
+.qz-bar button{flex:none;min-width:84px}
+.qz-bar button:disabled{display:none}
+.qz-fill,input[type=text],textarea{font-size:16px}
+.qz-opt,.qz-head{overflow-wrap:anywhere}
+@media(max-width:760px){
+  body:not(.home) #fab{bottom:calc(85px + env(safe-area-inset-bottom));width:43px;height:43px;min-height:43px;right:8px}
+  body:not(.home) .btn-row{position:relative}
+  body:not(.home) .topbar .where{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+@media(max-width:760px){
+  .tableScroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .tableScroll th,.tableScroll td{padding:9px}
+  body:has(.topbar):not(:has(.qz-bar)) #fab{top:calc(6px + env(safe-area-inset-top));bottom:auto;right:10px;min-height:41px;width:41px;height:41px;padding:0;z-index:23}
+  body:has(.topbar):not(:has(.qz-bar)) .topbar{padding-right:62px}
+  body:has(.qz-bar) #fab{position:static;display:block;margin:24px auto;padding:0}
+  body:has(.qz-bar) .qz-bar{top:env(safe-area-inset-top)}
+}

@@ -62,7 +62,7 @@ window.BANK = [
   "title": "第 1 周 · 路径与目录",
   "key": "w1_q4",
   "lv": "s",
-  "q": "Q4. 当前目录是 C:\\Users\\24281 时，学习\\进度.md 指向的完整路径是什么？"
+  "q": "Q4. 当前目录是 C:\\Users\\Student 时，学习\\进度.md 指向的完整路径是什么？"
  },
  {
   "file": "w1.html",
@@ -242,7 +242,7 @@ window.BANK = [
   "title": "第 1 周 · Windows 路径 vs Linux 路径",
   "key": "w1d_q4",
   "lv": "a",
-  "q": "Q4. 你在 Linux 里敲 cd C:\\Users\\24281，为什么会失败？错在哪两层？"
+  "q": "Q4. 你在 Linux 里敲 cd C:\\Users\\Student，为什么会失败？错在哪两层？"
  },
  {
   "file": "w1d.html",
@@ -260,7 +260,7 @@ window.BANK = [
   "title": "第 1 周 · Windows 路径 vs Linux 路径",
   "key": "w1d_q6",
   "lv": "b",
-  "q": "Q5. 用\"挂载点\"这个词，解释为什么 /mnt/c/Users/24281 能看到 Windows 的文件。"
+  "q": "Q5. 用\"挂载点\"这个词，解释为什么 /mnt/c/Users/Student 能看到 Windows 的文件。"
  },
  {
   "file": "w1e.html",
@@ -287,7 +287,7 @@ window.BANK = [
   "title": "第 1 周 · 电脑实操：进目录、列文件、看路径",
   "key": "w1e_q3",
   "lv": "s",
-  "q": "Q3. 从 C:\\Users\\24281\\学习\\site 退回 C:\\Users\\24281，你需要敲几次 cd ..？为什么？"
+  "q": "Q3. 从 C:\\Users\\Student\\学习\\site 退回 C:\\Users\\Student，你需要敲几次 cd ..？为什么？"
  },
  {
   "file": "w1e.html",
@@ -359,7 +359,7 @@ window.BANK = [
   "title": "第 1 周 · 复盘与综合测验",
   "key": "w1z_q4",
   "lv": "a",
-  "q": "Q4. 当前目录是 C:\\Users\\24281\\学习，..\\..\\Windows 指向哪里？"
+  "q": "Q4. 当前目录是 C:\\Users\\Student\\学习，..\\..\\Windows 指向哪里？"
  },
  {
   "file": "w1z.html",
@@ -368,7 +368,7 @@ window.BANK = [
   "title": "第 1 周 · 复盘与综合测验",
   "key": "w1z_q5",
   "lv": "s",
-  "q": "Q5. 把 C:\\Users\\24281\\学习\\进度.md 翻译成 WSL 里的路径。再说一句：为什么盘符要变？"
+  "q": "Q5. 把 C:\\Users\\Student\\学习\\进度.md 翻译成 WSL 里的路径。再说一句：为什么盘符要变？"
  },
  {
   "file": "w1z.html",

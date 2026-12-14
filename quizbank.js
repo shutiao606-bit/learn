@@ -70,17 +70,17 @@ window.QUIZ = [
   },
   {
     id: 'q9', lv: 's', type: 'fill',
-    q: '把 C:\\Users\\24281\\学习\\进度.md 翻译成 WSL 里的路径：',
+    q: '把 C:\\Users\\Student\\学习\\进度.md 翻译成 WSL 里的路径：',
     placeholder: '/mnt/...',
-    answers: ['/mnt/c/Users/24281/学习/进度.md'],
+    answers: ['/mnt/c/Users/Student/学习/进度.md'],
     why: '盘符 → /mnt/小写盘符，反斜杠全部换成正斜杠。'
   },
   {
     id: 'q10', lv: 's', type: 'fill',
-    q: '当前在 C:\\Users\\24281\\学习\\site，要退回 C:\\Users\\24281，敲什么？（一条命令）',
+    q: '当前在 C:\\Users\\Student\\学习\\site，要退回 C:\\Users\\Student，敲什么？（一条命令）',
     placeholder: 'cd ...',
     answers: ['cd ../..', 'cd ..\\..', 'cd .. / ..'],
-    why: 'site → 学习 → 24281 是两层。cd .. 一次退一层，所以用 cd ..\\..。'
+    why: 'site → 学习 → Student 是两层。cd .. 一次退一层，所以用 cd ..\\..。'
   },
   {
     id: 'q11', lv: 's', type: 'choice',
@@ -119,7 +119,7 @@ window.QUIZ = [
   },
   {
     id: 'q16', lv: 'b', type: 'choice',
-    q: '同一个程序你同时打开了三次，任务管理器里会看到什么？',
+    q: '一份脚本被独立启动三次，每次只创建一个进程，且都还在运行。共有几个脚本进程？',
     options: ['一个进程', '三个进程', '三个程序文件', '什么都没有'],
     answer: 1,
     why: '程序只有一份，进程可以有多个。训练脚本起多进程时就是这样。'

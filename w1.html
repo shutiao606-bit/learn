@@ -15,7 +15,7 @@
 </header>
 
 <h1>第 1 周 · 路径与目录</h1>
-<p class="sub">手机读，电脑练 ｜ 11/16 开课 · 第 1 张</p>
+<p class="sub">示例中 Student 代表 Windows 用户名</p>
 <p class="lv-sum"><span class="lv lv-s">必会</span> 4 道 · <span class="lv lv-a">该懂</span> 2 道 · <span class="lv lv-b">知道</span> 0 道</p>
 
 <h2>一、为什么要有「路径」</h2>
@@ -34,8 +34,8 @@
   <span class="tag">路径 Path</span>
   <p><strong>路径 = 从根出发，一层一层走到目标文件的完整路线。</strong></p>
   <p>看这个：</p>
-  <p><code>C:\Users\24281\学习\进度.md</code></p>
-  <p>从左往右读：<code>C:</code> → <code>Users</code> → <code>24281</code> → <code>学习</code> → <code>进度.md</code></p>
+  <p><code>C:\Users\Student\学习\进度.md</code></p>
+  <p>从左往右读：<code>C:</code> → <code>Users</code> → <code>Student</code> → <code>学习</code> → <code>进度.md</code></p>
 </div>
 <div class="analogy">
   就像快递地址：北京市 → 海淀区 → 中关村大街 1 号 → 302 室。少写一层，快递就送不到。
@@ -52,7 +52,7 @@
 <h3>绝对路径 vs 相对路径</h3>
 <table>
   <tr><th></th><th>从哪开始写</th><th>例子</th><th>特点</th></tr>
-  <tr><td><strong>绝对路径</strong></td><td>从<strong>根</strong></td><td><code>C:\Users\24281\学习\进度.md</code></td><td>在哪都能用</td></tr>
+  <tr><td><strong>绝对路径</strong></td><td>从<strong>根</strong></td><td><code>C:\Users\Student\学习\进度.md</code></td><td>在哪都能用</td></tr>
   <tr><td><strong>相对路径</strong></td><td>从<strong>当前目录</strong></td><td><code>学习\进度.md</code></td><td>换个当前目录就指错</td></tr>
 </table>
 <div class="analogy">
@@ -62,7 +62,7 @@
 <h2>三、目录是什么</h2>
 <pre class="tree">C:\
 ├── Users\
-│   └── 24281\          <span class="mut">← 你的用户目录</span>
+│   └── Student\          <span class="mut">← 你的用户目录</span>
 │       ├── 学习\        <span class="hi">← 当前目录在这里</span>
 │       │   ├── 进度.md
 │       │   └── site\
@@ -165,7 +165,7 @@
 
 <div class="answer-box">
   <label><span class="lv lv-s">必会</span> Q2. 下面两个路径分别是哪个系统的？</label>
-  <textarea id="q2" placeholder="A. C:\Users\24281\学习 → &#10;B. /home/px4/ros2_ws → "></textarea>
+  <textarea id="q2" placeholder="A. C:\Users\Student\学习 → &#10;B. /home/px4/ros2_ws → "></textarea>
 </div>
 
 <div class="answer-box">
@@ -174,7 +174,7 @@
 </div>
 
 <div class="answer-box">
-  <label><span class="lv lv-s">必会</span> Q4. 当前目录是 <code>C:\Users\24281</code> 时，<code>学习\进度.md</code> 指向的完整路径是什么？</label>
+  <label><span class="lv lv-s">必会</span> Q4. 当前目录是 <code>C:\Users\Student</code> 时，<code>学习\进度.md</code> 指向的完整路径是什么？</label>
   <textarea id="q4" placeholder="完整路径："></textarea>
 </div>
 

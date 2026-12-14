@@ -1,11 +1,13 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-v1';
+const CACHE = 'learn-v2-flight';
 
 const CORE = [
   './',
   './index.html',
-  './style.css',
+  './style.css', './home.css', './home.js', './flight.svg', './quizbank.js',
+  './quiz.html', './exam.html', './exambank.js', './submit.js',
+  './w1a.html', './w1.html', './w1b.html', './w1b2.html', './w1c.html', './w1d.html', './w1e.html', './w1z.html',
   './nav.js',
   './config.js',
   './net.js',
@@ -25,7 +27,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        if (k !== CACHE) return caches.delete(k);
+        if (k.startsWith('learn-') && k !== CACHE) return caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -49,7 +51,7 @@ self.addEventListener('fetch', function (e) {
       return res;
     }).catch(function () {
       return caches.match(req).then(function (hit) {
-        return hit || caches.match('./index.html');
+        return hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error());
       });
     })
   );
