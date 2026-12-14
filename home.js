@@ -120,6 +120,7 @@
         if(!ok){misses.push(item);options[n].classList.add('incorrect');}
         options[item.answer].classList.add('correct');
         node('p',(ok?'答对了。':'正确选项是 '+String.fromCharCode(65+item.answer)+'。')+item.why);
+        window.FlightTutor?.question(box,item);
         action(i===2?'查看结果':'下一题 →',()=>i===2?finish():question(i+1)).focus();
       },'choice'));
     }

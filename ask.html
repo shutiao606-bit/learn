@@ -15,11 +15,12 @@
 </header>
 
 <h1>提问与点子</h1>
-<p class="sub">卡住时 3 秒记下来，想到好点子也记下来 ｜ 我开课第一件事就读这个</p>
+<p class="sub">想现在讨论就复制问题去 ChatGPT，想留到以后就保留本机草稿。</p>
 
-<h2>一、为什么要先自己问三句</h2>
+<button type="button" class="tutor-start" data-tutor>整理问题，去问 ChatGPT</button>
+<h2>一、怎样描述卡住的地方</h2>
 <div class="card">
-  <p>不是让你别问。是<strong>会问问题的人，学得比不会问的人快一倍</strong>。</p>
+  <p>说清楚已经试过什么，老师就能从你卡住的地方讲起。</p>
   <p>"老师，跑不起来"这句话，谁也帮不了你。而下面这种，一句话就能定位：</p>
   <div class="analogy" style="margin-top:var(--s3)">
     "我在 WSL 里 <code>cd ~/ros2_ws</code>，报 <code>No such file or directory</code>。<br>
@@ -27,7 +28,7 @@
     我猜是工作空间名字记错了。"
   </div>
   <p><strong>所以这个框分四格</strong>：你在做什么 → 实际报什么 → 你猜什么 → 你想问什么。<br>
-  填完这四格，有一半的问题你自己就解决了。</p>
+  只填最后一格也可以。</p>
 </div>
 
 <h2>二、提问</h2>
@@ -38,7 +39,7 @@
 </div>
 
 <div class="answer-box">
-  <label>2. 实际看到了什么？（<strong>报错原文照抄</strong>，别翻译、别总结）</label>
+  <label>2. 实际看到了什么？（只保留关键报错，先删掉账号和密钥）</label>
   <textarea id="q_err" placeholder="屏幕上那几行字，原样贴过来"></textarea>
 </div>
 
@@ -52,8 +53,12 @@
   <textarea id="q_ask" placeholder="是不是……？/ 为什么……？/ 下一步该看哪儿？"></textarea>
 </div>
 
+<div>
+  <button class="tutor-start" type="button" id="tutor-form">用这四格问 ChatGPT</button>
+<p class="hint">点击后先预览。下方的云端留言是单独的功能。</p>
+</div>
 <div class="btn-row">
-  <button class="cloud" onclick="sendAsk()">提交提问</button>
+  <button class="secondary" onclick="sendAsk()">提交云端留言</button>
   <button class="secondary" onclick="clearAsk()">清空</button>
 </div>
 <p class="hint" id="msg_ask"></p>
@@ -75,7 +80,7 @@
 </div>
 
 <div class="btn-row">
-  <button class="cloud" onclick="sendIdea()">提交点子</button>
+  <button class="cloud" onclick="sendIdea()">提交云端点子</button>
   <button class="secondary" onclick="clearIdea()">清空</button>
 </div>
 <p class="hint" id="msg_idea"></p>
@@ -83,11 +88,11 @@
 <div class="todo">
   <h2>提交之后</h2>
   <ul>
-    <li>内容直接进云端，<strong>我下次开课第一条就读</strong></li>
-    <li>提问我会批改，但会先让你自己答一遍上面第 3 格</li>
-    <li>点子我会判断：能不能变成一个学习任务；能，就排进后面的周</li>
+    <li>云端留言和点子会上传到原有留言箱，不会自动发送给 ChatGPT。</li>
+    <li>只想请 ChatGPT 帮忙时，用上面的提问按钮，复制后在对话里粘贴发送。</li>
+    <li>四格草稿和点子保存在本机。请勿填写密码、密钥或个人信息。</li>
   </ul>
-  <p class="hint">如果提交报错（有的浏览器拦请求），说明会把答案存在你手机里，刷新不丢，换微信打开再交一次即可。</p>
+  <p class="hint">云端提交失败时可能已加入待发送队列，联网后会自动重试。</p>
 </div>
 
 <p class="foot">手上有问题，先写下来，再纠结</p>
@@ -163,7 +168,7 @@ function sendAsk() {
   say('msg_ask', '提交中…', true);
   post({ card: '❓提问', week: (window.SB || {}).week || '', body: text, ua: navigator.userAgent.slice(0, 200) },
     () => {
-      say('msg_ask', '已提交。开课时我先看这个。', true);
+      say('msg_ask', '已提交云端留言。', true);
       [...ASK_IDS].forEach(id => { document.getElementById(id).value = ''; localStorage.removeItem('ask_' + id); });
     },
     e => say('msg_ask', '没提交上（' + e.message + '）。内容还在手机上，换微信打开再交一次。', false));
@@ -195,6 +200,7 @@ function clearIdea() {
 }
 </script>
 
+<script src="coach.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

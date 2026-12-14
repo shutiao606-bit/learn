@@ -1296,3 +1296,31 @@ body:has(.qz-bar) .topbar{position:relative}
 .cmp-col[hidden]{display:none}
 
 .cmp:has(.cmp-col[hidden]){grid-template-columns:1fr}
+
+/* 提问预览 */
+button.tutor-start,button.tutor-link,#tutor button,#tutor a{line-height:1.4;font-family:inherit;box-shadow:none;min-height:44px;border-radius:12px;cursor:pointer}
+button.tutor-start,button.tutor-link,#tutor button,#tutor .tutor-actions a{color:var(--accent-ink);background:var(--accent-soft);font-size:15px;font-weight:600;padding:9px 14px}
+button.tutor-start{display:block;width:100%;margin:14px 0}
+.shortcuts .tutor-start{margin-bottom:0}
+button.tutor-link{background:transparent;padding:6px 2px;text-align:left;font-size:14px;display:block}
+#tutor{box-sizing:border-box;color:var(--fg);background:var(--card);width:min(92vw,510px);max-width:none;max-height:90vh;max-height:90dvh;margin:auto;border:1px solid var(--line);border-radius:22px;padding:22px;overscroll-behavior:contain;box-shadow:0 24px 80px #001c2633;text-align:left}
+#tutor::backdrop{background:rgba(9,36,35,.53)}
+body:has(#tutor[open]){overflow:hidden}
+.tutor-head,#tutor-modes,.tutor-actions{display:flex;align-items:center;gap:8px}
+.tutor-head{justify-content:space-between;font-size:21px}
+#tutor-close{flex:none;width:44px;padding:0;font-size:24px}
+#tutor p{margin:8px 0 14px;color:var(--muted);font-size:15px;line-height:1.55}
+#tutor-modes button,#tutor .tutor-actions>*{flex:1 1 0;padding:8px 2px;display:grid;place-items:center;font-size:14px;line-height:1.4;text-decoration:none;box-sizing:border-box;min-height:44px}
+#tutor-modes button{background:var(--bg);border:1px solid var(--line);color:var(--fg)}
+#tutor-modes button[aria-pressed=true],#tutor #tutor-copy{color:white;background:#106859;border:1px solid #106859}
+#tutor label{display:block;font-size:15px;font-weight:600;margin:14px 0 6px}
+#tutor textarea{font:inherit;font-size:16px;line-height:1.5;background:var(--card);color:var(--fg);display:block;width:100%;min-height:0;height:auto;border:1px solid var(--line-strong);border-radius:12px;margin:0;padding:10px;resize:vertical;box-sizing:border-box}
+#tutor #tutor-preview{background:var(--bg);margin-bottom:14px}
+#tutor details{background:none;border:0;padding:0;margin:0;font-size:14px}
+#tutor summary{cursor:pointer;color:var(--accent-ink);font-size:14px;padding:6px 0}
+#tutor #tutor-status{font-size:14px;margin-bottom:6px}
+@media(max-width:480px){
+ #tutor{padding:14px;width:95vw;max-height:94dvh}
+ #tutor-modes,.tutor-actions{gap:5px}
+ #tutor #tutor-preview{height:clamp(112px,21dvh,168px)}
+}

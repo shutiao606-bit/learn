@@ -31,6 +31,7 @@
 <p class="foot">看见差别，才叫进步</p>
 
 <script src="questions.js"></script>
+<script src="coach.js"></script>
 <script src="nav.js"></script>
 <script>
 (function () {
@@ -110,6 +111,7 @@
       setTimeout(function () { btn.textContent = '保存这次的答案'; }, 2000);
     });
 
+    window.FlightTutor?.question(wrap,b);
     return wrap;
   }
 

@@ -46,6 +46,7 @@
 <script src="quizbank.js"></script>
 <script src="config.js"></script>
 <script src="net.js"></script>
+<script src="coach.js"></script>
 <script src="nav.js"></script>
 <script>
 (function () {
@@ -126,6 +127,7 @@
         wrap.appendChild(inp);
       }
 
+      window.FlightTutor?.question(wrap,item);
       list.appendChild(wrap);
     });
     updateProgress();
