@@ -35,11 +35,11 @@ main>.row:first-child{margin:0 0 14px}
 .card p,.card small{margin-top:6px}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:22px;border-radius:24px;background:#0c5147;color:#fff;box-shadow:var(--shadow)}
 .hero:after,.hero:before{content:"";position:absolute;inset:0;z-index:-1}
-.hero:before{background:url('flight.svg') center right / auto 100% no-repeat;opacity:.72}
-.hero:after{background:linear-gradient(100deg,#0c5147 12%,#0c5147ee 35%,#0c514722 86%)}
+.hero:before{background:url('lake.svg') center right / cover no-repeat}
+.hero:after{background:linear-gradient(90deg,#0c5147a6 0%,#0c514700 65%)}
 .hero h1{font-size:26px;margin:4px 0 15px}
 .hero p{color:#d5eee6;font-size:14px}
-.hero a{display:inline-flex;align-items:center;gap:14px;color:#16443c;background:#ecfacd;padding:11px 16px;border-radius:14px;font-weight:700;font-size:15px}
+.hero button{display:inline-flex;align-items:center;gap:14px;color:#16443c;background:#ecfacd;padding:11px 16px;border-radius:14px;font-weight:700;font-size:15px}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
 .quick a,.quick button{display:grid;align-content:center;justify-items:center;gap:6px;font-size:15px;font-weight:650;min-height:82px;padding:10px 4px}
 .quick svg{color:var(--act);width:23px;height:23px}
@@ -77,4 +77,58 @@ body:has(dialog[open]){overflow:hidden}
 summary{cursor:pointer;font-weight:650;color:var(--act)}
 @media(min-width:740px){header,main{padding-left:24px;padding-right:24px}nav{padding-left:20px;padding-right:20px}dialog{margin:auto;border-radius:24px}.hero{padding:32px}.hero h1{font-size:32px}}
 @media(max-width:355px){header{gap:7px;font-size:13px}.brand{font-size:16px;gap:6px}.brand img{width:32px;height:32px}.hero{padding:18px}.hero h1{font-size:23px}.quick{gap:6px}.quick button,.quick a{font-size:14px}.study{padding:0 8px}}
+.feature{padding:16px 20px 21px;min-height:202px}
+.feature:after{background:linear-gradient(90deg,#093e37ed,#114c43cf 50%,#0c514700 89%)}
+.feature .row p{font-size:14px;font-weight:600;color:#e7f7de}
+.feature .swap{color:white;border-radius:20px;min-height:36px;font-size:14px;padding:6px 12px;background:#103f3fc9}
+.feature h1{max-width:70%;font-size:clamp(20px,5.5vw,27px);margin:10px 0 18px;text-wrap:pretty;text-shadow:0 1px 5px #08322f4f}
+.read-now{display:inline-block;background:#eaf9c5;border-radius:12px;color:#16443b;padding:10px 18px;font-weight:700;font-size:15px}
+main>.shelf-head{margin:12px 0 4px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.shelf a{display:grid;justify-items:center;gap:6px;background:var(--card);border:1px solid var(--edge);padding:13px 0;border-radius:16px;font-size:15px;font-weight:650}
+.shelf svg{color:var(--act)}
+.shelf a:nth-child(2) svg,.shelf a:nth-child(6) svg{color:#c47557}
+.shelf a:nth-child(3) svg,.shelf a:nth-child(4) svg{color:#768abd}
+.subjects{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.subjects a,.subjects button{border-radius:12px;font-size:14px;min-height:40px;display:grid;place-items:center;padding:7px 11px;background:var(--card);color:var(--sub);border:1px solid var(--edge)}
+.subjects [aria-current],.subjects [aria-pressed=true]{background:#10685a;color:white;border-color:#10685a}
+.entry{display:block}
+.entry small{margin:0 0 6px;color:var(--act)}
+.reader{font-size:17px;line-height:1.8}
+.reader h1{margin:6px 0 14px;font-size:clamp(23px,6vw,29px)}
+.reader h2{margin:22px 0 8px;font-size:20px}
+.reader p{font-size:inherit;color:var(--ink);margin:10px 0 14px}
+.reader .limit{font-size:15px;color:var(--sub);border-left:3px solid var(--edge);padding-left:12px}
+.reader .link{display:block;padding:10px 0}
+.reader details{font-size:16px}
+.reader .filter{margin-top:0;font-size:15px}
+.demo{background:var(--soft);border:none}
+.demo label,.demo .subjects{margin-top:0}
+.demo input{accent-color:var(--act);padding:8px 0;height:42px}
+.demo .demo-out>p{font-size:16px;line-height:1.75;margin-bottom:2px}
+.demo-out .row{margin:8px 0 0}
+.demo-out b{font-size:16px}
+.demo-out progress{display:block;width:100%;height:12px;accent-color:var(--act)}
+.illustration svg{width:100%;height:auto;display:block;stroke:none;fill:none;font-size:14px;font-weight:600;stroke-linecap:butt}
+@media(max-width:368px){.feature{padding:12px 14px 17px}.feature h1{max-width:72%}.shelf a{font-size:14px}.subjects button{font-size:13px;padding:7px 9px}}
+.study-line{display:flex;gap:10px;padding:12px 15px;align-items:center;background:var(--soft);border-radius:16px;font-size:15px;color:var(--act)}
+.study-line small{margin-left:auto;color:inherit}
+.study-line svg,.hero button svg{width:20px;height:20px}
+.occasion{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;text-align:left;margin:8px 0}
+.occasion small{font-weight:400}
+.occasion b{flex:none;color:var(--act);background:var(--soft);border-radius:14px;padding:6px 9px;font-size:14px}
+.spaced{margin:12px auto}
+.picked:not(:empty){background:var(--card);padding:14px;color:var(--act);text-align:center;border-radius:12px;font-weight:650;margin-top:10px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:14px 10px;text-align:center}
+.calendar small{margin:0 0 4px}
+.calendar button{padding:0;min-height:40px;position:relative;font-size:14px;border-radius:12px}
+.calendar .story,.calendar .ticked{background:var(--soft);color:var(--act)}
+.calendar .story:after{content:"";position:absolute;bottom:4px;left:calc(50% - 2px);height:5px;width:5px;background:currentColor;border-radius:50%}
+.calendar [aria-pressed=true]{background:var(--act);color:var(--card)}
+.calendar p{grid-column:1/-1;font-size:13px}
+.cat{display:block;width:100%;padding:10px 6px;font-size:14px;margin-top:6px}
+.cat[aria-pressed=true]{background:var(--soft)}
+.cat progress{display:block;width:100%;height:9px;accent-color:var(--act);margin-top:6px}
+@media(min-width:540px){.hero:before{background-size:cover}}
+@media(max-width:355px){.shortcuts{gap:4px}.shortcuts :is(a,button){font-size:13px}}
 @media(prefers-color-scheme:dark){:root{--bg:#101e1e;--card:#192d2c;--ink:#e6f2ec;--sub:#b2c7c1;--act:#8cdec6;--soft:#213e39;--edge:#314b49;--danger:#ffa08d}}

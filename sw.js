@@ -1,11 +1,11 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-reader1-v12-life';
+const CACHE = 'learn-reader1-v13-living';
 
 const CORE = [
   './reader.html', './reader.css', './reader.js', './guides.js',
   './',
-  './life.html', './life.js', './life.css', './app-192.png', './app-512.png', './app-180.png',
+  './life.html', './life.js', './explore.js', './life.css', './lake.svg', './app-192.png', './app-512.png', './app-180.png',
   './assess.html', './assessbank.js', './diag.html', './glossary.html', './levels.html', './oral.html', './report.html', './weekly.html',
   './index.html', './daily-content.js', './daily.js', './daily.css', './journey.js', './journey.css', './try.html', './try.js', './map.js',
   './style.css', './home.css', './home.js', './checkpoints.js', './checkpoints.css', './coach.js', './ask.html', './flight.svg', './quizbank.js',
