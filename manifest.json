@@ -1,19 +1,46 @@
 {
-  "name": "飞行笔记 · 学习卡片",
-  "short_name": "学习",
-  "description": "无人机集群 + VLA 的每周飞行笔记 · 学习卡片",
-  "start_url": "./index.html",
+  "id": "./index.html",
+  "name": "飞行笔记 · 学习与生活",
+  "short_name": "飞行笔记",
+  "description": "我的日程、学习、习惯、知识库、生活账本和年度回忆。",
+  "start_url": "./life.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f8f7",
-  "theme_color": "#106859",
+  "background_color": "#f5f7f3",
+  "theme_color": "#10685a",
   "lang": "zh-CN",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "开始学习",
+      "url": "./index.html#today"
+    },
+    {
+      "name": "快速记录",
+      "url": "./life.html#add"
+    },
+    {
+      "name": "生活账本",
+      "url": "./life.html#money"
     }
   ]
 }
