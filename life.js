@@ -201,6 +201,7 @@ function todayPage(){
   icon(btn(quick,'写日记',()=>editor('diary')),'diary');
   icon(btn(quick,'记一笔',()=>editor('expense')),'money');
   icon(btn(quick,'存灵感',()=>editor('note')),'note');
+  link(main,'随身书架　→','reader.html','secondary');
   heading('今天要做'+(tasks.length?' · '+tasks.length:''),'＋ 待办',()=>editor('task'));
   if(tasks.length)display(main,tasks,4);
   else btn(main,'今天很轻松，点这里记一件事',()=>editor('task'),'empty');
@@ -321,6 +322,7 @@ async function restore(file){
 }
 function mine(){
   el(main,'h1','我的');
+  link(main,'随身书架　→','reader.html','secondary');
   const shelf=el(main,'div','','quick');
   for(const [text,url,name] of [['生活账本','#money','money'],['年度回顾','#year','moment'],['学习档案','studio.html#growth','book']])icon(link(shelf,text,url),name);
   const box=card('生活记录 · '+active().length+' 条','只保存在本机当前浏览器，不会自动同步或加密。清除网站数据、换浏览器或换手机都可能看不到原记录。请定期备份，不要存密码、证件或银行卡号。');
@@ -361,11 +363,11 @@ function install(){
 async function offlineStatus(node){
   try{
     const names=(await caches.keys()).filter(k=>k.startsWith('learn-'));
-    const keys=['life.html','life.css','life.js','app-192.png','index.html','daily.js','daily-content.js'];
+    const keys=['life.html','life.css','life.js','reader.html','reader.css','reader.js','guides.js','app-192.png','index.html','daily.js','daily-content.js'];
     for(const name of names){
       const cache=await caches.open(name);
       if(navigator.serviceWorker.controller&&(await Promise.all(keys.map(k=>cache.match(k)))).every(Boolean)){
-        node.textContent='生活与每日学习的核心资源已缓存。';return;
+        node.textContent='生活、书架与每日学习的核心资源已缓存。';return;
       }
     }
     node.textContent='尚未确认离线就绪，请联网稍候再检查。';

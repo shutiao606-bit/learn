@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+:root{--paper:#faf8f0;--ink:#20342f;--muted:#5a6d63;--accent:#116350;--card:#fffef9;--line:#dddeda;--soft:#e3eee5;--size:20px;color-scheme:light;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+:root.dark{--paper:#181e20;--ink:#d4d9d5;--muted:#a5b3ae;--accent:#9bd8bf;--card:#232b2b;--line:#394340;--soft:#2c403a;color-scheme:dark}
+body{background:var(--paper);color:var(--ink);max-width:690px;margin:auto;padding:0 5% calc(28px + env(safe-area-inset-bottom));box-sizing:content-box;overflow-wrap:anywhere}
+a,button,input{font:inherit;color:var(--accent)}
+a,button,summary{cursor:pointer;text-decoration:none;touch-action:manipulation;min-height:44px}
+a,button{display:inline-flex;align-items:center;justify-content:center}
+button,input{background:transparent;border:0;padding:6px 10px;border-radius:12px}
+button:hover,button:focus-visible,a:hover,summary:hover{background:var(--soft)}
+header,.row,footer,nav,.ops{display:flex;gap:6px;align-items:center;justify-content:space-between}
+header{font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
+header strong,.row strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+header>*:not(strong){flex-shrink:0}
+h1,h2,.cover,article{font-family:"Noto Serif SC","Songti SC",STSong,serif}
+h1{font-size:1.85rem;line-height:1.45;margin:25px 0 8px}
+h2{font-size:1.25rem;margin:0}
+p{margin:0}
+small,#status,aside,summary,.desc{color:var(--muted);font-size:14px}
+#status:not(:empty){padding:12px;background:var(--soft);margin-top:12px;border-radius:12px}
+section{display:grid;grid-template-columns:auto minmax(0,1fr);gap:17px;margin:17px 0;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--card)}
+.cover{align-self:start;width:94px;aspect-ratio:2/3;box-shadow:inset 5px 0 0 #0002,0 4px 9px #14271928;border-radius:3px 8px 8px 3px;display:grid;place-items:center;color:#fff7dc;isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(160deg,#103e49,#46897a 64%,#ecce8b)}
+.cover b{writing-mode:vertical-rl;letter-spacing:.22em;font-size:23px;line-height:1.2;text-shadow:1px 2px 3px #152c35}
+.cover.yuan{background:linear-gradient(160deg,#682f3c,#bc684f 62%,#ffdfa0)}
+.cover:before,.cover:after{content:"";position:absolute;z-index:-1}
+.cover:before{width:22%;aspect-ratio:1;border-radius:50%;top:13%;right:13%;background:#ffe4a6}
+.cover:after{inset:45% 0 0;background:#072732a8;clip-path:polygon(0 48%,24% 26%,48% 58%,83% 16%,100% 36%,100% 100%,0 100%)}
+.yuan:after{background:#481931a1}
+.desc{margin:4px 0 9px}
+.ops{justify-content:start;flex-wrap:wrap;font-size:14px}
+.primary,button.primary:hover{display:inline-flex;background:var(--accent);color:var(--card);font-weight:bold;padding:7px 15px;border-radius:12px}
+aside{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+aside p{margin-top:9px}
+.local{display:block}
+nav{position:sticky;top:0;background:var(--paper);z-index:1;font-size:15px;border-bottom:1px solid var(--line);padding:4px 0}
+nav button{min-width:44px}
+.kicker{color:var(--muted);margin-top:27px;font-size:14px;letter-spacing:.06em}
+.kicker+h1{margin-top:6px;font-size:1.6rem}
+article{font-size:var(--size);line-height:1.95;margin:22px auto;letter-spacing:.025em;text-align:justify}
+article p{text-indent:2em;margin:.75em 0}
+details{margin:.5em 0}
+summary{font-family:system-ui,sans-serif;background:var(--soft);padding:10px 13px;border-radius:12px}
+footer{border-top:1px solid var(--line);padding:16px 0;flex-wrap:wrap}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:18px;padding:16px;width:min(92vw,480px);max-height:85dvh}
+dialog::backdrop{background:#0c231f80}
+input{width:100%;border:1px solid var(--line);min-height:44px;margin:6px 0 12px}
+#toc{overflow:auto;max-height:55dvh}
+#toc button{display:block;width:100%;text-align:left;border-radius:6px;border-bottom:1px solid var(--line)}
+[aria-current]{background:var(--soft);font-weight:bold}
+@media(max-width:370px){section{gap:12px;padding:13px}.cover{width:75px}.ops{gap:2px}.primary{padding:7px 11px}}
