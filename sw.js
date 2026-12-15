@@ -1,6 +1,6 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-v9-daily';
+const CACHE = 'learn-v10-understanding';
 
 const CORE = [
   './',

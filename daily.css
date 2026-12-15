@@ -1,4 +1,24 @@
 /* Daily lesson, with a single primary action per step. */
+/* Alternative explanations stay beside the step. Only the final step has a comparison. */
+#d-extra small{display:block;margin:16px 0 4px}
+#d-extra details{margin:6px 0 0;padding:0;background:none;border:none}
+#d-extra summary{cursor:pointer;color:var(--accent-ink);font-weight:650;padding:10px 0}
+#d-extra details[open]{border-top:1px solid var(--line);margin-top:12px}
+#daily .d-link{background:none;color:var(--accent-ink);border:none;padding:8px 4px;font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#daily [hidden]{display:none!important}
+.d-actions{text-align:center;margin:8px auto 0}
+.d-actions button+button{margin-left:18px}
+.d-compare{margin-top:20px;border-radius:16px;padding:16px 20px;background:var(--bg);line-height:1.65;overflow-wrap:anywhere}
+.d-toggle{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
+#daily .d-case{padding:7px 15px;min-height:42px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:15px;border-radius:12px}
+#daily .d-case[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-ink)}
+#daily .d-compare code{display:block;white-space:pre-wrap;background:none;color:var(--accent-ink);padding:0;font-size:16px;font-weight:650}
+#daily .d-compare p{margin:4px 0 0;font-size:16px;line-height:1.7}
+@media(max-width:600px){
+ .d-compare{margin-top:6px;padding:14px}
+ #daily .d-case{font-size:14px;padding:6px 10px}
+}
+
 body:has(#today:not([hidden])) #fab{display:none}
 #daily .d-controls button{flex:0 0 auto;white-space:nowrap}
 #daily .d-controls .d-primary{flex:0 1 auto}

@@ -193,7 +193,7 @@
     const panel=$('dailyHistory'),box=panel.querySelector('div');
     const days=Object.entries(read('flight.daily.v1',{}))
       .filter(([date,s])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&s?.phase==='done'&&!s.exam&&window.DayLessons?.[s.topic]&&
-        Array.isArray(s.answers)&&s.answers.length===3&&s.answers.every(x=>[0,1,2].includes(x)))
+        Array.isArray(s.answers)&&(s.answers.length===3||s.skipped===true&&s.answers.length<3)&&s.answers.every(x=>[0,1,2].includes(x)))
       .sort(([a],[b])=>b.localeCompare(a));
     panel.hidden=!days.length;
     panel.querySelector('summary').textContent='每日图解与错题 · '+days.length+' 天';
@@ -201,8 +201,9 @@
     for(const [date,s] of days){
       const lesson=DayLessons[s.topic],day=create(box,'details','');
       const score=s.answers.filter(x=>x===0).length;
-      create(day,'summary',date+'　'+lesson.tag+'　'+score+' / 3');
+      create(day,'summary',date+'　'+lesson.tag+'　'+(s.answers.length?'选做 '+score+' / '+s.answers.length:'仅图解'));
       create(day,'p',lesson.recap);
+      if([0,1,2].includes(s.revisit))create(day,'p','当时标记了「'+lesson.steps[s.revisit][3]+'」。');
       s.answers.forEach((k,i)=>{
         if(!k)return;
         const q=lesson.qs[i];
