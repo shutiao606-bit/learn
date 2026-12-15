@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="daily.css">
 </head>
 <body class="home">
 <header class="mast"><div class="shell">
@@ -17,27 +18,10 @@
 </div></header>
 <main class="shell">
 <div id="progress" aria-live="polite"></div>
-<section id="today">
-<section class="vista">
-<div class="heroCopy">
-<div class="season" id="season">第 1 周 · 计算机基础</div>
-<h1 id="headline">今天练路径转换</h1>
-<p id="hint">先猜盘符，再看同一份文件在两个系统里的位置。</p>
-<div class="actions"><button id="begin">开始热身</button></div>
-</div></section>
-<div class="guideGrid">
-<section class="block itinerary">
-<div class="line"><h2>本周学习顺序</h2><button id="adjust" class="plain">调整起点</button></div>
-<ol id="stages" aria-label="第 1 周学习顺序"></ol>
-</section>
-<section class="block instructions">
-<div class="line"><h2 id="plan-title">这次怎么做</h2><small id="device"></small></div>
-<ol id="steps"></ol>
-<p id="finish-note"></p>
-</section>
-</div>
-<a class="j-return" id="last-practice" href="studio.html#growth" hidden></a>
-<p class="local-note">进度只保存在当前浏览器。换过设备？用「调整起点」接着学。</p>
+<section id="today" aria-label="今天的学习">
+  <div id="daily"></div>
+  <p id="dailyNotice" role="status" hidden></p>
+  <noscript>请启用浏览器的 JavaScript，或<a href="w1d.html">直接阅读路径课</a>。</noscript>
 </section>
 <div id="library" hidden><section id="cards">
 <div class="line"><h2>第 1 周 · 基础课</h2><a href="levels.html">题目分级 ↗</a></div>
@@ -59,6 +43,30 @@
 </div>
 <button id="lab" class="plain">做完实操后，打开自查表</button></section>
 
+<details id="schedule"><summary>本周进度与正式课程</summary>
+<section id="formal">
+<section class="vista">
+<div class="heroCopy">
+<div class="season" id="season">第 1 周 · 计算机基础</div>
+<h1 id="headline">今天练路径转换</h1>
+<p id="hint">先猜盘符，再看同一份文件在两个系统里的位置。</p>
+<div class="actions"><button id="formalBegin">开始热身</button></div>
+</div></section>
+<div class="guideGrid">
+<section class="block itinerary">
+<div class="line"><h2>本周学习顺序</h2><button id="adjust" class="plain">调整起点</button></div>
+<ol id="stages" aria-label="第 1 周学习顺序"></ol>
+</section>
+<section class="block instructions">
+<div class="line"><h2 id="plan-title">这次怎么做</h2><small id="device"></small></div>
+<ol id="steps"></ol>
+<p id="finish-note"></p>
+</section>
+</div>
+<a class="j-return" id="last-practice" href="studio.html#growth" hidden></a>
+<p class="local-note">这里只调整正式课程的起点，不影响每日图解和答题。</p>
+</section>
+</details>
 <section class="block" id="route">
 <div class="line"><h2>学习路线</h2><small>一次只走一个阶段</small></div>
 <p class="note">下面是衔接示例，供你了解每一段的用途。今天只看首页推荐的那一步。</p>
@@ -124,5 +132,5 @@
 </dialog>
 <script src="config.js"></script><script src="net.js"></script>
 <script src="journey.js"></script><script src="coach.js"></script>
-<script src="nav.js"></script><script src="quizbank.js"></script><script src="practice.js"></script><script src="home.js"></script>
+<script src="nav.js"></script><script src="quizbank.js"></script><script src="practice.js"></script><script src="daily-content.js"></script><script src="daily.js"></script><script src="home.js"></script>
 </body></html>

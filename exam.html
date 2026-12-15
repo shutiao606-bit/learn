@@ -63,7 +63,14 @@
   var list = document.getElementById('list');
   var result = document.getElementById('result');
   var whyBox = document.getElementById('why');
+  var daily = new URLSearchParams(location.search).get('from')==='daily';
+  var draftKey='flight.daily.examDraft';
   var state = {};
+  if(daily){
+    document.querySelector('.sub').textContent='今天只做这一份周考，交卷后就结束。电脑实操另行安排。';
+    document.querySelector('.foot').textContent='交卷后可回看讲解，今天不用再做一份。';
+    try {state=JSON.parse(localStorage.getItem(draftKey)||'{}')||{};} catch(e){}
+  }
   var submitted = false;
   var graded = [];   // 参与计分的题（非简答）
 
@@ -86,6 +93,7 @@
   var LV = { s: '必会', a: '该懂', b: '知道' };
 
   function updateProgress() {
+    if(daily&&!submitted)try {localStorage.setItem(draftKey,JSON.stringify(state));}catch(e){}
     var done = E.questions.filter(function (q) {
       var v = state[q.q];
       return v !== undefined && String(v).trim() !== '';
@@ -113,6 +121,7 @@
           b.type = 'button';
           b.className = 'qz-opt';
           b.textContent = String.fromCharCode(65 + idx) + '. ' + opt;
+          if(daily&&state[item.q]===idx)b.classList.add('on');
           b.addEventListener('click', function () {
             if (submitted) return;
             state[item.q] = idx;
@@ -208,6 +217,13 @@
       localStorage.setItem('exam_w1', JSON.stringify(rec));
       localStorage.setItem('flight.studyStart',JSON.stringify('main'));
     } catch (e) {document.getElementById('lv-line').textContent+=' 本次成绩无法保存在浏览器，请保留结果。'}
+    if(daily){
+      try{localStorage.removeItem(draftKey);}catch(e){}
+      document.getElementById('verdict').textContent=pass?'今天已完成 · 周考通过':'今天已完成 · 本次周考未通过';
+      onward.href='index.html#today';onward.textContent='结束今天的学习';
+      document.getElementById('retry').hidden=true;
+      document.getElementById('retry').style.display='none';
+    }
     showStatus();
     result.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }

@@ -1,4 +1,9 @@
 .studio [hidden]{display:none!important}
+.studio #dailyHistory summary{font-size:16px;color:var(--accent-ink);padding:5px 0;cursor:pointer}
+.studio #dailyHistory details{border:0;border-top:1px solid var(--line);margin:10px 0 0;padding:10px 0 0;overflow-wrap:anywhere;background:none}
+.studio #dailyHistory p{font-size:15px;line-height:1.65;margin:7px 0}
+.studio #dailyHistory b{display:block;margin-top:14px}
+.studio #dailyHistory>div{max-height:55vh;overflow:auto}
 .studio .intro{padding:30px 0 0}
 .studio .intro h1{font-size:clamp(23px,3.3vw,34px)}
 .studio .intro p,.studio label,.studio .entry p{color:var(--muted);font-size:15px}

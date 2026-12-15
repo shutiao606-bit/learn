@@ -44,13 +44,15 @@
       return;
     }
     sheet.close();
-    if(location.hash!=='#today') location.hash='today';
+    $('schedule').open=true;
+    if(location.hash!=='#cards')location.hash='cards';
+    requestAnimationFrame(()=>$('formal').scrollIntoView());
     refresh();
   }
   $('resume').onclick=()=>save(focusKey,$('resume').getAttribute('href').split('#')[0]);
   $('adjust').onclick=()=>{
     show('从哪里接着学？');
-    node('p','这里只调整首页推荐。原有作答、周考和实操记录都会保留。','note');
+    node('p','这里只调整正式课程。原有作答、周考和实操记录都会保留。','note');
     action('从第一张卡按顺序读',()=>choose('w1a.html'),'choice');
     const last=read('flight.resume');
     const card=theoryCards.find(a=>fileOf(a)===last?.file);
@@ -124,8 +126,8 @@
       $('device').textContent=label;
       $('headline').textContent=title;
       $('hint').textContent=hint;
-      $('begin').textContent=cta;
-      $('begin').onclick=fn;
+      $('formalBegin').textContent=cta;
+      $('formalBegin').onclick=fn;
       displayList('steps',steps);
       $('finish-note').textContent=end;
     }
@@ -234,6 +236,7 @@
     const hash=location.hash;
     const tab=['#cards','#route'].includes(hash)?'cards':['#tools','#warmup'].includes(hash)?'tools':'today';
     $('today').hidden=tab!=='today';
+    if(tab==='today')window.Daily?.show();
     $('library').hidden=tab!=='cards';
     $('extras').hidden=tab!=='tools';
     for(const a of document.querySelectorAll('.mast nav a')){
@@ -247,6 +250,7 @@
     if(['#self','#warmup'].includes(location.hash)){history.replaceState(null,'',location.pathname+'#today');nav();}
   });
   addEventListener('hashchange',nav);
+  addEventListener('pageshow',e=>{if(e.persisted)nav();});
   addEventListener('pageshow',refresh);
   addEventListener('storage',refresh);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!sheet.open)refresh();});

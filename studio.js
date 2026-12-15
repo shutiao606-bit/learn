@@ -189,7 +189,30 @@
   $('prev').onclick=()=>{pauseTrace();cursor=Math.max(0,cursor-1);render();};
   $('restart').onclick=build;$('limit').oninput=build;build();
 
+  function dailyHistory(){
+    const panel=$('dailyHistory'),box=panel.querySelector('div');
+    const days=Object.entries(read('flight.daily.v1',{}))
+      .filter(([date,s])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&s?.phase==='done'&&!s.exam&&window.DayLessons?.[s.topic]&&
+        Array.isArray(s.answers)&&s.answers.length===3&&s.answers.every(x=>[0,1,2].includes(x)))
+      .sort(([a],[b])=>b.localeCompare(a));
+    panel.hidden=!days.length;
+    panel.querySelector('summary').textContent='每日图解与错题 · '+days.length+' 天';
+    box.replaceChildren();
+    for(const [date,s] of days){
+      const lesson=DayLessons[s.topic],day=create(box,'details','');
+      const score=s.answers.filter(x=>x===0).length;
+      create(day,'summary',date+'　'+lesson.tag+'　'+score+' / 3');
+      create(day,'p',lesson.recap);
+      s.answers.forEach((k,i)=>{
+        if(!k)return;
+        const q=lesson.qs[i];
+        create(day,'b',q[0]);
+        create(day,'p','当时选了「'+q[k+1]+'」。正确答案是「'+q[1]+'」。'+q[4]);
+      });
+    }
+  }
   function footprints(){
+    dailyHistory();
     const {sessions,stats,due}=Practice.summary();
     $('badges').replaceChildren();
     const quiz=read('exam_w1',null), self=read('flight.lab1',[]);
@@ -208,7 +231,7 @@
     const review=$('reviewPlan');review.replaceChildren();
     const answered=[...stats.values()];
     create(review,'p','热身已覆盖 '+stats.size+' 道选择题，今天到期 '+due.length+' 道。答错后隔天再练，连续按期答对后，复习间隔逐步延长至 1、3、7、30 天。','note');
-    const link=create(review,'a','回首页练习 →','back');link.href='index.html';
+    const link=create(review,'a','查看选做热身 →','back');link.href='index.html#tools';
     if(!answered.length)return;
     const fold=create(review,'details','');
     create(fold,'summary','查看错题与下次复习日期');
@@ -342,7 +365,7 @@
     }catch{msg.textContent='未能导入。请检查备份格式、文件大小和浏览器剩余空间。';}
     $('file').value='';
   };
-  addEventListener('storage',e=>{if(e.key===key&&!$('growth').hidden)renderEntries();});
+  addEventListener('storage',e=>{if(e.key===key&&!$('growth').hidden)renderEntries();if(e.key==='flight.daily.v1')dailyHistory();});
   addEventListener('hashchange',view);
   addEventListener('pageshow',()=>{if(!$('growth').hidden){footprints();renderEntries();}});
   view();
