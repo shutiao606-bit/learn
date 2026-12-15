@@ -155,10 +155,33 @@ function card(book,local){
     source.href=book.source;source.target='_blank';source.rel='noopener noreferrer';
   }
 }
+async function offlineHint(node){
+  const pending='离线尚未就绪，请保持联网。';
+  node.textContent=pending;
+  if(!('serviceWorker' in navigator && 'caches' in window))return;
+  async function check(){
+    if(!node.isConnected)return;
+    try{
+      const controlled=navigator.serviceWorker.controller;
+      if(controlled){
+        const files=['reader.html','reader.js','reader.css','guides.js'];
+        const matches=await Promise.all(files.map(f=>caches.match(f)));
+        if(matches.every(Boolean)){
+          node.textContent='已可离线阅读 · 原书网站需联网';
+          return;
+        }
+      }
+      if(!navigator.onLine)node.textContent='离线缓存未就绪，请联网后重新打开。';
+      setTimeout(check,2500);
+    }catch{node.textContent='当前浏览器无法确认离线状态。'}
+  }
+  await check();
+}
 async function shelf(run){
   $('label').textContent='随身书架';$('back').href='life.html';$('back').textContent='‹ 飞行笔记';
   el(page,'h1','主线短读');
   el(page,'p','两篇独立撰写的剧情导读，含结局。略去反复闯关和招式，保留人物选择与前因后果。','desc');
+  offlineHint(el(page,'small'));
   guides.forEach(g=>card(g,false));
   el(page,'h2','本机藏书');
   await ready;
