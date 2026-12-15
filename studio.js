@@ -192,16 +192,31 @@
   function dailyHistory(){
     const panel=$('dailyHistory'),box=panel.querySelector('div');
     const days=Object.entries(read('flight.daily.v1',{}))
-      .filter(([date,s])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&s?.phase==='done'&&!s.exam&&window.DayLessons?.[s.topic]&&
-        Array.isArray(s.answers)&&(s.answers.length===3||s.skipped===true&&s.answers.length<3)&&s.answers.every(x=>[0,1,2].includes(x)))
+      .filter(([date,s])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&!s?.exam&&window.DayLessons?.[s?.topic]&&
+        (s.phase==='done'||s.short?.done)&&Array.isArray(s.answers)&&s.answers.length<=3&&s.answers.every(x=>x===null||[0,1,2].includes(x)))
       .sort(([a],[b])=>b.localeCompare(a));
     panel.hidden=!days.length;
     panel.querySelector('summary').textContent='每日图解与错题 · '+days.length+' 天';
     box.replaceChildren();
     for(const [date,s] of days){
       const lesson=DayLessons[s.topic],day=create(box,'details','');
-      const score=s.answers.filter(x=>x===0).length;
-      create(day,'summary',date+'　'+lesson.tag+'　'+(s.answers.length?'选做 '+score+' / '+s.answers.length:'仅图解'));
+      const short=s.short?.done&&DayLessons[s.short.topic];
+      if(s.phase!=='done'){
+        create(day,'summary',date+'　'+short.tag+'　仅复习');
+        create(day,'p',short.recap);
+        continue;
+      }
+      const score=s.answers.filter(x=>x===0).length,total=s.answers.filter(x=>x!==null).length;
+      create(day,'summary',date+'　'+lesson.tag+'　'+(total?'自测 '+score+' / '+total:'已学习'));
+      if(short)create(day,'p','还复习了「'+short.tag+'」。');
+      if(s.blocks)create(day,'p','完成加时案例 '+s.blocks+' 组。');
+      if(s.notes)lesson.cases.forEach((c,n)=>c.prompts.forEach(([question],i)=>{
+        const draft=s.notes['task-'+n+'-'+i];
+        if(typeof draft!=='string'||!draft.trim())return;
+        const note=create(day,'details','');
+        create(note,'summary','我的草稿 · '+question);
+        create(note,'p',draft);
+      }));
       create(day,'p',lesson.recap);
       if([0,1,2].includes(s.revisit))create(day,'p','当时标记了「'+lesson.steps[s.revisit][3]+'」。');
       s.answers.forEach((k,i)=>{
