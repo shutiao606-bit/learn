@@ -13,19 +13,23 @@
     try {localStorage.setItem('flight.'+name,JSON.stringify(Practice.day()));return true;}
     catch {return false;}
   }
-  function choices(parent,labels,answer,explain) {
+  function choices(parent,labels,answer,explain,box,clue) {
+    delete box.dataset.retried;
     parent.replaceChildren();
     const buttons = labels.map((text,i)=>{
       const btn = add(parent,'button','');
       add(btn,'span','ABC'[i]);add(btn,'b',text);
-      btn.onclick=()=>{
-        buttons.forEach(b=>b.disabled=true);
-        buttons[answer].classList.add('rightChoice');
-        if (i!==answer) btn.classList.add('wrongChoice');
-        explain(i===answer, i);
-      };
+      btn.onclick=()=>{if(!retry(i,i===answer))finish(i);};
       return btn;
     });
+    const retry=Journey.retry(box,buttons,clue,finish);
+    function finish(i){
+      box.replaceChildren();
+      buttons.forEach(b=>b.disabled=true);
+      buttons[answer].classList.add('rightChoice');
+      if(i!==answer)buttons[i].classList.add('wrongChoice');
+      explain(i===answer, i, !box.dataset.retried&&i===answer);
+    }
   }
   const paths = [
     ['E','学习','实验','记录.txt'],
@@ -104,7 +108,7 @@
       el('playback').hidden=false;
       if(reduced.matches)advance();else play();
       if(innerWidth<=780) el('sourcePath').scrollIntoView({block:'center'});
-    });
+    },el('guessResult'),'看看 Windows 的冒号到了 WSL 里还在不在。再想想盘符前面有什么。');
     renderPath();
   }
   paths.forEach(([d],i)=>{add(el('drives'),'button',d+' 盘').onclick=()=>pickPath(i);});
@@ -156,8 +160,8 @@
     el('claim').textContent=q.claim;
     el('judgeControls').hidden=true;
     el('rationale').replaceChildren();
-    choices(el('verdicts'),q.options,q.answer,ok=>{
-      if(first[index]===undefined)first[index]=ok;
+    choices(el('verdicts'),q.options,q.answer,(ok,i,direct)=>{
+      if(first[index]===undefined)first[index]=direct;
       const box=el('rationale');
       add(box,'b',ok?'判断正确':'看看选项 '+ 'ABC'[q.answer]+' 的依据');
       add(box,'p',q.why);
@@ -171,8 +175,9 @@
         const saved=activity('verify');
         add(box,'p','本轮首次判断正确 '+first.filter(Boolean).length+' / '+cases.length+'。'+(saved?'只记体验，不计入周考。':'本机未保存。'),'note');
       }
+      add(box,'a','独立核验另一条建议 →','back').href='try.html#verify';
       if(innerWidth<=780)box.scrollIntoView({block:'nearest'});
-    });
+    },el('rationale'),['窗口与运行实例是一一对应的吗？','先看路径是否真的指向图片所在的盘。','报错中出现的是命令名还是文件名？'][index]);
   }
   el('againCase').onclick=()=>{caseView();el('askTitle').focus();};
   el('nextCase').onclick=()=>{

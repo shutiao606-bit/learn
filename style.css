@@ -1311,6 +1311,12 @@ body:has(#tutor[open]){overflow:hidden}
 #tutor-close{flex:none;width:44px;padding:0;font-size:24px}
 #tutor p{margin:8px 0 14px;color:var(--muted);font-size:15px;line-height:1.55}
 #tutor-modes button,#tutor .tutor-actions>*{flex:1 1 0;padding:8px 2px;display:grid;place-items:center;font-size:14px;line-height:1.4;text-decoration:none;box-sizing:border-box;min-height:44px}
+#tutor-modes{display:grid;grid-template-columns:1fr 1fr}
+.project-link{margin:16px 0;padding:12px 16px;background:var(--accent-soft);border:1px solid var(--line);border-radius:14px}
+.project-link summary,.project-link a{color:var(--accent-ink);font-weight:650;cursor:pointer}
+.project-link p{margin:10px 0}
+.one-clue{padding:12px;margin:10px 0;background:var(--warn-soft);border-radius:12px;color:var(--fg)}
+.one-clue button,.studio .one-clue button{margin-top:8px;background:var(--card);color:var(--accent-ink);font:inherit;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px}
 #tutor-modes button{background:var(--bg);border:1px solid var(--line);color:var(--fg)}
 #tutor-modes button[aria-pressed=true],#tutor #tutor-copy{color:white;background:#106859;border:1px solid #106859}
 #tutor label{display:block;font-size:15px;font-weight:600;margin:14px 0 6px}

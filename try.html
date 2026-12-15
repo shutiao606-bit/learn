@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#106859">
+<title>独立练习 · 飞行笔记</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="journey.css">
+</head>
+<body class="home drill">
+<header class="mast"><div class="shell">
+<a class="brand" href="index.html"><img src="icon.svg" width="34" height="34" alt="">飞行笔记</a>
+<nav aria-label="学习导航"><a href="index.html">今天</a><a href="index.html#cards">课程</a><a href="studio.html#lab">互动</a><a href="studio.html#growth">成长</a></nav>
+</div></header>
+<main class="shell">
+<div class="j-kicker"><a id="source">回原课</a><span>选做 · 约 3 分钟</span></div>
+<h1 id="title"></h1><p id="why"></p>
+<ol id="rail"><li>看目标</li><li>自己试</li><li>换条件</li><li>说依据</li></ol>
+<div class="j-grid">
+<section id="brief" class="block">
+<div id="stage"></div><h2 id="goal" tabindex="-1"></h2>
+<div class="j-scene"><span id="system"></span><pre id="scene"></pre></div>
+<div id="prior"></div>
+<details id="model"><summary>看一个不同的例子</summary><p id="demo"></p></details>
+</section>
+<section class="block" id="work">
+<div id="solve">
+<h2 id="ask"></h2>
+<div id="answers"></div>
+<p class="j-muted" id="cue"></p>
+<div id="feedback" role="status"></div>
+<div class="j-actions" id="help"><button id="hint">给一条提示</button><button id="explain">看解释</button><button id="ai">问 AI</button></div>
+<div class="j-actions" id="after" hidden><button id="next" class="j-main">只换一个条件再试</button><button id="end">现在复述</button></div>
+</div>
+<form id="reflect" hidden>
+<h2 tabindex="-1">用自己的话说一遍</h2>
+<p id="outcome"></p>
+<label for="thought">你是怎么判断的？怎么核对结果？</label>
+<textarea id="thought" maxlength="900" rows="3" required placeholder="我先看了……我用……确认了结果。"></textarea>
+<label for="cause">卡在哪里了？</label><select id="cause"><option value="">没卡住或暂不记录</option></select>
+<p id="tip"></p>
+<label for="later">下次想验证什么？（选填）</label>
+<input id="later" maxlength="150">
+<p class="j-muted">只保存在当前浏览器，不计入周考或上机。请勿填入私人路径与项目机密。</p>
+<div class="j-actions"><button class="j-main">存入成长档案</button><button type="button" id="back">返回题目</button></div></form>
+<div id="done" hidden><h2 tabindex="-1">已存到本机</h2><p id="when"></p>
+<div class="j-actions"><a class="j-main" href="index.html#today">回到今天</a><a href="studio.html#growth">看能力地图</a></div></div>
+<p role="status" id="message"></p>
+</section>
+</div>
+<p class="j-foot">只在页面内模拟。可以查笔记，也可以 <a href="index.html#today">直接结束</a>。</p>
+</main>
+<script src="journey.js"></script><script src="coach.js"></script><script src="try.js"></script>
+</body></html>

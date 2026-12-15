@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="lessons.css">
+<link rel="stylesheet" href="journey.css">
 </head>
 <body class="home studio">
 <header class="mast"><div class="shell">
@@ -22,7 +23,7 @@
 <p>操作只在页面内模拟，不会改动电脑文件，也不计入实操验收。</p></div>
 <div class="switch"><a href="#paths">路径动画</a><a href="#lab">目录探索</a><a href="#trace">代码慢放</a><a href="#verify">AI 核验</a></div>
 <button type="button" class="tutor-start" data-tutor>带着这一步问 ChatGPT</button>
-<div class="guided-only" id="pathIntro"><a href="index.html#today">返回今天</a><h1>先选盘符，再看路径怎么变</h1><p>只练下面这一个例子。看完后，试着用自己的话说一遍规则。</p></div>
+<div class="guided-only" id="pathIntro"><a href="index.html#today">返回今天</a><h1>从盘符开始，读懂一条路径</h1><p>只练下面这一个例子。看完后，试着用自己的话说一遍规则。</p></div>
 <article id="paths" hidden>
 <div class="layout">
 <section class="block">
@@ -49,7 +50,7 @@
 <div id="guessResult" role="status"></div>
 <div id="practiceLinks" hidden>
 <small>完整路径</small><code id="fullPath"></code>
-<div class="guided-only"><p>遮住上面的答案，试着说说盘符和分隔符分别怎么变。今天到这里就够了。</p><a class="exam-next" href="index.html#today">热身完成，回到今天</a></div>
+<p>遮住上面的答案，试着说说盘符和分隔符分别怎么变。今天可以停在这里。</p><a class="j-try" href="try.html#paths">选做 · 换个盘符自己写一次 →</a><div class="guided-only"><a class="exam-next" href="index.html#today">热身完成，回到今天</a></div>
 <a class="back" href="#lab">去模拟终端试一试 →</a>
 </div>
 <details><summary>为什么要练这个？</summary><p>以后你可能在 Windows 保存相机图片，再用 WSL 中的 Python 读取。写错开头，即使图片还在，程序也可能找不到它。</p>
@@ -88,15 +89,16 @@
 <form id="cmd"><span>$</span><input id="input" aria-label="模拟命令" placeholder="输入命令" spellcheck="false" autocomplete="off" maxlength="100"><button>执行</button></form></div>
 <div id="chips"></div>
 <details><summary>需要提示？</summary><p>pwd 显示当前位置，ls 列出这里的内容。cd 加空格和文件夹名可以进入下一层，cd .. 返回上一层。可以点快捷命令试用，也可以自己输入。</p></details>
-<a class="back" href="w1d.html">回到路径转换卡 →</a>
+<a class="j-try" href="try.html#dir">换个目录自己判断 →</a><a class="back" href="w1d.html">回到路径转换卡 →</a>
 </div></div>
 </article>
 <article id="trace" hidden>
 <div class="layout">
 <div class="block">
 <div class="line"><h2>小车什么时候停？</h2><span class="tag" id="step"></span></div>
-<p class="note">小车每秒检查一次时间。调整停车时间，先猜第几秒停车。黄色箭头指向下一行。</p>
+<p class="note">小车每秒走 0.25 米。先估计停车时的距离，再对照高亮的数值。</p>
 <label class="range">停车时间 <input type="range" min="2" max="7" value="5" id="limit"><output id="seconds"></output></label>
+<label class="j-predict" for="prediction">先估计最后走几米 <input id="prediction" aria-label="预测距离（米）" placeholder="选填" type="number" min="0" step="0.01" inputmode="decimal"></label>
 <svg viewBox="0 0 340 104" class="track" role="img" aria-label="模拟小车在直线上按时间移动">
 <path d="M0 68 65 23 87 41 137 5 205 57 261 26 340 62V104H0Z" fill="#cee8de"/>
 <path d="M0 78H340V104H0Z" fill="#9ac9bc"/><path d="M0 88H340" stroke="#fff" stroke-dasharray="9 8" stroke-width="2"/>
@@ -109,8 +111,8 @@
 <p class="note">黄色箭头指向下一行。每次只执行一行，观察哪些数值发生变化。</p>
 <div class="console" id="code"></div>
 <p class="mission" id="explain" aria-live="polite"></p>
-<div class="controls"><button class="soft" id="prev">上一步</button><button class="solid" id="advance">执行下一行 →</button></div>
-<small>这里演示固定示例的执行过程。实际小车的计时可能有偏差。</small>
+<div class="controls"><button class="soft" id="prev">上一步</button><button class="soft" id="auto" aria-pressed="false">播放</button><button class="solid" id="advance">下一行 →</button></div>
+<p id="comparison" role="status"></p><small>这里演示固定示例的执行过程。实际小车的计时可能有偏差。</small><a class="j-try" href="try.html#code">换段代码，自己预测输出 →</a>
 </div></div>
 </article>
 <div class="bridge"><b>下次用电脑时</b><p id="bridgeHint">从另一个文件夹出发，找到自己的练习文件，并说明你怎么确认位置。考试期可以留到恢复上机后再做。</p><a id="bridgeLink" href="w1e.html">查看电脑实践卡 →</a></div>
@@ -118,13 +120,15 @@
 <section id="growth" hidden>
 <div class="intro"><div class="season">个人空间　/　仅当前浏览器</div><h1>我的成长档案</h1>
 <p>按真实经历积累成果。模拟练习、周考和电脑实操单独记录。</p></div>
+<div class="j-jump"><a href="#skills" id="jumpSkills">能力地图 ↓</a><a href="#areas" id="jumpArchive">写档案 ↓</a></div>
+<section class="block" id="skills" tabindex="-1"></section>
 <article class="block"><div class="line"><h2>学习足迹</h2><a href="index.html#route">查看路线 ↗</a></div>
 <div id="badges"></div>
 <div id="reviewPlan"></div>
 </article>
 <div class="switch" id="areas"><button data-area="0">学习</button><button data-area="1">科研</button><button data-area="2">项目</button><button data-area="3">就业</button></div>
 <div class="layout archive"><article class="block"><div class="line"><h2 id="formTitle"></h2><a id="resource"></a></div>
-<form id="record"><label id="titleLabel" for="name"></label><input id="name" required maxlength="80">
+<form id="record"><label for="skill">关联能力（选填）</label><select id="skill"><option value="">暂不关联</option></select><label id="titleLabel" for="name"></label><input id="name" required maxlength="80">
 <label id="detailLabel" for="detail"></label><textarea id="detail" rows="4" required maxlength="1500"></textarea>
 <label id="nextLabel" for="todo"></label><input id="todo" maxlength="150">
 <div class="controls"><button class="solid" id="save">保存到本机</button><button type="button" class="soft" id="cancel" hidden>取消编辑</button></div></form>
@@ -132,12 +136,12 @@
 <article class="block"><div class="line"><h2 id="listTitle"></h2><span class="tag" id="amount"></span></div><div id="entries"></div></article></div>
 <p id="notice" role="status"></p>
 <details class="block backup"><summary>本地备份与换设备</summary>
-<p>仅包含这里的四类档案。导出文件是明文，请自行保管。清除浏览器数据会丢失记录。导入会合并新增条目，同名不同内容会同时保留，请自行核对。答题、热身、周考和实操数据不会随档案迁移。</p>
+<p>包含四类档案、已保存的独立练习复述和错误记录。导出文件是明文，请自行保管。清除浏览器数据会丢失记录。导入会合并新增条目，同名不同内容会同时保留，请自行核对。答题、热身、周考和实操数据不会随档案迁移。</p>
 <div class="controls"><button class="soft" id="download">导出档案</button><button class="soft" id="upload">导入档案</button><input hidden type="file" id="file" accept="application/json,.json"></div>
 <p role="status" id="importStatus"></p></details>
 </section>
 <footer>飞行笔记　/　<a href="index.html">返回学习主页</a></footer>
 </main>
-<script src="coach.js"></script>
+<script src="journey.js"></script><script src="map.js"></script><script src="coach.js"></script>
 <script src="quizbank.js"></script><script src="practice.js"></script><script src="studio.js"></script><script src="lessons.js"></script>
 </body></html>

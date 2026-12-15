@@ -5,8 +5,9 @@
   const page = location.pathname.split('/').pop() || 'index.html';
   const modes = [
     ['给我提示', '请给我一个能继续尝试的提示，先不要公布答案。'],
-    ['换个讲法', '请用一个相似的小例子解释最关键的概念，再让我自己做原题。'],
-    ['检查思路', '请指出我的思路里第一处需要验证的地方，给一个自查方法。如果没写思路，先问我。']
+    ['老师示范', '先讲用途、输入和成功标志，换个例子演示关键一步。再让我自己做原题。'],
+    ['检查思路', '请指出我的思路里第一处需要验证的地方，给一个自查方法。如果没写思路，先问我。'],
+    ['核验假设', '先让我分清观察与推测，再指出一个可能不成立的前提。请我设计一个可逆检查，并说明怎样的结果会推翻它。']
   ];
   function scene() {
     if (page === 'index.html' || page === 'ask.html') return '';
@@ -94,6 +95,7 @@
     parent.append(btn);
   }
   window.FlightTutor = {
+    open,
     question(parent, item) {
       const options = (item.options || []).map((v,i) => String.fromCharCode(65+i) + '. ' + v);
       attach(parent, [item.q, ...options].join('\n'), '拿这道题问 ChatGPT');
@@ -109,6 +111,18 @@
       open('',draft);
     };
     if (/^w1\w*\.html$/.test(page)) {
+      const routes={w1a:'verify',w1:'dir',w1b:'debug',w1b2:'lookup',w1c:'process',w1d:'paths',w1z:'verify',w1e:'dir'};
+      const skill=routes[page.split('.')[0]];
+      if(skill&&window.Journey){
+        const [name,,use,method]=Journey.skills[skill];
+        const block=document.createElement('details');
+        block.className='project-link';
+        const head=document.createElement('summary');head.textContent='项目里怎么用 · '+name;
+        const p=document.createElement('p');p.textContent=use+' '+method;
+        const a=document.createElement('a');a.href='try.html#'+skill;a.textContent='换一个例子独立试试 →';
+        block.append(head,p,a);
+        document.querySelector('h1').after(block);
+      }
       const intro = document.querySelector('.chapters') || document.querySelector('h1');
       const btn = document.createElement('button');
       btn.className = 'tutor-start';

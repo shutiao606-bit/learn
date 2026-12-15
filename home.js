@@ -67,6 +67,13 @@
     }));
   }
   function refresh(){
+    const recent=(Journey.records()||[]).filter(x=>Journey.valid(x?.skill)&&Journey.validRun(x.run)).sort((a,b)=>b.date.localeCompare(a.date));
+    const resume=$('last-practice');
+    resume.hidden=!recent.length;
+    if(recent.length){
+      const last=recent[0], cause=last.run.cause;
+      resume.textContent='上次练习 · '+Journey.skills[last.skill][0]+'　'+(cause?'卡点在'+Journey.causes[cause]:Journey.levels[last.run.help])+'　查看记录 →';
+    }
     const mark=read('flight.resume');
     const last=theoryCards.find(a=>fileOf(a)===mark?.file);
     $('resume').hidden=!last;
@@ -139,7 +146,7 @@
           node('p','今天可以停在这里。热身只记录练习，周考和上机单独核对。');
           action('今天到这里',()=>sheet.close());
           action('我有时间，切回正式学习',()=>choose('main'),'choice');
-        },['想再看一遍，在工具里打开「路径怎么变」。','准备继续时，点「调整起点」。','选择「已读完，接着周考或上机」。'],
+        },['说说盘符和分隔符是怎么变的。','换一个文件名，想一想路径会怎么写。','需要时到「成长」查看上次的判断依据。'],
         winter?'1 月 11 日起，默认显示正式学习安排。':'已学过的内容不用从头再来。');
       }else guide('今天练路径转换','手机 · 约 5 分钟','看同一份文件在 Windows 和 WSL 里怎么写。','开始路径热身',to('studio.html#start'),
         ['先读一遍文件在 Windows 里的位置。','选出盘符在 WSL 里的写法。','看完路径变化，自己说一遍转换规则。'],
@@ -191,21 +198,29 @@
       show('热身 '+(i+1)+' / 3　·　'+({s:'必会',a:'该懂',b:'知道'})[item.lv]);
       node('h2',item.q);
       const options=item.options.map((opt,n)=>action(String.fromCharCode(65+n)+'　'+opt,()=>{
+        if(retry(n,n===item.answer))return;
+        reveal(n);
+      },'choice'));
+      const clue=node('div','');
+      const retry=Journey.retry(clue,options,'先找出题目给了哪些事实，再排除没有依据的说法。',reveal);
+      function reveal(n){
+        clue.replaceChildren();
         options.forEach(b=>b.disabled=true);
         const ok=n===item.answer;
-        if(!ok){misses.push(item);options[n].classList.add('incorrect');}
+        if(!ok||clue.dataset.retried)misses.push(item);
+        if(!ok)options[n].classList.add('incorrect');
         options[item.answer].classList.add('correct');
         node('p',(ok?'答对了。':'正确选项是 '+String.fromCharCode(65+item.answer)+'。')+item.why);
         window.FlightTutor?.question(box,item);
         action(i===2?'查看结果':'下一题 →',()=>i===2?finish():question(i+1)).focus();
-      },'choice'));
+      }
     }
     function finish(){
       const score=3-misses.length;
       const stored=Practice.record(ids,misses.map(q=>q.id));
       const saved=save('flight.quick',{date:today(),score,ids}) && stored;
       show('热身完成');
-      node('h2','答对 '+score+' / 3 题');
+      node('h2','首次答对 '+score+' / 3 题');
       node('p',saved?'这次成绩只保存在本机，不计入周考。':'浏览器未保存这次练习，不影响周考。','note');
       misses.forEach(q=>node('p',q.q+'\n'+q.why));
       action('结束热身',()=>sheet.close());

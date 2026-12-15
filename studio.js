@@ -13,7 +13,9 @@
   }
   const {read,day}=Practice;
   function view(){
-    const section=location.hash.slice(1);
+    pauseTrace();
+    const hash=location.hash.slice(1);
+    const section=['skills','areas'].includes(hash)?'growth':hash;
     const growth=['growth','research','project','jobs'].includes(section);
     $('lab').hidden=growth;
     $('growth').hidden=!growth;
@@ -31,7 +33,7 @@
       if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
     if(growth){select(['growth','research','project','jobs'].indexOf(section));footprints();}
-    window.scrollTo(0,0);
+    if(growth&&['skills','areas','research','project','jobs'].includes(hash))$(hash==='skills'?'skills':'areas').scrollIntoView();else window.scrollTo(0,0);
   }
 
   // 固定的模拟文件树，所有命令仅改变页面状态。
@@ -107,7 +109,27 @@
 
   // 只模拟示例程序，不执行用户输入的代码。
   let frames=[],cursor=0,limit=5;
+  let timer=null;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function pauseTrace(){
+    clearInterval(timer);timer=null;
+    $('auto').textContent=cursor&&cursor===frames.length-1?'重播':'播放';
+    $('auto').setAttribute('aria-pressed','false');
+  }
+  $('auto').onclick=()=>{
+    if(timer!==null){pauseTrace();return;}
+    if(cursor===frames.length-1){cursor=0;render();}
+    $('auto').textContent='暂停';$('auto').setAttribute('aria-pressed','true');
+    timer=setInterval(()=>{
+      if(document.hidden||$('trace').hidden||document.querySelector('dialog[open]')){pauseTrace();return;}
+      cursor++;render();
+      if(cursor===frames.length-1)pauseTrace();
+    },1400);
+  };
+  document.addEventListener('visibilitychange',pauseTrace);
+  reduced.addEventListener('change',pauseTrace);
   function build(){
+    pauseTrace();$('prediction').value='';$('comparison').textContent='';
     limit=Number($('limit').value);
     $('seconds').textContent=limit+' 秒';
     const code=['elapsed = 0','distance = 0','while True:', '    if elapsed >= '+limit+':','        speed = 0','        break','    speed = 0.25','    distance += speed','    elapsed += 1'];
@@ -132,7 +154,7 @@
       d+=v;frame(8,'这一步只改距离，已用时间还没更新。');
       t++;frame(2,'已用时间增加 1 秒，回到循环开头。');
     }
-    cursor=0;render();
+    cursor=0;render();pauseTrace();
   }
   function render(){
     const f=frames[cursor];
@@ -141,6 +163,14 @@
     $('speed').textContent=f.v===null?'—':f.v+' m/s';
     $('distance').textContent=f.d===null?'—':f.d+' 米';
     $('explain').textContent=f.note;
+    const last=frames[cursor-1];
+    for(const [key,id] of [['t','elapsed'],['d','distance'],['v','speed']]){
+      $(id).parentElement.classList.toggle('changed',!!last&&last[key]!==f[key]);
+    }
+    $('prediction').disabled=cursor!==0;
+    const guess=$('prediction').value.trim();
+    $('comparison').textContent=f.line===-1&&guess?(Number(guess)===f.d?'和预测一致。':'预测 '+guess+' 米，实际 '+f.d+' 米。回看每次累加有没有多算停车那一轮。'):'';
+    if(timer===null)$('auto').textContent=f.line===-1?'重播':'播放';
     $('car').style.transform='translateX('+((f.d||0)*158)+'px)';
     $('stopline').setAttribute('transform','translate('+(40+limit*39.5)+' 0)');
     [...$('code').children].forEach((line,i)=>line.classList.toggle('active',f.line===i));
@@ -149,14 +179,14 @@
     if(f.line===-1&&!save('flight.trace',day()))$('explain').textContent+=' 本机未保存。';
   }
   $('advance').onclick=()=>{
-    cursor=(cursor+1)%frames.length;render();
+    pauseTrace();cursor=(cursor+1)%frames.length;render();
     if(matchMedia('(max-width:780px)').matches){
       const track=document.querySelector('.track');
       if(track.getBoundingClientRect().top<65 || $('advance').getBoundingClientRect().bottom>innerHeight)
         track.scrollIntoView({block:'start'});
     }
   };
-  $('prev').onclick=()=>{cursor=Math.max(0,cursor-1);render();};
+  $('prev').onclick=()=>{pauseTrace();cursor=Math.max(0,cursor-1);render();};
   $('restart').onclick=build;$('limit').oninput=build;build();
 
   function footprints(){
@@ -190,16 +220,22 @@
 
   const fields=[
     ['学习','学习成果','知识点','自己做了什么？依据是什么？','下次想验证什么？','index.html#cards','回课程'],
-    ['科研','文献与实验','文献题目或实验问题','比较了什么方法？证据与局限是什么？','有哪个问题值得验证？','papers.html','论文卡'],
-    ['项目','项目里程碑','项目与版本','本人贡献、测试条件、结果或失败原因','下次只改哪一点？','index.html#route','看路线'],
+    ['科研','文献与实验','文献题目或实验问题','比较了什么？样本如何划分？证据与局限是什么？','有哪个问题值得验证？','papers.html','论文卡'],
+    ['项目','项目里程碑','项目与版本','本人贡献、固定输入、新旧输出与失败原因','下次只改哪一点？','index.html#route','看路线'],
     ['就业','岗位与能力','岗位与工作城市','岗位要求、已有作品、薪酬、成长与稳定性','还需核对什么？','index.html#route','看方向']
   ];
-  const key='flight.archive.v1';
+  const key=Journey.key;
+  for(const [k,v] of Object.entries(Journey.skills))$('skill').add(new Option(v[0],k));
+  for(const id of ['jumpSkills','jumpArchive'])$(id).onclick=e=>{
+    e.preventDefault();const target=id==='jumpSkills'?'skills':'areas';
+    $(target).scrollIntoView();
+    if(target==='skills')$('skills').focus({preventScroll:true});else $('skill').focus({preventScroll:true});
+  };
   let area=0,editing=null;
-  const records=()=>read(key,[]);
+  const records=()=>Journey.records()||[];
   function select(i){
     area=i;editing=null;
-    $('record').reset();$('notice').textContent='';
+    $('record').reset();$('skill').disabled=false;$('notice').textContent='';
     [...$('areas').children].forEach((el,n)=>el.setAttribute('aria-pressed',i===n));
     const [name,title,f1,f2,f3,href,text]=fields[i];
     $('formTitle').textContent=title;
@@ -212,25 +248,28 @@
     renderEntries();
   }
   function renderEntries(){
+    FlightMap.render();
     const entries=records().filter(e=>e.area===area);
     $('amount').textContent=entries.length+' 条';
     $('entries').replaceChildren();
     if(!entries.length)create($('entries'),'p','还没有记录。完成一次真实任务后，留下最有用的一条。','note');
     entries.forEach(e=>{
       const section=create($('entries'),'div','','entry');
-      create(section,'small',e.date);
+      create(section,'small',e.date+(Journey.valid(e.skill)?' · '+Journey.skills[e.skill][0]:'')+(Journey.validRun(e.run)?' · '+FlightMap.label(e):''));
       create(section,'b',e.name);
       create(section,'p',e.detail);
       if(e.todo)create(section,'p','下一步　'+e.todo,'note');
       const edit=create(section,'button','编辑','text');
       edit.onclick=()=>{
-        editing=e;
+        editing=e;$('skill').value=e.skill||'';$('skill').disabled=!!e.run;
         $('name').value=e.name;$('detail').value=e.detail;$('todo').value=e.todo;
         $('cancel').hidden=false;$('save').textContent='保存修改';$('name').focus();
       };
       create(section,'button','删除','text').onclick=()=>{
         if(!confirm('确定删除这条本机记录？此操作无法撤销。'))return;
-        if(save(key,records().filter(r=>r.id!==e.id)))select(area);
+        const items=Journey.records();
+        if(!items?.some(x=>JSON.stringify(x)===JSON.stringify(e))){$('notice').textContent='原记录发生变化，请刷新后核对。';return;}
+        if(save(key,items.filter(r=>r.id!==e.id)))select(area);
         else $('notice').textContent='无法删除，请检查浏览器存储设置。';
       };
     });
@@ -249,18 +288,23 @@
     e.preventDefault();
     const name=$('name').value.trim(), detail=$('detail').value.trim();
     if(!name||!detail){$('notice').textContent='请填写标题和实际内容。';return;}
-    const items=records();
+    const items=Journey.records();
+    if(!items){$('notice').textContent='无法读取原档案，未写入。请先备份。';return;}
     if(editing&&!items.some(x=>JSON.stringify(x)===JSON.stringify(editing))){
       $('notice').textContent='记录已在别处更改，请先复制内容，刷新后核对。';return;
     }
-    const item={id:editing?.id||uuid(),area,date:day(),name,detail,todo:$('todo').value.trim()};
+    const item={id:editing?.id||uuid(),area,date:editing?.date||day(),name,detail,todo:$('todo').value.trim()};
+    if($('skill').value)item.skill=$('skill').value;
+    if(editing?.run)item.run=editing.run;
     if(!save(key,[item,...items.filter(x=>x.id!==item.id)])){
       $('notice').textContent='无法保存，请检查浏览器存储设置。';return;
     }
     select(area);$('notice').textContent='已保存在当前浏览器。';
   };
   $('download').onclick=()=>{
-    const url=URL.createObjectURL(new Blob([JSON.stringify({format:key,entries:records()},null,2)],{type:'application/json'}));
+    const entries=Journey.records();
+    if(!entries){$('importStatus').textContent='暂时读不到原档案，未导出。';return;}
+    const url=URL.createObjectURL(new Blob([JSON.stringify({format:key,entries},null,2)],{type:'application/json'}));
     const a=document.createElement('a');a.href=url;a.download='飞行笔记-'+day()+'.json';a.click();
     setTimeout(()=>URL.revokeObjectURL(url),3000);
   };
@@ -272,15 +316,24 @@
       if(file.size>10000000)throw Error();
       const data=JSON.parse(await file.text());
       if(data.format!==key||!Array.isArray(data.entries))throw Error();
-      const items=records(), signature=e=>JSON.stringify([e.area,e.date,e.name,e.detail,e.todo]);
+      const items=Journey.records(), signature=e=>JSON.stringify([e.area,e.date,e.name,e.detail,e.todo,e.skill,e.run?.help,e.run?.variant,e.run?.fixed,e.run?.cause,e.run?.first]);
+      if(!items)throw Error();
       const seen=new Set(items.map(signature));
       const incoming=[];
       for(const e of data.entries){
         if(!Number.isInteger(e?.area)||e.area<0||e.area>3||
           ![e.name,e.detail,e.todo,e.date].every(v=>typeof v==='string')||
           e.name.length>80||e.detail.length>1500||e.todo.length>150||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))throw Error();
+        if(e.skill!==undefined&&!Journey.valid(e.skill))throw Error();
+        if(e.run!==undefined&&(!Journey.validRun(e.run)||e.area!==0||!Journey.skills[e.skill]?.[1]))throw Error();
+        if(!Number.isFinite(Date.parse(e.date))||new Date(e.date).toISOString().slice(0,10)!==e.date)throw Error();
         if(!seen.has(signature(e))){
           incoming.push({id:uuid(),area:e.area,date:e.date,name:e.name,detail:e.detail,todo:e.todo});
+          if(e.skill)incoming.at(-1).skill=e.skill;
+          if(e.run){
+            const {help,variant,fixed,cause,first}=e.run;
+            incoming.at(-1).run={help,variant,fixed,cause,first};
+          }
           seen.add(signature(e));
         }
       }
@@ -289,6 +342,7 @@
     }catch{msg.textContent='未能导入。请检查备份格式、文件大小和浏览器剩余空间。';}
     $('file').value='';
   };
+  addEventListener('storage',e=>{if(e.key===key&&!$('growth').hidden)renderEntries();});
   addEventListener('hashchange',view);
   addEventListener('pageshow',()=>{if(!$('growth').hidden){footprints();renderEntries();}});
   view();

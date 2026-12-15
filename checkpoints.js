@@ -85,7 +85,13 @@
     const hint=build(host,'div','','cp-reply');
     hint.setAttribute('role','status');
     const follow=build(host,'div','');
+    const clues=['看报错中是哪一个名字没有找到。','先确认执行的是脚本本身，还是脚本中的读文件操作。','找一找由脚本自己打印的那行字。','能看到原命令和报错前缀吗？'];
     const choices=item.options.map((option,i)=>button(list,option,'cp-option',()=>{
+      if(!retry(i,i===item.pick))finish(i);
+    }));
+    const retry=Journey.retry(hint,choices,clues[index],finish);
+    function finish(i){
+      hint.replaceChildren();
       const correct=i===item.pick;
       choices.forEach((b,j)=>{
         b.disabled=true;
@@ -111,8 +117,9 @@
       });
       hint.tabIndex=-1;
       hint.focus({preventScroll:true});
+      const more=build(follow,'a','换一条记录自己判断 →','tutor-link');more.href='try.html#debug';
       hint.scrollIntoView({block:'nearest'});
-    }));
+    }
     const foot=build(host,'div','','cp-foot');
     build(foot,'small','只在网页里模拟，不计成绩。');
     if(index>0)button(foot,'从头练','cp-restart',()=>{index=0;render(true);});
