@@ -1,6 +1,6 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-reader1-v13-living';
+const CACHE = 'learn-reader1-v15-finance';
 
 const CORE = [
   './reader.html', './reader.css', './reader.js', './guides.js',

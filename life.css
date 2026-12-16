@@ -85,7 +85,7 @@ summary{cursor:pointer;font-weight:650;color:var(--act)}
 .read-now{display:inline-block;background:#eaf9c5;border-radius:12px;color:#16443b;padding:10px 18px;font-weight:700;font-size:15px}
 main>.shelf-head{margin:12px 0 4px}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.shelf a{display:grid;justify-items:center;gap:6px;background:var(--card);border:1px solid var(--edge);padding:13px 0;border-radius:16px;font-size:15px;font-weight:650}
+.shelf a{display:grid;justify-items:center;gap:4px;background:var(--card);border:1px solid var(--edge);padding:7px 0;border-radius:16px;font-size:15px;font-weight:650}
 .shelf svg{color:var(--act)}
 .shelf a:nth-child(2) svg,.shelf a:nth-child(6) svg{color:#c47557}
 .shelf a:nth-child(3) svg,.shelf a:nth-child(4) svg{color:#768abd}
@@ -132,3 +132,24 @@ main>.shelf-head{margin:12px 0 4px}
 @media(min-width:540px){.hero:before{background-size:cover}}
 @media(max-width:355px){.shortcuts{gap:4px}.shortcuts :is(a,button){font-size:13px}}
 @media(prefers-color-scheme:dark){:root{--bg:#101e1e;--card:#192d2c;--ink:#e6f2ec;--sub:#b2c7c1;--act:#8cdec6;--soft:#213e39;--edge:#314b49;--danger:#ffa08d}}
+
+.money-lead{background:#0b5048 url('lake.svg') right bottom/auto 100% no-repeat;background-blend-mode:soft-light;color:white;border-radius:22px;padding:20px}
+.money-lead h1{margin:6px 0}
+.money-lead :is(small,p){color:#e2f5eb;max-width:28em}
+.money-lead .read-now{margin-top:16px;font-size:15px}
+.lessons{padding:0 14px}
+.lessons a{display:grid;grid-template-columns:26px 1fr 12px;gap:8px;align-items:center;padding:13px 0}
+.lessons a+a{border-top:1px solid var(--edge)}
+.lessons span,.lessons small,.self-check small{color:var(--act);margin:0 0 3px}
+.lessons span{font-weight:700;font-variant-numeric:tabular-nums}
+.lessons span:last-child{font-size:23px}
+.chapter-progress{display:block;width:100%;height:6px;margin:8px 0 14px;accent-color:var(--act)}
+.allocation{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;margin:12px 0}
+.allocation span{height:26px;border-radius:3px;background:var(--card)}
+.allocation .spent{background:#cb733e}
+.allocation .needed{background:var(--act)}
+.self-check .subjects{margin:12px 0 0}
+.self-check button{flex:auto;min-height:44px}
+.self-check p:empty{display:none}
+.self-check p{font-size:16px;margin-bottom:0}
+.reader .filter a,.reader .filter button{display:grid;place-items:center;padding:10px 6px}
