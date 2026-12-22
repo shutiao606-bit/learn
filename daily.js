@@ -129,6 +129,14 @@ window.Daily=(()=>{
     button(copy,!started?'开始学习':quiz?'继续答题':run.phase==='case'?'继续案例':run.phase==='recall'?'继续复述':'继续学习',begin).id='begin';
     if(!run.exam)button(copy,reviewed?'回看复习':run.short?'继续复习':'今天只复习 · 5–10 分钟',shortStart,'d-link').id='d-short';
     rail(root,quiz?(run.exam?1:2):run.phase==='case'?1:run.phase==='recall'?2:0);
+    if(!run.exam&&!quiz){
+      const link=add(root,'a','','maic-entry');link.href='classroom.html#today';
+      add(link,'span','▶').setAttribute('aria-hidden','true');
+      const info=add(link,'div');
+      add(info,'small','选听 · OpenMAIC 互动课堂');
+      add(info,'b','同名文件，从哪里读？');
+      add(link,'i','›').setAttribute('aria-hidden','true');
+    }
     add(root,'p',started?(quiz?(run.exam?'回到周考':'已答 '+count()+' / 3 题，今天可以接着答。'):run.phase==='case'?'上次停在案例推演。':'已读到第 '+(run.frame+1)+' 步，点上方按钮继续。'):run.exam?'进度保存在当前浏览器。':'按自己的节奏学，结束后可再加 30、60 或 90 分钟。','d-note');
   }
   function shortStart(){

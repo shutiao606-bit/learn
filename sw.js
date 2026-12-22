@@ -1,8 +1,10 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-reader1-v15-finance';
+const CACHE = 'learn-reader1-v16-maic';
+const PLAYER = 'maic-path.html';
 
 const CORE = [
+  './classroom.html',
   './reader.html', './reader.css', './reader.js', './guides.js',
   './',
   './life.html', './life.js', './explore.js', './life.css', './lake.svg', './app-192.png', './app-512.png', './app-180.png',
@@ -44,6 +46,22 @@ self.addEventListener('fetch', function (e) {
   try { url = new URL(req.url); } catch (err) { return; }
   // 只管本站静态资源；提交答案的接口一律走网络
   if (url.origin !== location.origin || !url.href.startsWith(self.registration.scope)) return;
+  // 大课件只在第一次进入时下载，缓存完成后支持离线重开。
+  if (url.href === new URL(PLAYER, self.registration.scope).href) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE).catch(()=>null);
+      const hit = cache && await cache.match(req);
+      if (hit) return hit;
+      try {
+        const res=await fetch(req);
+        if (res.ok && cache) await cache.put(req,res.clone()).catch(()=>{});
+        return res;
+      } catch {
+        return new Response('<html lang="zh-CN"><meta charset="utf-8"><p>这节课还没下载。联网后刷新一次，再试试离线播放。</p></html>',{headers:{'Content-Type':'text/html; charset=utf-8'}});
+      }
+    })());
+    return;
+  }
 
   e.respondWith(
     fetch(req).then(function (res) {

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d5149">
+<title>小车的夜间模式 · 飞行笔记互动课堂</title>
+<link rel="icon" href="app-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;--paper:#fff;--ink:#162f32;--sub:#536a70;--line:#d6e3e1;--tint:#e5f4ee;--green:#106456;--accent:#0c6457;--base:#eff5f3;background:var(--base);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{background:#0d5149;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;font-weight:600}
+a{color:var(--green);text-underline-offset:4px}header a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px;font-size:15px;min-height:34px}
+header img{border-radius:9px}header small{font-size:14px;font-weight:500;color:#d5ece5}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,450px);gap:16px;padding:16px;max-width:1940px;margin:auto;height:calc(100dvh - 55px - env(safe-area-inset-top));min-height:570px}
+iframe,aside{border-radius:18px;background:var(--paper);border:1px solid var(--line);min-width:0}
+iframe{height:100%;width:100%;display:block;background:white}aside{padding:22px;overflow:auto;scrollbar-width:thin}
+small,summary{color:var(--sub);font-size:14px}h1{font-size:22px;line-height:1.4;margin:8px 0}p{margin:8px 0 14px}#eyebrow{color:var(--green);font-weight:650;letter-spacing:.04em}
+#state{padding:12px;background:var(--tint);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 ui-monospace,monospace}
+button,textarea,.action{font:inherit;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--paper);padding:10px 13px}
+button,summary{cursor:pointer}button:hover,.action:hover{border-color:var(--green)}button:disabled{opacity:.5;cursor:default}
+button,.action{font-weight:600;font-size:15px;text-decoration:none;text-align:center;min-height:44px}
+#copy,#toggle{background:var(--accent);color:white;border:0}.row{flex-wrap:wrap}.row>*{flex:1 1 auto}
+form{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+textarea{width:100%;display:block;resize:vertical;margin:9px 0;min-height:90px}
+details{margin:8px 0 12px;font-size:15px}summary{padding:6px 0;color:var(--green);font-weight:600}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:10px;background:var(--base);user-select:text}
+#status{display:block;color:var(--green);margin:10px 0}footer{border-top:1px solid var(--line);padding-top:13px;font-size:13px;color:var(--sub)}
+#toggle,#close{display:none}#loading{position:fixed;inset:42% auto auto 34%;transform:translate(-50%,-50%);background:var(--paper);padding:12px 16px;border:1px solid var(--line);border-radius:14px;text-align:center;pointer-events:none}
+@media(prefers-color-scheme:dark){body{--paper:#142526;--ink:#ecf7f2;--sub:#b1c5c4;--line:#334b4d;--tint:#1a3e39;--green:#9fdfc8;--base:#0c191b;--accent:#157563;color-scheme:dark}}
+@media(max-width:860px),(max-height:570px){
+ header{padding:calc(6px + env(safe-area-inset-top)) 12px 6px}header small,header img{display:none}
+ #toggle,#close{display:block;padding:6px 12px;min-height:40px}#toggle{background:#e0f4ed;color:#094b43;font-size:14px}
+ main{display:block;height:calc(100dvh - 52px - env(safe-area-inset-top));min-height:0;padding:0 0 env(safe-area-inset-bottom)}
+ iframe{border-radius:0;border:0}aside{display:none;position:fixed;inset:auto 0 0;max-height:88dvh;z-index:3;border-radius:20px 20px 0 0;padding:16px 19px calc(20px + env(safe-area-inset-bottom));box-shadow:0 0 0 100vmax #041d2999}
+ aside.open{display:block}#loading{left:50%;width:max-content;max-width:85vw}
+}
+</style></head>
+<body>
+<header><a href="index.html#cards" id="back"><img src="app-192.png" width="30" height="30" alt=""><span id="return">‹ 返回课程</span></a><small>飞行笔记　/　第 1 周 · OpenMAIC 互动课堂</small><button id="toggle" aria-controls="panel" aria-expanded="false">讲义与追问</button></header>
+<main>
+<iframe id="player" title="OpenMAIC 小车的夜间模式" sandbox="allow-scripts" allow="focus-without-user-activation 'src'" allowfullscreen></iframe>
+<div id="loading" role="status">正在打开互动课堂…</div>
+<aside id="panel" aria-label="随堂讲义和追问">
+<nav><small id="eyebrow">第 1 周 · 路径与目录</small><button id="close">回课堂</button></nav>
+<h1 id="topic">同一个文件名，从哪里读？</h1>
+<p id="help">点「开始讲解」听中文语音。第 2 页可以动手切换目录。</p>
+<div id="state" hidden></div>
+<details id="read"><summary>看本页文字讲解</summary><p id="script"></p></details>
+<form>
+<label for="q"><b>哪一步没想通？</b></label>
+<textarea id="q" rows="3" maxlength="600" placeholder="例如，能不能换个比喻再讲一次？"></textarea>
+<small>自动带上当前页和实验条件。先复制，再到 ChatGPT 粘贴发送。</small>
+<details id="check"><summary>预览要复制的问题</summary><div id="preview" tabindex="0"></div></details>
+<div class="row"><button id="copy" type="button" disabled>复制问题</button><a href="https://chatgpt.com/" class="action" target="_blank" rel="noopener noreferrer">打开 ChatGPT ↗</a></div>
+<small id="status" role="status"></small>
+</form>
+<details><summary>电脑上怎样直接问 Codex？</summary>
+<p>在配置好答疑的电脑上打开「晚间探索 → OpenMAIC」，双击「打开课堂并提问.cmd」。在本机课堂右侧提问，Codex 会按你看到的页面和实验选择回答。仅主动提问时使用 Codex 额度。</p>
+<p>公开网页不会连接电脑或代发问题。提问前请删去私人信息。</p></details>
+<footer>本课使用<a href="https://github.com/THU-MAIC/OpenMAIC" target="_blank" rel="noopener noreferrer">OpenMAIC</a> 播放器和预录中文语音，目录均为模拟。随堂题只给反馈，不计入周考。<p id="offline"></p></footer>
+</aside>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const pages=[
+ ['同一个文件名，从哪里读？','点「开始讲解」，先听两间教室的例子。下一页试着只换目录，看看读数会怎样。','两间教室各有一本叫“记录”的本子，日间那本写着 300，夜间那本写着 600。只说“拿记录”，你就会在自己站的教室里找。程序也有一个起点，叫当前工作目录。','只写文件名时，电脑怎么知道我要哪一份？'],
+ ['谁决定了查找位置？','先暂停。点 empty，再选以 / 开头的写法。看绿色框和橙色横线会不会一起移动。','绿色框是程序所在的位置，橙色横线是它要找文件的地方。只写文件名时，从所在目录出发。写完整的绝对路径时，从根目录出发。','绿色框和橙色横线各表示什么？为什么它们有时会分开？'],
+ ['空目录里也能读到文件吗？','小禾猜两种写法都会失败。先找出两种写法各自的起点。','在 /demo/empty 里只写 goal.json，会在空目录里找。写 /demo/night/goal.json，开头的 / 要求从最顶层出发，沿 demo 和 night 找。','明明我在空目录里，为什么换个写法就读到了文件？'],
+ ['练习一 · 换起点','只写 goal.json，当前目录换到了 /demo/night。先想再选。','想象你正站在其中一间教室里。先确认是哪间，再看程序给了哪些线索。','只给我一条判断起点的提示，先别告诉我选项。'],
+ ['练习二 · 换写法','当前目录是 /demo/empty，程序读取 /demo/day/goal.json。文件存在且可读。','比较只写文件名和以 / 开头两种路线，哪种写法会用到程序现在的位置？','能用另一组目录演示一下怎么判断吗？别给原题答案。'],
+ ['读数相同，文件就相同吗？','试着用自己的话说出判断顺序。需要时可以返回第 2 页重试。','先看路径写法和查找起点，再指出完整位置，最后看文件是否存在。两份文件可能恰好保存了相同的值。','如果两份文件恰好都写着 300，我该怎么判断程序读的是哪份？']
+];
+const dest={today:['index.html#today','‹ 返回今天'],path:['w1.html#classroom','‹ 路径与目录']};
+const ref=dest[location.hash.slice(1)];
+if(Array.isArray(ref)){$('back').href=ref[0];$('return').textContent=ref[1]}
+let page=-1,mode=-1;
+const compact=matchMedia('(max-width:860px),(max-height:570px)');
+function panel(open){
+ $('panel').classList.toggle('open',open);$('toggle').setAttribute('aria-expanded',String(open));
+ $('player').inert=compact.matches&&open;
+ if(compact.matches){if(open){$('panel').scrollTop=0;$('close').focus()}else $('toggle').focus()}
+}
+$('toggle').onclick=()=>panel(!$('panel').classList.contains('open'));
+$('close').onclick=()=>panel(false);
+compact.addEventListener('change',()=>panel(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&compact.matches)panel(false)});
+function preview(){
+ if(page<0)return;
+ $('status').textContent='';
+ const question=$('q').value.trim()||pages[page][3];
+ $('preview').textContent=['请用简单中文结合一个生活例子解释，先说清起点和中间步骤。不要代答随堂题。',
+ '我在复习 Linux 路径。小车按当前目录解析相对路径，中途不换目录。/demo/day/goal.json 存 300，/demo/night/goal.json 存 600，/demo/empty 为空。',
+ '第 '+(page+1)+' 页 · '+pages[page][0],pages[page][1],$('state').textContent,question].filter(Boolean).join('\n');
+}
+$('q').oninput=preview;
+$('copy').onclick=async()=>{
+ const msg=$('preview').textContent;
+ try{await navigator.clipboard.writeText(msg);$('status').textContent='已复制。到 ChatGPT 粘贴后再发送。'}
+ catch{
+   $('check').open=true;const range=document.createRange();range.selectNodeContents($('preview'));
+   const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+   $('status').textContent='浏览器未允许复制，请手动复制上方已选中的文字。'
+ }
+};
+addEventListener('message',e=>{
+ const d=e.data;
+ if(e.source!==$('player').contentWindow||d?.kind!=='maic-path'||!Number.isInteger(d.page)||!pages[d.page]||!Number.isInteger(d.mode)||d.mode< -1||d.mode>5)return;
+ page=d.page;mode=d.mode;
+ $('loading').hidden=true;$('copy').disabled=false;
+ $('eyebrow').textContent='第 '+(page+1)+' / 6 页 · 路径与目录';
+ $('topic').textContent=pages[page][0];$('help').textContent=pages[page][1];$('script').textContent=pages[page][2];
+ $('q').placeholder=pages[page][3];
+ $('state').hidden=page!==1||mode<0;
+ $('state').textContent=$('state').hidden?'':'当前目录　/demo/'+['day','night','empty'][mode%3]+'\n路径写法　'+(mode<3?'goal.json':'/demo/night/goal.json');
+ preview()
+});
+async function openLesson(){
+ const asset='./maic-path.html';
+ const ready='serviceWorker' in navigator?navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):null;
+ try{
+   const res=await fetch(asset);
+   if(!res.ok)throw Error();
+   const doc=await res.text();
+   if(!doc.includes('id="openmaic-classroom"'))throw Error();
+   $('player').srcdoc=doc;
+   if(await ready){
+     if(!await caches.match(asset))await fetch(asset);
+     if(await caches.match(asset))$('offline').textContent='本课已缓存，可在此浏览器离线重开。';
+   }
+ }catch{
+   if(!$('player').srcdoc)$('loading').textContent='未能加载课堂。首次打开需要联网，请刷新重试。';
+ }
+}
+openLesson();
+</script></body></html>

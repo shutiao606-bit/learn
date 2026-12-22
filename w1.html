@@ -32,7 +32,7 @@
 <h2>二、路径是什么</h2>
 <div class="card">
   <span class="tag">路径 Path</span>
-  <p><strong>路径 = 从根出发，一层一层走到目标文件的完整路线。</strong></p>
+  <p><strong>路径告诉程序从哪里出发、沿哪条路线找文件。</strong>下面这条从盘符的根目录出发。</p>
   <p>看这个：</p>
   <p><code>C:\Users\Student\学习\进度.md</code></p>
   <p>从左往右读：<code>C:</code> → <code>Users</code> → <code>Student</code> → <code>学习</code> → <code>进度.md</code></p>
@@ -52,13 +52,14 @@
 <h3>绝对路径 vs 相对路径</h3>
 <table>
   <tr><th></th><th>从哪开始写</th><th>例子</th><th>特点</th></tr>
-  <tr><td><strong>绝对路径</strong></td><td>从<strong>根</strong></td><td><code>C:\Users\Student\学习\进度.md</code></td><td>在哪都能用</td></tr>
-  <tr><td><strong>相对路径</strong></td><td>从<strong>当前目录</strong></td><td><code>学习\进度.md</code></td><td>换个当前目录就指错</td></tr>
+  <tr><td><strong>绝对路径</strong></td><td>从<strong>根</strong></td><td><code>C:\Users\Student\学习\进度.md</code></td><td>换当前目录不改变查找位置</td></tr>
+  <tr><td><strong>相对路径</strong></td><td>这里从<strong>当前目录</strong></td><td><code>学习\进度.md</code></td><td>换起点可能找到另一份文件</td></tr>
 </table>
 <div class="analogy">
   绝对路径 = <strong>完整快递地址</strong>；相对路径 = "<strong>从这儿往前走两个路口</strong>"。你站在别处说这句话，别人就找不到了。
 </div>
 
+<a id="classroom" class="maic-entry" href="classroom.html#path"><span aria-hidden="true">▶</span><div><small>OpenMAIC · 听讲解，动手换起点</small><b>同一个文件名，为什么读到不同的数？</b></div><i aria-hidden="true">›</i></a>
 <h2>三、目录是什么</h2>
 <pre class="tree">C:\
 ├── Users\

@@ -92,6 +92,12 @@ body {
 }
 
 ::selection { background: var(--accent-soft); color: var(--accent-ink); }
+.maic-entry,#daily .maic-entry{display:flex;align-items:center;gap:14px;padding:15px 17px;margin:19px 0;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--fg);line-height:1.5}
+.maic-entry>span{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);width:44px;height:44px;flex-shrink:0;border-radius:50%;font-size:16px}
+.maic-entry small,#daily .maic-entry small{display:block;font-size:13px;color:var(--accent-ink);margin:0 0 3px}
+.maic-entry b{display:block;font-size:16px}
+.maic-entry i{font:26px sans-serif;color:var(--accent-ink);margin-left:auto}
+.maic-entry:hover,#daily .maic-entry:hover{border-color:var(--accent)}
 
 /* ---------- 文字 ---------- */
 
