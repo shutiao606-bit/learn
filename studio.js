@@ -189,7 +189,27 @@
   $('prev').onclick=()=>{pauseTrace();cursor=Math.max(0,cursor-1);render();};
   $('restart').onclick=build;$('limit').oninput=build;build();
 
+  function reviewMap(){
+    const panel=$('reviewMap'),date=Practice.day();
+    const stats=StudyRoute.progress(date,read('flight.daily.v1',{})||{});
+    panel.replaceChildren();
+    create(panel,'h2','第 1 周 · 复习地图');
+    const seen=stats.filter(x=>x.visits>0).length,weak=stats.filter(x=>x.weak).length;
+    create(panel,'p','练过 '+seen+' / 7 个主题，'+weak+' 个还需回访。这里只记录手机练习，不改变正式等级。','note');
+    const list=create(panel,'div','','topic-grid');
+    stats.forEach(x=>{
+      const item=create(list,'details','');
+      const title=create(item,'summary',x.tag);
+      const status=!x.visits&&!x.last?'未记录':x.weak?'待回访':x.due&&x.due<=date?'可回忆':x.due?x.due.slice(5)+' 回忆':'已做间隔回忆';
+      create(title,'span',status,x.weak?'needs':'');
+      create(item,'p',x.last?'最近练习 '+x.last+'。'+(x.reason||'可以试着不看提示说出理由。'):'从每日安排开始即可，不用逐个打卡。');
+      create(item,'p',DayLessons[x.id].reflect);
+    });
+    create(panel,'a','回到今天的安排 →').href='index.html#today';
+    create(panel,'a','比较工作机会 →').href='life.html#career';
+  }
   function dailyHistory(){
+    reviewMap();
     const panel=$('dailyHistory'),box=panel.querySelector('div');
     const days=Object.entries(read('flight.daily.v1',{}))
       .filter(([date,s])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&!s?.exam&&window.DayLessons?.[s?.topic]&&
@@ -211,6 +231,10 @@
         const picks=Object.values(g.picks).flat();
         const tags=Array.from({length:g.n},(_,i)=>g.life?StudyRoute.life[i]:DayLessons[topics[i]].tag);
         create(day,'summary',date+'　'+(g.life?'生活决策':'专业复习')+'　'+(g.extra?'加练中':'自测 '+picks.filter(x=>x===0).length+' / '+picks.length));
+        if(g.challenge?.finished)create(day,'p','综合挑战首次答对 '+g.challenge.picks.filter(v=>v===0).length+' / 4。');
+        for(const [id,label] of [['hypothesis','我的假设'],['correction','核验 AI 后的结论'],['prediction','先独立判断']]){
+          if(g.notes[id])create(day,'p',label+'　'+g.notes[id]);
+        }
         if(g.feedback!=null)create(day,'p','当时的感受　'+['太快学完','刚刚好','有点吃力'][g.feedback]);
         tags.forEach((tag,i)=>{
           const lesson=DayLessons[topics[i]],life=StudyLab.decisions[i];

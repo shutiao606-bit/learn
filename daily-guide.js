@@ -52,14 +52,25 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
   }
   function home(){
     const cover=add(root,'div','','d-cover g-cover');
+    const handoff=StudyRoute.handoff(date,Practice.read('exam_w1',null),Practice.read('flight.lab1',[]));
+    if(handoff&&fresh&&!life&&location.hash!=='#settings'){
+      const copy=add(cover,'div','','d-copy');
+      add(copy,'div',dayLabel()+' · 第 1 周','d-eyebrow');
+      add(copy,'h1',handoff.title);add(copy,'p',handoff.text);
+      primary(copy,handoff.cta,()=>location.assign(handoff.href)).id='begin';
+      alt(root,'今天只用手机复习',begin);
+      return;
+    }
     const copy=add(cover,'div','','d-copy');
-    add(copy,'div',dayLabel()+'　·　'+(life?'生活决策':'第 1 周复习')+'　/　'+g.n*30+' 分钟计划','d-eyebrow');
+    add(copy,'div',dayLabel()+' · '+(life?'生活决策':'第 1 周复习')+' / '+g.n*30+' 分钟','d-eyebrow');
     add(copy,'h1',route.title(r));
     add(copy,'p',fresh?route.goal(r):(r.continued?'接上次　':'上次停在　')+route.step(g));
     primary(copy,fresh?'开始学习':'继续学习',begin).id='begin';
-    add(copy,'p',fresh?(life?'第一步，读一段出行情境。':r.focus!=null?'先回看你标记过的疑问。':'第一步，跟着图解看一个例子。'):'从这里接着做，前面的步骤已保留。','g-first');
+    add(copy,'p',fresh?(life?'第一步，读一段出行情境。':g.recall?'第一步，回忆上次学过的内容。':g.stretch?'第一步，先试着自己推理。':g.patch?'第一步，先试一道回顾题。':r.focus!=null?'先回看你标记过的疑问。':'第一步，跟着图解看一个例子。'):'从这里接着做，前面的步骤已保留。','g-first');
     const card=add(root,'section','','g-plan');
     add(card,'h2',fresh?'今天按这个顺序学':'今天的进度');
+    if(!life&&g.why)add(card,'p',g.why,'g-tip');
+    if(!life&&g.recall&&!g.recall.answered)add(card,'p','开场先回忆「'+DayLessons[g.recall.id].tag+'」，只做一题。','g-tip');
     const list=add(card,'ol');
     for(let i=0;i<g.n;i++){
       const row=add(list,'li','',i===n?'current':i<n?'past':'');
@@ -222,6 +233,7 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
     add(help,'p',hint);
     const answerBox=fold(help,'想过以后，再对照写法');
     add(answerBox,'p',answer,'d-brief');
+    answerBox.ontoggle=()=>{if(answerBox.open&&answerBox.isConnected){state.peeked=true;store();}};
     alt(answerBox,'已口述核对，继续练习',()=>move(()=>{state.done=true;state.assisted=true;}));
     add(box,'small','仅比较本题的写法，不执行输入内容。');
   }
@@ -261,6 +273,7 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
     add(box,'h2','现在能独立说清楚吗？');
     const label=n+1===g.n?'结束今天':'继续学「'+blockName(n+1)+'」';
     const finish=needs=>{
+      (g.finished??={})[n]??=date;
       g.reviews[n]=needs?'revisit':'explained';
       if(!life&&needs){r.revisit=Math.max(0,picks.findIndex(x=>x!==0));r.reviewTopic=route.topic(r);}
       else if(!life&&r.reviewTopic===route.topic(r)){delete r.revisit;delete r.reviewTopic;}
@@ -269,6 +282,118 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
     action(box,'能，'+label,()=>finish(false));
     alt(box,life?'还不确定，记下疑问并继续':'下次再复习这里，'+label,()=>finish(true));
     alt(box,'回看这一组讲解',()=>move(()=>{g.at=n*5;r.frame=0;}));
+  }
+  function warmup(){
+    const due=g.recall&&!g.recall.answered?g.recall:null;
+    const target=due?.id??r.topic;
+    const lesson=DayLessons[target];
+    const index=due?.index??g.patch?.quiz??g.patch?.step??1;
+    const q=due?ReviewPrompt(target,r.continued||date,due.gap):lesson.qs[index];
+    const box=sheet(due?'第 '+due.gap+' 天回忆 · 只做一题':g.patch?'先补一个薄弱点':'先独立预测',lesson.tag);
+    const stretch=!due&&g.stretch;
+    const k=due?'pulse':'entry';
+    const question=stretch?lesson.cases[3].prompts[0]:null;
+    if(!due&&g.patch)add(box,'p',g.patch.reason+'。先想一遍，再看另一种解释。','g-tip');
+    if(stretch){
+      add(box,'p',lesson.cases[3].example,'d-brief');
+      add(box,'h2',question[0]);
+      const row=add(box,'div','','d-task');note(row,'prediction','先写下你的判断');
+      if(!g.checks.predicted){
+        action(box,'核对我的判断',()=>move(()=>{g.checks.predicted=true;}));return;
+      }
+      add(box,'p',question[1],'g-answer');
+    }else{
+      add(box,'h2',q[0]);
+      const group=add(box,'div','','g-options');
+      const picked=g.checks[k];
+      for(let j=0;j<3;j++){
+        const pos=(j+r.order[index])%3;
+        const b=button(group,(picked!=null?(pos===0?'✓ ':pos===picked?'× ':''):'')+q[pos+1],()=>move(()=>{g.checks[k]=pos;}),
+          'g-choice'+(picked==null?'':pos===0?' g-right':pos===picked?' g-miss':''));
+        b.disabled=picked!=null;
+      }
+      if(picked==null)return;
+      add(box,'p',(picked===0?'答对了。':'看一下理由。')+q[4],'g-answer');
+      if(picked!==0||!due)add(box,'p',lesson.again[g.patch&&!due?g.patch.step:index]);
+    }
+    const more=due&&(g.patch||g.stretch)&&!g.checks.started;
+    action(box,more?'进入今天的主题':'看图验证',()=>move(()=>{
+      if(due){due.answered=date;due.correct=g.checks[k]===0;}
+      else g.checks.started=true;
+    }));
+  }
+  function challenge(){
+    const task=g.challenge;
+    const c=FieldCase(r.topic,task.date),i=task.cursor;
+    const box=add(root,'article','','d-paper d-session g-sheet g-finished');
+    add(box,'small','综合挑战 · 第 '+(i+1)+' / '+c.rounds.length+' 步');
+    add(box,'h1',c.title);
+    add(box,'p',c.scene,'d-brief');
+    const claim=fold(box,'待核验的 AI 示例回答');
+    claim.open=i===0;
+    add(claim,'p','“'+c.claim+'”');
+    add(claim,'p','预设练习文本。'+c.gate,'g-tip');
+    const q=c.rounds[i];
+    add(box,'h2',q[0]);
+    if(i===0){
+      const line=add(box,'div','','d-task');
+      add(line,'label','先想一个不同的解释，再选你会查的记录。');
+      note(line,'hypothesis','先口述或写下另一个解释');
+    }
+    if(i>0){
+      const previous=fold(box,'查看已经核对的线索');
+      c.rounds.slice(0,i).forEach(t=>add(previous,'p',t[0]+'\n'+t[1]+'。'+t[4]));
+    }
+    const group=add(box,'div','','g-options');
+    const chosen=task.picks[i];
+    for(let j=0;j<3;j++){
+      const pos=(j+Number(task.date.slice(-2))+i*2+r.order[i%3])%3;
+      const b=button(group,(chosen==null?'':pos===0?'✓ ':chosen===pos?'× ':'')+q[pos+1],()=>move(()=>{task.picks[i]=pos;}),
+        'g-choice'+(chosen==null?'':pos===0?' g-right':chosen===pos?' g-miss':''));
+      b.disabled=chosen!=null;
+    }
+    if(chosen!=null){
+      add(box,'p',q[4],'g-answer');
+      if(i===c.rounds.length-1){
+        add(box,'h2','用一句话纠正刚才的 AI 回答');
+        const line=add(box,'div','','d-task');note(line,'correction','依据、结论和仍未知的部分');
+        add(box,'p','下次可以这样追问　'+c.ask,'g-tip');
+      }
+      primary(box,i+1===c.rounds.length?'结束挑战':'查看下一条证据',()=>move(()=>{
+        if(++task.cursor===c.rounds.length){task.finished=true;g.post='closed';}
+      })).id='field-next';
+    }
+    alt(box,'保存并返回，今天已完成',()=>move(()=>{g.post='closed';}));
+  }
+  function options(box){
+    if(g.challenge?.finished){
+      const c=FieldCase(r.topic,g.challenge.date);
+      const d=fold(box,'综合挑战 · 首次答对 '+g.challenge.picks.filter(x=>x===0).length+' / '+c.rounds.length);
+      add(d,'p',c.title);
+      c.rounds.forEach(q=>add(d,'p',q[0]+'\n'+q[1]+'。'+q[4]));
+      if(g.notes.correction)add(d,'p',g.notes.correction,'g-own');
+    }
+    if(g.post==='closed'){
+      add(box,'p','今天的记录已保留。可以放心收工。','g-answer');
+      alt(box,'还有时间，看看其他选择',()=>move(()=>{g.post='choices';}));return;
+    }
+    if(g.post!=='choices'){
+      primary(box,'今天就到这里',()=>move(()=>{g.post='closed';})).id='wrap-day';
+      alt(box,'我还有时间',()=>move(()=>{g.post='choices';})).id='more-day';
+      return;
+    }
+    add(box,'h2','选一件想做的事');
+    if(!g.challenge?.finished&&!life){
+      primary(box,g.challenge?'继续综合挑战':'挑战一题 · 核验 AI 的排错建议',()=>openSession(()=>{
+        g.challenge??={date,cursor:0,picks:[]};g.post='challenge';
+      })).id='field-start';
+    }
+    const offer=add(box,'a','生活案例 · 比较两个工作机会 →','g-jobs');
+    offer.href='life.html#career';
+    if(g.n<4)alt(box,'再练一组 · '+blockName(g.n),()=>openSession(()=>{
+      g.at=g.n*5;g.n++;g.extra=true;r.frame=0;delete g.post;
+    })).id='extend-day';
+    alt(box,'今天就到这里',()=>move(()=>{g.post='closed';}));
   }
   function finish(){
     const box=add(root,'article','','d-paper d-session g-sheet g-finished');
@@ -304,17 +429,24 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
       b.setAttribute('aria-pressed',String(g.feedback===i));
     });
     if(g.feedback!==undefined)add(box,'p',[
-      g.n<4?'还有余力，可以接着练下面这一组。':'试着不用提示重建一次错误，再用证据排除它。',
+      g.n<4?'可以收工，也可以点「我还有时间」换个挑战。':'试着不用提示重建一次错误，再用证据排除它。',
       '今天可以收工了。','下次可以先选 30 分钟，集中处理一个问题。'
     ][g.feedback]+' 反馈只保存在本机。','g-tip');
-    if(g.n<4)alt(box,'想再练一组 · '+blockName(g.n),()=>openSession(()=>{
-      g.at=g.n*5;g.n++;g.extra=true;r.frame=0;
-    }));
+    options(box);
+    add(box,'a','看本周的练习与待复习项').href='studio.html#growth';
     add(box,'a','回到生活首页').href='life.html';
   }
-  if(done){finish();return;}
+  if(done){
+    if(g.post==='challenge'&&g.challenge&&!g.challenge.finished&&active)challenge();
+    else if(g.post==='challenge'&&!active)home();
+    else finish();
+    return;
+  }
   if(!active||fresh){home();return;}
-  if(part===0&&!life){learn();return;}
+  if(part===0&&!life){
+    if(n===0&&((g.recall&&!g.recall.answered)||((g.patch||g.stretch)&&!g.checks.started))){warmup();return;}
+    learn();return;
+  }
   if(part===0){
     const box=sheet('读情境',decision.title);
     add(box,'p',decision.example,'d-brief');

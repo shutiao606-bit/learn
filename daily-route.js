@@ -23,8 +23,78 @@ window.StudyRoute=(()=>{
   const variant=(r,i)=>r.guide.variants?.[i]??i%2;
   const title=r=>r.guide.life?life[block(r.guide)]:DayLessons[topic(r)].title;
   const part=g=>g.life?['读情境','比较理由','改条件验证','独立决策','复述与核对'][g.at%5]:parts[g.at%5];
-  const step=g=>'第 '+(block(g)+1)+' 组 · '+(g.at%5+1)+'/5 '+part(g);
+  const step=g=>g.post==='challenge'?'继续综合挑战':!g.life&&g.at===0&&g.recall&&!g.recall.answered?'开场回忆 · 1 题':!g.life&&g.at===0&&(g.patch||g.stretch)&&!g.checks.started?'独立判断':'第 '+(block(g)+1)+' 组 · '+(g.at%5+1)+'/5 '+part(g);
   const goal=r=>r.guide.life?'比较两条路线，找出等多久就该改选直达。':goals[topic(r)];
+  const intervals=[1,3,7,30];
+  const plus=(d,k)=>new Date(Date.parse(d)+k*86400000).toISOString().slice(0,10);
+  // Only local practice evidence. A guided attempt cannot promote a formal skill.
+  function progress(date,data){
+    const rows=DayLessons.map((lesson,id)=>({id,tag:lesson.tag,visits:0,turn:-1,last:'',stage:0,due:'',reason:'',weak:false}));
+    let turn=0;
+    const complete=(item,d,reason='',step=0,mark=false)=>{
+      item.last=d;item.turn=turn++;item.weak=!!reason;item.reason=reason;item.mark=mark;item.step=step;
+      if(reason){item.anchor='';item.stage=0;item.due=plus(d,1);}
+      else if(!item.anchor){
+        item.anchor=d;item.stage=0;item.due=plus(d,1);
+      }else if(item.due<=d&&item.due){
+        do{item.stage++;}while(item.stage<intervals.length&&plus(item.anchor,intervals[item.stage])<=d);
+        item.due=item.stage<intervals.length?plus(item.anchor,intervals[item.stage]):'';
+      }
+    };
+    for(const d of Object.keys(data).sort()){
+      const s=data[d],g=s?.guide;
+      if(d>date||!s||s.exam||g?.life||!rows[s.topic])continue;
+      if(!g){
+        if(s.phase==='done'||mark(s)){
+          const item=rows[s.topic],wrong=s.answers?.findIndex(v=>v>0)??-1;
+          item.visits++;
+          complete(item,d,mark(s)?'你标记了疑问':wrong>=0?'上次有错题':'',s.revisit??Math.max(0,wrong),mark(s));
+        }
+        continue;
+      }
+      // Resuming copies a snapshot. Consume each completed part on its original day only.
+      if(g.recall?.answered===d&&rows[g.recall.id]){
+        complete(rows[g.recall.id],d,g.recall.correct?'':'上次回忆时没想起来');
+      }
+      for(let i=0;i<g.n;i++){
+        if((g.finished?.[i]??(s.phase==='done'?d:null))!==d)continue;
+        const item=rows[sequence(s)[i]];
+        if(!item)continue;
+        const picks=g.picks?.[i]||[],wrong=picks.findIndex(v=>v>0);
+        const trial=g.checks?.['try'+i],miss=g.labs?.[i]?.miss||0;
+        const flagged=g.reviews?.[i]==='revisit'||(mark(s)&&s.reviewTopic===item.id);
+        const reason=flagged?'你想再练一次':trial?.assisted||trial?.peeked?'上次独立题看过参考答案':
+          wrong>=0?'上次自测第 '+(wrong+1)+' 题需要核对':(trial?.attempts||0)>=2?'上次独立排错需要多次尝试':
+          miss>=3?'模拟时几次选错了操作':g.feedback===2&&i===g.n-1?'你觉得上次有点吃力':'';
+        item.visits++;item.quiz=wrong>=0?wrong:null;
+        item.fast=!reason&&g.feedback===0;
+        complete(item,d,reason,flagged&&s.reviewTopic===item.id?s.revisit??0:Math.max(0,wrong),flagged);
+      }
+    }
+    return rows;
+  }
+  function plan(date,data){
+    const rows=progress(date,data);
+    const order=(a,b)=>a.turn-b.turn;
+    const weak=rows.filter(x=>x.weak&&x.due<=date).sort((a,b)=>Number(b.mark)-Number(a.mark)||order(a,b));
+    const due=rows.filter(x=>!x.weak&&x.due&&x.due<=date).sort((a,b)=>a.due.localeCompare(b.due)||order(a,b));
+    const first=weak[0]||[...rows].sort(order)[0];
+    const extra=due.find(x=>x.id!==first.id);
+    const id=first.id;
+    const others=paths[id].slice(1).sort((a,b)=>order(rows[a],rows[b]));
+    if(extra&&others.includes(extra.id))others.push(...others.splice(others.indexOf(extra.id),1));
+    const seq=[id,...others];
+    const why=first.weak?first.reason+'，先补「'+first.tag+'」的缺口。':
+      !first.visits?'今天先用「'+first.tag+'」串起一个旧问题。':'换一个情境，检查「'+first.tag+'」还会不会用。';
+    const g=guide();
+    g.sequence=seq;g.variants=seq.map(t=>rows[t].visits%2);
+    g.why=why;
+    if(first.weak)g.patch={id,step:first.step,quiz:first.quiz??null,reason:first.reason};
+    if(extra)g.recall={id:extra.id,gap:intervals[extra.stage],index:(extra.stage+extra.id)%3};
+    const latest=rows.filter(x=>x.last).sort((a,b)=>order(b,a))[0];
+    if(latest?.fast&&!first.weak){g.stretch=true;g.why='上次学得快，这次先独立判断，再看图验证。';}
+    return {id,g,focus:first.weak?first.step:null};
+  }
   function get(date,data,rec){
     const time=Date.parse(rec?.t);
     const posted=Number.isFinite(time)&&new Date(time+28800000).toISOString().slice(0,10)===date;
@@ -37,31 +107,20 @@ window.StudyRoute=(()=>{
     const days=Object.keys(data).filter(d=>d<date&&!data[d]?.exam&&DayLessons[data[d]?.topic]).sort();
     const prior=data[days.at(-1)];
     // Carry unfinished work forward without changing earlier days, never across the formal exam.
-    if(!exam&&prior?.phase==='guided'&&prior.guide&&date<'2027-01-11'){
+    if(!exam&&prior?.phase==='guided'&&prior.guide&&(date<'2027-01-11'||days.at(-1)>='2027-01-11')){
       return {...prior,continued:prior.continued||days.at(-1)};
     }
-    const completed=days.map(d=>data[d]).filter(s=>!s.guide?.life&&(s.phase==='done'||mark(s)));
-    const prev=completed.at(-1);
-    const focus=!exam&&mark(prev)?prev.revisit:null;
-    // Prefer the least recently reviewed theme. Repeat a marked gap first.
-    const visits=paths.map(()=>0),last=paths.map(()=>-1);
-    let turn=0;
-    for(const s of completed){
-      if(s.phase!=='done')continue;
-      const topics=s.guide?sequence(s).slice(0,s.guide.n):[s.topic];
-      for(const t of topics){visits[t]++;last[t]=turn++;}
-    }
-    const earliest=(a,b)=>last[a]-last[b];
-    const id=exam?4:focus!==null?(prev.reviewTopic??prev.topic):last.map((_,i)=>i).sort(earliest)[0];
+    const {id,focus,g}=exam?{id:4,focus:null}:plan(date,data);
     const run={topic:id,exam,focus,phase:exam&&posted?'done':'intro',frame:focus??0,q:0,answers:[],
       order:Array.from({length:3},()=>Math.floor(Math.random()*3))};
-    if(!exam){
-      run.guide=guide();
-      const seq=[id,...paths[id].slice(1).sort(earliest)];
-      run.guide.sequence=seq;
-      run.guide.variants=seq.map(t=>visits[t]%2);
-    }
+    if(!exam)run.guide=g;
     return run;
   }
-  return {get,guide,block,topic,title,step,part,goal,sequence,variant,life};
+  function handoff(date,exam,lab){
+    if(date<'2027-01-11'||exam?.pass!==true)return null;
+    const checked=Array.isArray(lab)&&lab.length===3&&lab.every(v=>v===true);
+    return checked?{title:'带上操作记录，核对结果',text:'周考已通过，自查已填写。用实际操作和输出与老师核对。',href:'index.html#route',cta:'查看核验步骤'}:
+      {title:'在电脑上验证一次',text:'周考已通过。进入目录、列出文件、确认当前位置，留下实际操作记录。',href:'w1e.html',cta:'查看电脑实操'};
+  }
+  return {get,progress,plan,handoff,guide,block,topic,title,step,part,goal,sequence,variant,life};
 })();

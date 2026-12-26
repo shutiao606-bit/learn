@@ -188,7 +188,7 @@ window.Daily=(()=>{
     const extra=$('d-extra');
     extra.replaceChildren();
     if(run.focus===i&&(!guided()||run.guide.at===0)){
-      add(extra,'small','上次标记的地方 · 换个例子');
+      add(extra,'small',guided()&&run.guide.patch?'换个例子再看一次':'上次标记的地方 · 换个例子');
       add(extra,'p',unit.again[i]);
     }
     const help=add(extra,'details');

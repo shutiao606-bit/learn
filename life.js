@@ -335,12 +335,19 @@ function studyHero(){
   function read(key){try{return JSON.parse(localStorage.getItem(key));}catch{return null;}}
   const today=new Date(Date.now()+28800000).toISOString().slice(0,10);
   const r=StudyRoute.get(today,read('flight.daily.v1')||{},read('exam_w1'));
-  const g=r.guide,done=r.phase==='done'&&!r.plan&&!r.extraQuiz&&!g?.extra;
+  const g=r.guide,done=r.phase==='done'&&g?.post!=='challenge'&&!r.plan&&!r.extraQuiz&&!g?.extra;
   const fresh=r.phase==='intro'&&!r.shortView;
   const hero=el(main,'section','','hero feature study-today');
+  const handoff=StudyRoute.handoff(today,read('exam_w1'),read('flight.lab1'));
+  if(handoff&&fresh&&!r.exam&&!g?.life){
+    el(hero,'small','第 1 周 · 周考后续');
+    el(hero,'h1',handoff.title);el(hero,'p',handoff.text);
+    link(hero,handoff.cta+' →',handoff.href,'read-now');
+    link(hero,'手机复习','index.html#session','study-edit');return;
+  }
   el(hero,'small',done?'今日学习 · 已收尾':r.exam?'第 1 周 · 周考前回顾':g?(g.life?'生活决策':'第 1 周 · 旧知识复习')+'　/　'+(g.n*30)+' 分钟计划':'今日学习');
   el(hero,'h1',r.exam?'第 1 周周考':g?StudyRoute.title(r):DayLessons[r.topic].title);
-  el(hero,'p',done?'今天到这里就好。可以回看记录，或去读一篇通识。':g?(fresh?StudyRoute.goal(r):StudyRoute.step(g)):'接着上次的位置学。');
+  el(hero,'p',done?'今天到这里就好。可以回看记录，或去读一篇通识。':g?(fresh&&!g.life&&(g.patch||g.stretch)?g.why:fresh?StudyRoute.goal(r):StudyRoute.step(g)):'接着上次的位置学。');
   link(hero,(done?'回看今天':fresh?'开始学习':'继续学习')+'　→','index.html'+(done?'#today':'#session'),'read-now');
   if(g&&!done)link(hero,'调整计划','index.html#settings','study-edit');
 }
@@ -351,6 +358,7 @@ function todayPage(){
     const shelf=el(main,'details','','today-shelf');
     shelf.open=!!todayPage.browse;
     el(shelf,'summary','生活通识 · 选读与专题');
+    link(main,'找工作 · 比较两个岗位 →','#career','secondary');
     Explore.home();
     while(shelf.nextElementSibling)shelf.append(shelf.nextElementSibling);
     shelf.ontoggle=()=>{if(shelf.isConnected)todayPage.browse=shelf.open;};
@@ -390,10 +398,39 @@ function planPage(){
 function yearOptions(){
   return [...new Set([day().slice(0,4),...active().flatMap(r=>[r.date,r.completed,...r.marks].filter(Boolean).map(d=>d.slice(0,4)))])].sort().reverse().map(k=>[k,k+' 年']);
 }
+function searchAcross(panel,term,year){
+  const groups=[];
+  const hits=(tag,date,title,text,url)=>{
+    if(year&&!date.startsWith(year))return;
+    const all=[title,text].join(' '),start=all.toLowerCase().indexOf(term);
+    if(start<0)return;
+    groups.push([tag,date,title,all.slice(Math.max(start-26,0),start+term.length+52),url]);
+  };
+  for(const x of Journey.records()||[])hits('成长',x.date,x.name,[x.detail,x.todo].join(' '),'studio.html#'+['growth','research','project','jobs'][x.area]);
+  let data={};
+  try{data=JSON.parse(localStorage.getItem('flight.daily.v1')||'{}')||{};}catch{}
+  for(const [d,r] of Object.entries(data).reverse()){
+    const g=r?.guide;
+    if(!g||!DayLessons[r.topic])continue;
+    const tags=StudyRoute.sequence(r).slice(0,g.n).map((id,i)=>g.life?StudyRoute.life[i]:DayLessons[id].tag);
+    const wrong=[];
+    if(!g.life)tags.forEach((t,i)=>{
+      const bank=DayLessons[StudyRoute.sequence(r)[i]];
+      g.picks[i]?.forEach((v,j)=>{if(v>0&&bank.qs[j])wrong.push(bank.qs[j][0],bank.qs[j][4]);});
+    });
+    hits('每日练习',d,tags.join(' · '),[...Object.values(g.notes),...wrong].join(' '),'studio.html#growth');
+  }
+  for(const c of Explore.catalog)hits('生活通识','',c.title,c.term+' '+c.scene+' '+c.idea,'#read-'+c.id);
+  el(panel,'p','其他相关内容 · '+groups.length+' 条');
+  for(const [tag,date,title,text,url] of groups){
+    const a=link(panel,'',url,'search-hit');
+    el(a,'small',tag+'　'+date);el(a,'b',title);el(a,'span',text);
+  }
+}
 function archivePage(){
   const bar=heading('全部记录','生活月历',()=>location.hash='memories');
   bar.firstChild.style.fontSize='24px';
-  const search=el(main,'input');search.type='search';search.placeholder='搜索标题、正文、分类';search.value=filters.term;search.setAttribute('aria-label','搜索记录');
+  const search=el(main,'input');search.type='search';search.placeholder='搜索记录、复述、错题和通识';search.value=filters.term;search.setAttribute('aria-label','搜索记录');
   const controls=el(main,'div','','filter');
   const type=select(controls,[['','所有类型'],...Object.entries(kinds)],filters.type,'记录类型');
   const y=select(controls,[['','全部年份'],...yearOptions()],filters.year,'年份');
@@ -404,7 +441,8 @@ function archivePage(){
     const items=active().filter(r=>(!type.value||r.type===type.value)&&r.date.startsWith(y.value)&&[r.area,r.title,r.detail,kinds[r.type],r.choice].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
     el(panel,'p','共 '+items.length+' 条 · 按记录日期排列');
     display(panel,items);
-    if(!items.length)btn(panel,'＋ 新建记录',()=>type.value?editor(type.value):choose(),'secondary');
+    if(search.value.trim()&&!type.value)searchAcross(panel,search.value.trim().toLowerCase(),y.value);
+    if(!items.length&&!search.value.trim())btn(panel,'＋ 新建记录',()=>type.value?editor(type.value):choose(),'secondary');
   }
   search.oninput=type.onchange=y.onchange=show;show();
 }
@@ -498,8 +536,10 @@ function mine(){
   link(main,'随身书架　→','reader.html','secondary');
   const shelf=el(main,'div','','quick');
   for(const [text,url,name] of [['生活账本','#money','money'],['年度回顾','#year','moment'],['学习档案','studio.html#growth','book']])icon(link(shelf,text,url),name);
+  link(main,'比较两个工作机会　→','#career','secondary');
   link(main,'通识收藏 · 我的知识笔记','#saved','secondary');
-  const box=card('生活记录 · '+active().length+' 条','只保存在本机当前浏览器，不会自动同步或加密。清除网站数据、换浏览器或换手机都可能看不到原记录。请定期备份，不要存密码、证件或银行卡号。');
+  PocketBackup.panel();
+  const box=card('仅生活记录 · '+active().length+' 条','只保存在本机当前浏览器，不会自动同步或加密。清除网站数据、换浏览器或换手机都可能看不到原记录。请定期备份，不要存密码、证件或银行卡号。');
   el(box,'p','备份包含生活记录、打卡和收支，不含回收站、课程进度或学习档案。文件为明文，请单独保管。');
   btn(box,'下载 JSON 备份',()=>backup(false),'primary').id='backup';
   btn(box,'从备份导入',()=>$('file').click(),'secondary').id='restore';
@@ -531,7 +571,7 @@ function install(){
   const state=el(offline,'small','正在检查本机离线资源…');
   offlineStatus(state);
   btn(offline,'重新检查',()=>offlineStatus(state),'link');
-  card('换手机之前','先在「我的」下载 JSON 生活备份并确认文件已保存。到新手机导入后核对数量，确认无误前保留旧手机记录。');
+  card('换手机之前','先在「我的」导出学习与生活备份并确认文件已保存。到新手机导入后核对数量，确认无误前保留旧手机记录。');
   link(main,'返回今天','#today','secondary');
 }
 async function offlineStatus(node){
@@ -550,13 +590,13 @@ async function offlineStatus(node){
 function standalone(){return matchMedia('(display-mode: standalone)').matches;}
 function render(){
   route=location.hash.slice(1)||'today';lastDay=day();
-  const pages={wishes,dates:occasions,memories,today:todayPage,plan:planPage,archive:archivePage,money:ledger,year:yearPage,mine,install};
+  const pages={fit:JobFit.show,career:Career.show,wishes,dates:occasions,memories,today:todayPage,plan:planPage,archive:archivePage,money:ledger,year:yearPage,mine,install};
   if(typeof Explore!=='undefined'&&(['explore','saved'].includes(route)||/^(field-|read-)/.test(route)))pages[route]=()=>Explore.show(route);
   if(!Object.hasOwn(pages,route))route='today';
   main.replaceChildren();pages[route]();
   $('installLink').hidden=standalone();
   document.querySelectorAll('nav a').forEach(a=>{
-    const tab=['money','install','year'].includes(route)?'mine':['dates','wishes'].includes(route)?'plan':route==='memories'?'archive':route;
+    const tab=['money','install','year','career','fit'].includes(route)?'mine':['dates','wishes'].includes(route)?'plan':route==='memories'?'archive':route;
     if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
 }
@@ -605,8 +645,8 @@ async function start(){
     if((event.key==='flight.daily.v1'||event.key==='exam_w1')&&route==='today'&&!modal.open)render();
   });
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&!modal.open&&!main.contains(document.activeElement)&&!route.startsWith('read-'))reload();
+    if(!document.hidden&&!modal.open&&!main.contains(document.activeElement)&&!route.startsWith('read-')&&!['fit','career'].includes(route))reload();
   });
-  setInterval(()=>{if(!document.hidden&&!modal.open&&lastDay!==day())render();},60000);
+  setInterval(()=>{if(!document.hidden&&!modal.open&&lastDay!==day()&&!['fit','career'].includes(route))render();},60000);
 }
 start();

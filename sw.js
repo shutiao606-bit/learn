@@ -1,15 +1,15 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-reader1-v17-guide';
+const CACHE = 'learn-reader1-v18-coach';
 const PLAYER = 'maic-path.html';
 
 const CORE = [
   './classroom.html',
   './reader.html', './reader.css', './reader.js', './guides.js',
   './',
-  './life.html', './life.js', './explore.js', './life.css', './lake.svg', './app-192.png', './app-512.png', './app-180.png',
+  './life.html', './life.js', './career.js', './job-fit.js', './pocket.js', './explore.js', './life.css', './lake.svg', './app-192.png', './app-512.png', './app-180.png',
   './assess.html', './assessbank.js', './diag.html', './glossary.html', './levels.html', './oral.html', './report.html', './weekly.html',
-  './index.html', './daily-content.js', './daily-route.js', './daily-lab.js', './daily-guide.js', './daily.js', './daily.css', './journey.js', './journey.css', './try.html', './try.js', './map.js',
+  './index.html', './daily-content.js', './daily-route.js', './daily-lab.js', './daily-guide.js', './daily-field.js', './daily.js', './daily.css', './journey.js', './journey.css', './try.html', './try.js', './map.js',
   './style.css', './home.css', './home.js', './checkpoints.js', './checkpoints.css', './coach.js', './ask.html', './flight.svg', './quizbank.js',
   './quiz.html', './exam.html', './exambank.js', './submit.js',
   './w1a.html', './w1.html', './w1b.html', './w1b2.html', './w1c.html', './w1d.html', './w1e.html', './w1z.html',

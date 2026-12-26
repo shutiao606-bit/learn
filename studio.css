@@ -121,3 +121,11 @@
 }
 
 #trace .track{scroll-margin-top:calc(72px + env(safe-area-inset-top))}
+
+#reviewMap .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:6px 14px;margin:16px auto}
+#reviewMap details{border-radius:12px;background:var(--bg);padding:0 12px;margin:0;border:none}
+#reviewMap details p{padding:4px 0 12px;font-size:15px;line-height:1.65}
+#reviewMap summary{min-height:48px;font-weight:600;cursor:pointer;padding:14px 0}
+#reviewMap summary span{float:right;color:var(--accent-ink);font-size:14px}
+#reviewMap .needs{font-weight:750;text-decoration:underline;text-underline-offset:4px}
+#reviewMap>a{display:inline-block;color:var(--accent-ink);font-weight:650;padding:10px 18px 10px 0}

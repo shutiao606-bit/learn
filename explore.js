@@ -419,5 +419,5 @@ const Explore=(()=>{
     }
     library(key);
   }
-  return {home,show,find};
+  return {home,show,find,catalog:cards};
 })();
