@@ -51,26 +51,13 @@ window.Daily=(()=>{
     warn();return {};
   }
   const storedExam=()=>Practice.read('exam_w1',null);
-  function examToday(){
-    const rec=storedExam(), time=Date.parse(rec?.t);
-    return Number.isFinite(time)&&new Date(time+28800000).toISOString().slice(0,10)===date;
-  }
+  function guided(){return !run.exam&&!!run.guide;}
   function load(){
     if(date===today()&&run&&volatile)return;
     date=today();
-    const data=historyData();
-    const saved=data[date];
-    const exam=date>='2027-01-11'&&(!storedExam()?.pass||examToday());
-    // Keep an explicitly marked step even when the learner closes before finishing.
-    const days=Object.keys(data).filter(d=>d<date&&(data[d]?.phase==='done'||hasMark(data[d]))&&!data[d].exam&&library[data[d].topic]).sort();
-    const previous=data[days.at(-1)];
-    const focus=!exam&&hasMark(previous)?previous.revisit:null;
-    const completed=days.filter(d=>!hasMark(data[d])).length;
-    const topic=exam?4:focus!==null?previous.topic:completed%library.length;
-    run=saved?.exam===exam&&library[saved.topic]&&Array.isArray(saved.answers)?saved:{
-      topic,exam,focus,phase:'intro',frame:focus??0,q:0,answers:[],order:Array.from({length:3},()=>Math.floor(Math.random()*3))
-    };
-    if(exam&&examToday())run.phase='done';
+    run=StudyRoute.get(date,historyData(),storedExam());
+    // Adopt the guide only for an untouched old cover. Keep in-progress legacy views.
+    if(!run.exam&&!run.guide&&run.phase==='intro'&&!run.short&&!run.shortView)run.guide=StudyRoute.guide();
     unit=library[run.topic];
   }
   function save(){
@@ -103,7 +90,10 @@ window.Daily=(()=>{
     if(run.exam&&checking()){location.assign('exam.html?from=daily');return;}
     openSession(()=>{
       run.shortView=false;
-      if(run.phase==='intro')run.phase='learn';
+      if(run.phase==='intro'){
+        if(!run.exam){run.guide=StudyRoute.guide();run.phase='guided';}
+        else run.phase='learn';
+      }
     });
   }
   function rail(parent,pos){
@@ -163,6 +153,9 @@ window.Daily=(()=>{
     add(paper,'small','只复习 · '+topic.tag+' · 5–10 分钟');
     if(s.done&&run.shortView==='done'){
       add(paper,'h1','今天的复习已完成');
+      if(run.phase==='intro')button(paper,'接着做深度复习',()=>openSession(()=>{
+        run.shortView=false;run.guide=StudyRoute.guide();run.phase='guided';
+      }));
       add(paper,'p','今天到这里就好。基础学习进度保留，不用补时。');
       button(paper,'回看复习',()=>move(()=>{run.shortView='open';}),'d-link');
       button(paper,run.phase==='intro'?'还有时间，开始学习':'继续原来的学习',begin,'d-link');
@@ -189,12 +182,12 @@ window.Daily=(()=>{
     }
     add(bar,'b',label+'　'+number+' / 3');
     const track=add(root,'div','','d-track');
-    for(let i=0;i<3;i++)add(track,'span','',i<number?'fill':'');
+    for(let i=0;i<(guided()?5:3);i++)add(track,'span','',i<number?'fill':'');
   }
   function explain(i){
     const extra=$('d-extra');
     extra.replaceChildren();
-    if(run.focus===i){
+    if(run.focus===i&&(!guided()||run.guide.at===0)){
       add(extra,'small','上次标记的地方 · 换个例子');
       add(extra,'p',unit.again[i]);
     }
@@ -205,12 +198,16 @@ window.Daily=(()=>{
     if(!run.exam){
       const mark=button(help,'',()=>{
         if(today()!==date){show();return;}
-        if(run.revisit===i)delete run.revisit;
-        else run.revisit=i;
+        if(run.revisit===i&&(!guided()||run.reviewTopic===StudyRoute.topic(run))){
+          delete run.revisit;delete run.reviewTopic;
+        }else{
+          run.revisit=i;
+          if(guided())run.reviewTopic=StudyRoute.topic(run);
+        }
         save();label();
       },'d-link');
       function label(){
-        const selected=run.revisit===i;
+        const selected=run.revisit===i&&(!guided()||run.reviewTopic===StudyRoute.topic(run));
         mark.textContent=selected?'✓ 下次先复习这里 · 取消':hasMark(run)?'改为下次先复习这一步':'下次先复习这一步';
         mark.setAttribute('aria-pressed',String(selected));
       }
@@ -242,11 +239,11 @@ window.Daily=(()=>{
     move(()=>{run.skipped=true;run.phase='done';delete run.extraQuiz;});
   }
   function draw(){
-    const i=currentFrame(), step=unit.steps[i],paths=run.topic===0;
+    const i=currentFrame(), step=unit.steps[i],id=guided()?StudyRoute.topic(run):run.topic,paths=id===0;
     const chart=$('d-chart');chart.replaceChildren();
     add(chart,'small',unit.env);
     const input=add(chart,'div','','d-input');
-    if(paths||run.topic===3){
+    if(paths||id===3){
       unit.steps.forEach((s,j)=>{
         if(j)add(input,'span',paths?'\\':' ');
         add(input,'span',s[1],j===i?'lit':'');
@@ -272,13 +269,20 @@ window.Daily=(()=>{
     $('d-optional').hidden=reviewing||i!==2||run.exam;
     root.querySelector('.d-top b').textContent=(run.exam||reviewing?'图解学习':'图解 · 8 分钟')+'　'+(i+1)+' / 3';
     root.querySelectorAll('.d-track span').forEach((x,j)=>x.classList.toggle('fill',j<=i));
+    if(guided()){
+      root.querySelector('.d-top b').textContent=StudyRoute.step(run.guide);
+      root.querySelectorAll('.d-track span').forEach((x,j)=>x.classList.toggle('fill',j===0));
+      $('d-count').textContent='图解 '+(i+1)+' / 3';
+      $('d-next').textContent=i<2?'下一步':'去跟练';
+      $('d-optional').hidden=true;
+    }
     if(i===2||interval===null)stop();
   }
   function frame(n){
     if(today()!==date){show();return;}
     if(reviewFrame!==null){reviewFrame=n;draw();return;}
     run.frame=n;save();
-    if(run.phase!=='learn'){render();return;}
+    if(run.phase!=='learn'&&!guided()){render();return;}
     draw();
   }
   function learn(){
@@ -305,6 +309,7 @@ window.Daily=(()=>{
       if(today()!==date){show();return;}
       if(reviewFrame!==null){reviewFrame=null;render();return;}
       if(run.exam){run.phase='quiz';save();location.assign('exam.html?from=daily');return;}
+      if(guided()){move(()=>{run.guide.at++;});return;}
       move(()=>{run.phase='case';});
     }).id='d-next';
     const optional=add(wrap,'div','','d-actions');optional.id='d-optional';
@@ -427,6 +432,9 @@ window.Daily=(()=>{
       add(paper,'p','周考已交卷，答对 '+r.right+' / '+r.total+' 道计分题。'+(r.pass?'周考已通过，电脑实操另行安排。':'本次未通过，之后再复习。'));
       return;
     }
+    button(paper,'接着做深度复习',()=>openSession(()=>{
+      run.guide=StudyRoute.guide();run.guide.extra=true;run.frame=0;
+    }));
     const score=run.answers.filter(x=>x===0).length;
     add(paper,'p',unit.recap);
     const summary=add(paper,'div','','d-reason');
@@ -491,18 +499,23 @@ window.Daily=(()=>{
   }
   function mountTimer(){
     const paper=root.querySelector('.d-paper');
-    if(!paper||run.exam||reviewFrame!==null||paper.classList.contains('d-finish')||run.shortView==='done')return;
-    const id=run.shortView?'short':run.plan?'block'+(run.blocks||0):'base';
+    if(!paper||paper.classList.contains('g-finished')||run.exam||reviewFrame!==null||paper.classList.contains('d-finish')||run.shortView==='done')return;
+    const id=guided()?'guided':run.shortView?'short':run.plan?'block'+(run.blocks||0):'base';
     const key='flight.timer.'+date+'.'+id;
     let saved;
     try{saved=JSON.parse(sessionStorage.getItem(key));}catch{}
-    const bar=add(root,'div','','d-timer');
-    root.insertBefore(bar,paper);
+    const area=guided()?add(root,'details','','g-clock'):root;
+    if(guided()){
+      add(area,'summary','可选计时 · '+run.guide.n*30+' 分钟计划');
+      area.open=!!saved?.running;
+    }
+    const bar=add(area,'div','','d-timer');
+    if(!guided())root.insertBefore(bar,paper);
     const label=add(bar,'span');
     const toggle=button(bar,'开始计时',()=>{
       tickTimer();timer.running=!timer.running;tickTimer();
     },'d-link');
-    timer={key,label,button:toggle,minutes:run.shortView?5:30,last:null,
+    timer={key,label,button:toggle,minutes:guided()?run.guide.n*30:run.shortView?5:30,last:null,
       elapsed:Number(saved?.elapsed)||0,running:!!saved?.running,interval:setInterval(tickTimer,1000)};
     tickTimer();
   }
@@ -510,7 +523,10 @@ window.Daily=(()=>{
     leaveTimer();
     stop();root.replaceChildren();
     const active=location.hash==='#session';
-    if(reviewFrame!==null)learn();
+    if(guided()){
+      unit=library[StudyRoute.topic(run)];
+      window.DailyGuide({root,run,unit,date,dayLabel,add,button,save,move,openSession,learn});
+    }else if(reviewFrame!==null)learn();
     else if(!run.exam&&run.shortView&&(active||run.shortView==='done'))quick();
     else if(!run.exam&&run.plan)casePage();
     else if(!run.exam&&run.extraQuiz)quiz();
@@ -527,7 +543,10 @@ window.Daily=(()=>{
   function show(){
     reviewFrame=null;
     load();
-    if(location.hash==='#session'&&run.phase==='intro'&&!run.shortView)history.replaceState(null,'','#today');
+    if(location.hash==='#session'&&run.phase==='intro'&&!run.shortView){
+      if(guided()||run.exam){run.phase=guided()?'guided':'learn';save();}
+      else history.replaceState(null,'','#today');
+    }
     render();
   }
   function refresh(){

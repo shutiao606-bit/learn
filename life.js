@@ -328,24 +328,33 @@ function breakdown(items,expense){
     const progress=el(bar,'progress');progress.max=expense;progress.value=total;progress.setAttribute('aria-label',area+'支出占比');
   }
 }
-function studyLabel(){
-  try{
-    const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
-    const s=JSON.parse(localStorage.getItem('flight.daily.v1')||'{}')[today];
-    if(!s)return '每日学习';
-    if(s.shortView==='done')return '今日已复习';
-    if(s.shortView||s.phase==='intro')return '每日学习';
-    if(s.plan)return '继续加时案例';
-    if(s.extraQuiz)return '继续自测';
-    return ({done:'今天已学过',learn:'继续图解',case:'继续案例',recall:'继续复述',quiz:s.exam?'继续周考':'继续自测'})[s.phase]||'每日学习';
-  }catch{return '每日学习';}
+function studyHero(){
+  if(!window.StudyRoute||!window.DayLessons){
+    link(main,'开始学习 →','index.html#today','study-line');return;
+  }
+  function read(key){try{return JSON.parse(localStorage.getItem(key));}catch{return null;}}
+  const today=new Date(Date.now()+28800000).toISOString().slice(0,10);
+  const r=StudyRoute.get(today,read('flight.daily.v1')||{},read('exam_w1'));
+  const g=r.guide,done=r.phase==='done'&&!r.plan&&!r.extraQuiz&&!g?.extra;
+  const fresh=r.phase==='intro'&&!r.shortView;
+  const hero=el(main,'section','','hero feature study-today');
+  el(hero,'small',done?'今日学习 · 已收尾':r.exam?'第 1 周 · 周考前回顾':g?(g.life?'生活决策':'第 1 周 · 旧知识复习')+'　/　'+(g.n*30)+' 分钟计划':'今日学习');
+  el(hero,'h1',r.exam?'第 1 周周考':g?StudyRoute.title(r):DayLessons[r.topic].title);
+  el(hero,'p',done?'今天到这里就好。可以回看记录，或去读一篇通识。':g?(fresh?StudyRoute.goal(r):StudyRoute.step(g)):'接着上次的位置学。');
+  link(hero,(done?'回看今天':fresh?'开始学习':'继续学习')+'　→','index.html'+(done?'#today':'#session'),'read-now');
+  if(g&&!done)link(hero,'调整计划','index.html#settings','study-edit');
 }
 function todayPage(){
   const data=active(),tasks=data.filter(r=>isPlan(r)&&r.date<=day()&&!done(r)).sort(asc);
-  if(typeof Explore!=='undefined')Explore.home();
-  else el(main,'p','通识内容尚未加载，请联网刷新后再打开。');
-  const study=link(main,'','index.html#today','study-line');
-  icon(study,'book');el(study,'b',studyLabel());el(study,'small','进入学习 →');
+  studyHero();
+  if(typeof Explore!=='undefined'){
+    const shelf=el(main,'details','','today-shelf');
+    shelf.open=!!todayPage.browse;
+    el(shelf,'summary','生活通识 · 选读与专题');
+    Explore.home();
+    while(shelf.nextElementSibling)shelf.append(shelf.nextElementSibling);
+    shelf.ontoggle=()=>{if(shelf.isConnected)todayPage.browse=shelf.open;};
+  }else el(main,'p','通识内容尚未加载，请联网刷新后再打开。');
   link(main,'随身书架　→','reader.html','secondary');
   const quick=el(main,'div','','quick');
   icon(btn(quick,'写日记',()=>editor('diary')),'diary');
@@ -589,6 +598,12 @@ async function start(){
   }
   navigate();
   window.addEventListener('hashchange',navigate);
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted&&route==='today'&&!modal.open)render();
+  });
+  window.addEventListener('storage',event=>{
+    if((event.key==='flight.daily.v1'||event.key==='exam_w1')&&route==='today'&&!modal.open)render();
+  });
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden&&!modal.open&&!main.contains(document.activeElement)&&!route.startsWith('read-'))reload();
   });

@@ -153,3 +153,13 @@ main>.shelf-head{margin:12px 0 4px}
 .self-check p:empty{display:none}
 .self-check p{font-size:16px;margin-bottom:0}
 .reader .filter a,.reader .filter button{display:grid;place-items:center;padding:10px 6px}
+
+.study-today.hero{padding:24px 22px;margin-bottom:12px}
+.study-today.hero:after{background:linear-gradient(90deg,#073e38f5 0%,#083e37cc 53%,#0c514721)}
+.study-today.hero small{color:#d1f5e8;font-weight:650;font-size:14px}
+.study-today.hero h1{max-width:92%;margin:11px 0 6px}
+.study-today.hero p{color:#effff9;margin:0 0 20px;max-width:82%;line-height:1.65;font-size:15px}
+.study-today .read-now{padding:13px 19px;font-size:16px}
+.study-edit{display:inline-block;padding:12px 8px;color:white;margin-left:6px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.today-shelf{margin-bottom:12px}
+.today-shelf>summary{padding:14px 8px;cursor:pointer;font-weight:650;color:var(--act)}

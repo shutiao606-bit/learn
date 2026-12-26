@@ -206,8 +206,36 @@
         create(day,'p',short.recap);
         continue;
       }
+      if(s.guide&&window.StudyRoute&&window.StudyLab){
+        const g=s.guide,topics=StudyRoute.sequence(s);
+        const picks=Object.values(g.picks).flat();
+        const tags=Array.from({length:g.n},(_,i)=>g.life?StudyRoute.life[i]:DayLessons[topics[i]].tag);
+        create(day,'summary',date+'　'+(g.life?'生活决策':'专业复习')+'　'+(g.extra?'加练中':'自测 '+picks.filter(x=>x===0).length+' / '+picks.length));
+        if(g.feedback!=null)create(day,'p','当时的感受　'+['太快学完','刚刚好','有点吃力'][g.feedback]);
+        tags.forEach((tag,i)=>{
+          const lesson=DayLessons[topics[i]],life=StudyLab.decisions[i];
+          const block=create(day,'details','');
+          create(block,'summary',tag+(g.reviews[i]==='revisit'?' · 还想再练':''));
+          create(block,'p',g.life?life.rule:lesson.recap);
+          const tests=g.life?[life.test]:lesson.qs;
+          tests.forEach((q,j)=>{
+            if(g.picks[i]?.[j]>0)create(block,'p',q[0]+'　'+q[4]);
+          });
+          for(const step of [1,3]){
+            const prompts=g.life?(step===1?life.guided:life.solo):lesson.cases[(step===1?0:2)+StudyRoute.variant(s,i)].prompts;
+            prompts.forEach(([q],j)=>{
+              const draft=g.notes['case'+(i*5+step)+j];
+              if(draft){create(block,'b',q);create(block,'p',draft);}
+            });
+          }
+          if(g.notes['try'+i])create(block,'p','独立尝试　'+g.notes['try'+i]);
+          if(g.notes['talk'+i])create(block,'p','我的复述　'+g.notes['talk'+i]);
+        });
+        if(!s.short?.done&&!s.notes&&!s.answers.length)continue;
+        create(day,'p','此前的学习记录');
+      }
       const score=s.answers.filter(x=>x===0).length,total=s.answers.filter(x=>x!==null).length;
-      create(day,'summary',date+'　'+lesson.tag+'　'+(total?'自测 '+score+' / '+total:'已学习'));
+      if(!s.guide)create(day,'summary',date+'　'+lesson.tag+'　'+(total?'自测 '+score+' / '+total:'已学习'));
       if(short)create(day,'p','还复习了「'+short.tag+'」。');
       if(s.blocks)create(day,'p','完成加时案例 '+s.blocks+' 组。');
       if(s.notes)lesson.cases.forEach((c,n)=>c.prompts.forEach(([question],i)=>{

@@ -182,3 +182,68 @@ body:has(#today:not([hidden])) #fab{display:none}
  #daily .d-session .d-note{margin-top:10px;text-align:left}
  #daily .d-rail small{font-size:clamp(11px,3vw,13px)}
 }
+
+/* A single recommendation above optional settings. */
+#daily .g-first{font-size:14px;margin:12px 0 0;color:#275d50}
+#daily .g-cover #begin{margin-top:22px}
+#daily .g-plan,#daily .g-settings{border-radius:20px;border:1px solid var(--line);margin-top:16px;background:var(--card);padding:21px 4%}
+#daily .g-plan h2,#daily .g-sheet h2{font-size:18px;line-height:1.6}
+.g-plan ol{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:15px}
+.g-plan li{margin:0;padding:0;display:flex;align-items:flex-start;gap:12px}
+.g-plan li>span{background:var(--bg);color:var(--muted);font-weight:700;display:grid;place-items:center;border-radius:12px;width:40px;flex-shrink:0;height:40px}
+.g-plan li.current>span{background:#0c6558;color:white}
+.g-plan li.past>span{background:var(--accent-soft);color:var(--accent-ink)}
+#daily .g-plan small{margin-top:4px;line-height:1.6}
+#daily .g-flow{border-top:1px solid var(--line);padding-top:13px;font-size:14px;line-height:1.7;color:var(--accent-ink)}
+#daily .g-settings{padding-block:4px}
+#daily .g-settings summary,#daily .g-fold summary{padding:13px 0;cursor:pointer;color:var(--accent-ink);line-height:1.6;font-weight:600}
+#daily .g-settings p{font-size:15px;line-height:1.65}
+#daily .g-settings a,#daily .g-sheet a{display:block;padding:13px 0;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px;font-size:15px}
+#daily .g-lengths{display:flex;gap:6px;margin:12px 0}
+#daily .g-pick,#daily .g-choice{background:var(--bg);border:1px solid var(--line);color:var(--fg);padding:10px 12px;text-align:left;overflow-wrap:anywhere;border-radius:12px}
+#daily .g-pick{font-size:15px;padding:9px 2px;text-align:center;flex:1}
+#daily .g-choice.g-right,#daily .g-pick[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+#daily .g-pick:disabled,#daily .g-action button:disabled{opacity:.5}
+#daily .g-choice.g-miss{background:#ffede5;color:#8c3c14;border-color:#cb7346}
+#daily .g-bar,#daily .g-track{max-width:710px}
+#daily .g-sheet h1{margin:8px 0 16px}
+#daily .g-sheet h2{margin:18px 0 12px}
+#daily .g-sheet p{font-size:16px;margin:12px 0;line-height:1.75;white-space:pre-line}
+#daily .g-sheet .g-tip{font-size:15px;color:var(--muted)}
+#daily .g-action{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px}
+#daily .g-action .d-primary{width:100%}
+#daily .g-sheet>.d-link{margin:4px 0}
+#daily .g-log,#daily .g-answer,#daily .g-feedback:not(:empty){padding:14px 16px;background:var(--accent-soft);color:var(--accent-ink);border-radius:14px}
+#daily .g-log small,#daily .g-log summary{color:var(--accent-ink);padding:3px 0;font-size:14px}
+#daily .g-log strong{display:block;white-space:pre-wrap;margin-top:5px;line-height:1.75}
+#daily .g-log .g-fold{border:0;margin:0}
+#daily .g-log summary{min-height:34px;line-height:1.7}
+.g-options{display:grid;gap:10px}
+#daily .g-choice{padding:14px;min-height:52px}
+#daily .g-range{display:block;padding:10px 0}
+#daily .g-range input{width:100%;height:42px;accent-color:var(--accent);margin:10px 0 0}
+#daily .g-sheet .g-own{border-left:3px solid var(--accent);padding-left:12px;color:var(--fg)}
+@media(max-width:600px){
+  #daily .g-cover .d-copy{padding:22px 19px 105px}
+  .g-cover.d-cover:before{background-size:auto 126px;background-position:right -8px bottom -14px;mask-image:linear-gradient(transparent 68%,black 84%)}
+  #daily .g-cover #begin{width:100%;margin-top:18px;min-height:50px}
+  #daily .g-cover h1{margin:10px 0 7px}
+  #daily .g-cover .d-eyebrow{font-size:14px;gap:7px}
+  #daily .g-plan,#daily .g-settings{margin-top:10px;border-radius:16px}
+  #daily .g-plan{padding-block:15px}
+  #daily .g-plan ol{margin:12px 0}
+  #daily .g-plan h2{font-size:16px}
+  #daily .g-plan li small{margin-top:2px}
+  #daily .g-flow{font-size:13px}
+  #daily .g-pick{font-size:14px}
+  #daily .g-settings summary{font-size:15px}
+  #daily .d-top{gap:6px;font-size:14px}
+  #daily .d-top a{white-space:nowrap}
+}
+
+#daily .g-clock{max-width:710px;margin:8px auto 0;border:0;text-align:center}
+#daily .g-clock summary{color:var(--muted);font-size:14px;padding:10px;cursor:pointer}
+#daily .g-clock .d-timer{justify-content:center;gap:20px}
+
+#daily #g-test{width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--fg);background:var(--bg);border:1px solid var(--line-strong);border-radius:12px;padding:12px;box-sizing:border-box}
+#daily .g-feedback:empty{display:none}
