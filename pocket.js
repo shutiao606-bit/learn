@@ -25,6 +25,12 @@ window.PocketBackup=(()=>{
       if(!map(lab)||!/^[0-3]$/.test(i))return false;
       if(!g.life&&(!int(lab.m,1)||!int(lab.i,6)))return false;
     }
+    if(g.rig!=null){
+      if(!map(g.rig)||g.life||!window.FlightBench)return false;
+      for(const [i,x] of Object.entries(g.rig)){
+        if(!/^[0-3]$/.test(i)||!FlightBench.valid(x)||x.topic!==StudyRoute.sequence(s)[Number(i)])return false;
+      }
+    }
     if(g.patch&&(!int(g.patch.step,2)||g.patch.quiz!=null&&!int(g.patch.quiz,2)))return false;
     if(g.recall&&(!int(g.recall.id,6)||!int(g.recall.index,2)))return false;
     if(g.challenge&&(!picks(g.challenge.picks)||!validDate(g.challenge.date)||!int(g.challenge.cursor,g.challenge.finished?4:3)))return false;

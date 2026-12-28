@@ -418,7 +418,8 @@ function searchAcross(panel,term,year){
       const bank=DayLessons[StudyRoute.sequence(r)[i]];
       g.picks[i]?.forEach((v,j)=>{if(v>0&&bank.qs[j])wrong.push(bank.qs[j][0],bank.qs[j][4]);});
     });
-    hits('每日练习',d,tags.join(' · '),[...Object.values(g.notes),...wrong].join(' '),'studio.html#growth');
+    const experiments=window.FlightBench?Object.values(g.rig||{}).map(FlightBench.summary):[];
+    hits('每日练习',d,tags.join(' · '),[...Object.values(g.notes),...experiments,...wrong].join(' '),'studio.html#growth');
   }
   for(const c of Explore.catalog)hits('生活通识','',c.title,c.term+' '+c.scene+' '+c.idea,'#read-'+c.id);
   el(panel,'p','其他相关内容 · '+groups.length+' 条');

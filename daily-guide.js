@@ -79,7 +79,7 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
       add(detail,'b',blockName(i));
       add(detail,'small',i<n?'已完成':i===n&&!fresh?route.part(g)+' · 第 '+(part+1)+' 步':life?StudyLab.decisions[i].title:DayLessons[route.sequence(r)[i]].reflect);
     }
-    add(card,'p',life?'读情境 → 比较 → 调参数 → 做决定 → 复述':'看图 → 跟练 → 模拟验证 → 独立排错 → 复述','g-flow');
+    add(card,'p',life?'读情境 → 比较 → 调参数 → 做决定 → 复述':'看图 → 跟练 → 动手实验 → 独立排错 → 复述','g-flow');
     const settings=fold(root,fresh?(life?'调整时长或切回专业复习':g.n===1?'调整时长或换生活案例':'今天忙？改成 30 分钟，或换生活案例'):'调整今天的学习时长','g-settings');
     if(location.hash==='#settings'){settings.open=true;root.insertBefore(settings,card);}
     add(settings,'p','每组包含 5 步，时间按计划预留。学得快可以继续加练，随时能停。');
@@ -125,11 +125,19 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
         action(box,'想好了，核对思路',()=>move(()=>{g.checks[key+'open'+i]=true;}));
       }else{
         add(group,'p',why,'g-answer');
-        action(box,i===2?(independent?'开始自测与复述':'去动手验证'):'继续第 '+(i+2)+' 问',()=>{
+        action(box,i===2?(independent?'开始自测与复述':life?'去动手验证':'动手做实验'):'继续第 '+(i+2)+' 问',()=>{
           if(i===2)next();else move(()=>{g.checks[key]=i+1;});
         });
       }
     });
+  }
+  function workshop(){
+    // Continue an in-flight multiple-choice session from the earlier version.
+    if(g.labs[n]||!window.FlightBench||!window.BenchUI){lab();return;}
+    nav();
+    const host=add(root,'article','','d-paper d-session wb-wrap');
+    const state=(g.rig??={})[n]??=FlightBench.create(route.topic(r),Math.floor(Date.parse(r.continued||date)/86400000));
+    BenchUI.mount(host,state,{save:store,finish:next,back});
   }
   function lab(){
     const pair=StudyLab.missions[route.topic(r)];
@@ -262,6 +270,10 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
     }
     const box=sheet('用自己的话讲',life?decision.title:u.reflect);
     add(box,'p',life?'说说你的选择、依据和会让你改选的条件。':'把刚才的情境讲给一个没看过题的人。先说目的，再说关键证据和验证方法。');
+    if(g.rig?.[n]&&window.FlightBench){
+      const trace=fold(box,'记不清时，回看自己的实验记录');
+      add(trace,'p',FlightBench.summary(g.rig[n]),'g-own');
+    }
     const task=add(box,'div','','d-task');note(task,'talk'+n,'我的复述');
     if(!g.checks['explain'+n]){
       action(box,'讲完了，对照要点',()=>move(()=>{g.checks['explain'+n]=true;}));
@@ -418,6 +430,10 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
           if(value){add(d,'b',prompt);add(d,'p',value,'g-own');}
         });
       }
+      if(g.rig?.[i]&&window.FlightBench){
+        const log=fold(d,'我的排错记录');
+        add(log,'p',FlightBench.summary(g.rig[i]),'g-own');
+      }
       if(g.notes['try'+i])add(d,'p','独立尝试　'+g.notes['try'+i],'g-own');
       if(g.notes['talk'+i])add(d,'p','我的复述　'+g.notes['talk'+i],'g-own');
     }
@@ -454,6 +470,6 @@ window.DailyGuide=({root,run:r,unit:u,date,dayLabel,add,button,save,move,openSes
     action(box,'跟着算一次');
   }else if(part===3&&!life&&!g.checks['try'+n]?.done)transfer();
   else if(part===1||part===3)guidedCase(part===3);
-  else if(part===2)life?slider():lab();
+  else if(part===2)life?slider():workshop();
   else review();
 };

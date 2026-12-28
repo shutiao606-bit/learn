@@ -14,7 +14,7 @@ window.StudyRoute=(()=>{
     '用一条新证据，检验 AI 给出的排错建议。'
   ];
   const life=['一次出行怎么选','时间花在哪里','平均数会骗人吗','打分改变选择吗'];
-  const parts=['看图理解','跟着推演','动手验证','独立排错','自测与复述'];
+  const parts=['看图理解','跟着推演','动手实验','独立排错','自测与复述'];
   const mark=s=>[0,1,2].includes(s?.revisit);
   const guide=(n=2,life=false)=>({n,life,at:0,notes:{},labs:{},picks:{},reviews:{},checks:{}});
   const block=g=>Math.floor(g.at/5);
@@ -63,9 +63,12 @@ window.StudyRoute=(()=>{
         const picks=g.picks?.[i]||[],wrong=picks.findIndex(v=>v>0);
         const trial=g.checks?.['try'+i],miss=g.labs?.[i]?.miss||0;
         const flagged=g.reviews?.[i]==='revisit'||(mark(s)&&s.reviewTopic===item.id);
-        const reason=flagged?'你想再练一次':trial?.assisted||trial?.peeked?'上次独立题看过参考答案':
+        const bench=g.rig?.[i]?.rounds;
+        const revisitLab=bench?.some(a=>a.result==='later')?'上次实验还缺验证结果':
+          bench?.[1]?.help===2?'上次独立实验用了第二条提示':'';
+        const reason=revisitLab||(flagged?'你想再练一次':trial?.assisted||trial?.peeked?'上次独立题看过参考答案':
           wrong>=0?'上次自测第 '+(wrong+1)+' 题需要核对':(trial?.attempts||0)>=2?'上次独立排错需要多次尝试':
-          miss>=3?'模拟时几次选错了操作':g.feedback===2&&i===g.n-1?'你觉得上次有点吃力':'';
+          miss>=3?'模拟时几次选错了操作':g.feedback===2&&i===g.n-1?'你觉得上次有点吃力':'');
         item.visits++;item.quiz=wrong>=0?wrong:null;
         item.fast=!reason&&g.feedback===0;
         complete(item,d,reason,flagged&&s.reviewTopic===item.id?s.revisit??0:Math.max(0,wrong),flagged);

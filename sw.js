@@ -1,10 +1,10 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-reader1-v18-coach';
+const CACHE = 'learn-reader1-v19-bench';
 const PLAYER = 'maic-path.html';
 
 const CORE = [
-  './classroom.html',
+  './classroom.html', './bench.html', './bench.css', './bench-engine.js', './bench-ui.js', './bench-page.js',
   './reader.html', './reader.css', './reader.js', './guides.js',
   './',
   './life.html', './life.js', './career.js', './job-fit.js', './pocket.js', './explore.js', './life.css', './lake.svg', './app-192.png', './app-512.png', './app-180.png',

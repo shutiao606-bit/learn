@@ -252,6 +252,11 @@
               if(draft){create(block,'b',q);create(block,'p',draft);}
             });
           }
+          if(g.rig?.[i]&&window.FlightBench){
+            const exp=create(block,'details','');
+            create(exp,'summary','动手实验 · 证据和解释');
+            create(exp,'p',FlightBench.summary(g.rig[i]),'bench-trace');
+          }
           if(g.notes['try'+i])create(block,'p','独立尝试　'+g.notes['try'+i]);
           if(g.notes['talk'+i])create(block,'p','我的复述　'+g.notes['talk'+i]);
         });
