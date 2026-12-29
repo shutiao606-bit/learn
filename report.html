@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <title>学习周报</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -15,40 +16,48 @@
   <span class="where">学习周报</span>
 </header>
 
-<h1>学习周报</h1>
-<p class="sub">每周日生成 ｜ 看的是"你会了什么"，不是"你看了多少"</p>
-
-<div class="card">
-  <p>这页每次开课时由我更新，内容全部来自<strong>你自己提交的答案</strong>——不是统计你读了几张卡，是看你写出来的东西变了没有。</p>
-  <p class="hint">数据在云端，只用于生成这一页。</p>
-</div>
-
-<h2>第 1 周 ｜ 11/16 – 11/21</h2>
-
-<div class="card">
-  <p><strong>状态：还没到生成时间。</strong></p>
-  <p>第 1 周的周报会在 <strong>11/22（周日）</strong>第一次开课时生成，内容包括：</p>
-  <ul>
-    <li>提交了几张卡、哪张还空着</li>
-    <li>你写对的关键句（原文摘出来）</li>
-    <li>含糊或说反的地方，以及为什么</li>
-    <li>和上一周比，具体变了什么</li>
-    <li>下一周的重点</li>
-  </ul>
-</div>
-
-<h2>怎么读这页</h2>
-<div class="card">
-  <p><strong>看"含糊的地方"那一栏，别看提交数。</strong></p>
-  <p>提交数是告诉自己没偷懒的，含糊的地方才是下一步该学什么。两者混在一起看，就会变成刷进度。</p>
-</div>
-
-<div class="analogy">
-  判断自己有没有进步，不看"今天学了几个小时"，看"三个月前答不出的问题，现在能不能三句话说明白"。
-</div>
-
-<p class="foot">往期周报会依次留在本页下方</p>
-
+<h1>近 7 天的学习回顾</h1>
+<p class="sub">含今天 · 按北京时间 · 仅读取当前浏览器的记录</p>
+<div class="card"><p id="overview" role="status">正在读取本机记录…</p>
+<p class="hint">跨天接续可能出现相同的草稿。下方只显示各日保留的内容，不按条数判断学习水平。</p>
+<a href="index.html#today">回到今天的学习</a>　<a href="studio.html#growth">查看成长档案</a></div>
+<section id="entries"></section>
+<h2>再给自己一个问题</h2>
+<div class="card"><p>找一条当时的判断，遮住解释。只改一个条件，还能得到原来的结果吗？再写下你最想确认的一个问题。</p><a href="bench.html">试一次独立排错</a></div>
+<script src="daily-content.js"></script>
+<script>
+(function(){
+  var root=document.getElementById('entries'), status=document.getElementById('overview');
+  function add(p,t,txt){var el=document.createElement(t);el.textContent=txt;p.appendChild(el);return el;}
+  try{
+    var data=JSON.parse(localStorage.getItem('flight.daily.v1')||'{}');
+    if(!data||typeof data!=='object'||Array.isArray(data))throw Error();
+    var count=0,done=0;
+    for(var i=0;i<7;i++){
+      var key=new Date(Date.now()+(8-i*24)*3600000).toISOString().slice(0,10);
+      var row=data[key];
+      if(!row||!Number.isInteger(row.topic)||!DayLessons[row.topic])continue;
+      var g=row.guide,finished=row.phase==='done';
+      var notes=Object.entries(g?.notes||{}).filter(([k,n])=>typeof n==='string'&&n.trim());
+      if(!finished&&row.phase==='intro'&&!notes.length)continue;
+      var title=row.exam?'理论周考':g?.life?'生活决策':DayLessons[row.topic].title;
+      var card=add(root,'article',''); card.className='card';
+      add(card,'p',key+' · '+(finished?'当天流程已结束':'保留了草稿'));
+      add(card,'h2',title);
+      if(row.continued)add(card,'p','接续之前的练习');
+      if(notes.length){
+        var group=add(card,'details','');add(group,'summary','本机留存的文字 · '+notes.length+' 条');
+        for(var [field,note] of notes){
+          add(group,'strong',field.startsWith('talk')?'我的复述':field.startsWith('try')?'独立尝试':'练习记录');
+          var text=add(group,'p',note);text.style.whiteSpace='pre-wrap';text.style.overflowWrap='anywhere';
+        }
+      }else add(card,'p','该日没有留存文字。');
+      count++;if(finished)done++;
+    }
+    status.textContent=count?'本机有 '+count+' 天的练习或草稿，其中 '+done+' 天已结束当天流程。周考结果和电脑实操另行核验。':'近 7 天未找到每日练习记录。可能使用了其他设备或入口，不能据此判断学习进度。';
+  }catch(e){status.textContent='当前无法完整读取本机记录。请确认浏览器允许本地存储，先保留现有备份。';}
+})();
+</script>
 <script src="nav.js"></script>
 </body>
 </html>

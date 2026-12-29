@@ -6,6 +6,7 @@
 <title>第 1 周 · 路径与目录</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -157,7 +158,7 @@
 </details>
 
 <h2>八、答题区</h2>
-<p class="hint">写完点 <strong>「提交到云端」</strong>，下次开课我直接读。提交不了再点「复制」贴回对话框。答案同时存在你手机本地，刷新不会丢。</p>
+<p class="hint">答案暂存在当前浏览器。需要老师查看时，可先核对并隐去个人信息，再自行选择复制或提交。未填写只代表暂时没有作答记录。</p>
 
 <div class="answer-box">
   <label><span class="lv lv-s">必会</span> Q1. 写出 <code>D:\研究生\代码\test.py</code> 的完整读法（从哪一层到哪一层）</label>
@@ -238,7 +239,7 @@ function gen() {
   });
   const out = document.getElementById('out');
   out.value = text;
-  document.getElementById('msg').textContent = '已生成，点「提交到云端」；不行再点「复制」。';
+  document.getElementById('msg').textContent = '已生成。复制或提交前请检查并隐去个人信息。';
 }
 
 function copyOut() {

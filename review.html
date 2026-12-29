@@ -6,6 +6,7 @@
 <title>旧题回访</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -18,7 +19,7 @@
 <p class="sub">同一道题，隔几周再答一遍</p>
 
 <div class="card">
-  <p>答过的题不会自己留在脑子里。<strong>这里每次随机抽 3 道你答过的题</strong>，让你用现在的水平重答一次，然后和当时的答案并排放着看。</p>
+  <p>答过的题不会自己留在脑子里。<strong>这里每次从已答题里选最多 3 道，优先选未保存过重答的题</strong>，让你用现在的水平重答一次，然后和当时的答案并排放着看。</p>
   <p class="hint">答案从你手机本地读，不会上传。</p>
 </div>
 
@@ -41,7 +42,7 @@
   function answered() {
     return BANK.filter(function (b) {
       var v = localStorage.getItem(b.key);
-      return v && v.trim().length > 2;
+      return v && v.trim().length > 0;
     });
   }
 
@@ -79,7 +80,7 @@
     wrap.querySelector('.rv-q').appendChild(document.createTextNode(b.q));
     wrap.querySelector('.cmp-old').textContent = old || '（当时没写）';
 
-    if(['w1ba_q2','w1z_q2'].includes(b.key)){
+    if(b.revised || ['w1ba_q2','w1z_q2'].includes(b.key)){
       const note=document.createElement('p');
       note.className='hint';
       note.textContent='这道题的问法已更新。对照时保留原来的思路，不按新问法重判旧答案。';
@@ -112,7 +113,10 @@
     wrap.querySelector('.rv-save').addEventListener('click', function () {
       if(!ta.value.trim()){ta.focus();return;}
       var btn = this;
-      localStorage.setItem('rv_' + b.key, ta.value);
+      try{
+        localStorage.setItem('rv_' + b.key, ta.value);
+        localStorage.setItem('rv_done_' + b.key, new Date().toISOString());
+      }catch(e){btn.textContent='保存未确认，请保留文字';return;}
       btn.textContent = '已保存 ✓';
       setTimeout(function () { btn.textContent = '保存这次的答案'; }, 2000);
     });
@@ -131,16 +135,14 @@
     }
 
     // 优先抽"没回访过的"，不够再补
-    var fresh = pool.filter(function (b) { return !localStorage.getItem('rv_done_' + b.key); });
-    var pick = (fresh.length ? fresh : pool).slice();
-    for (var i = pick.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = pick[i]; pick[i] = pick[j]; pick[j] = t;
-    }
-    pick = pick.slice(0, 3);
+    // 旧版一展示就写 rv_done，只有保存过非空重答才算回访。
+    var pick = pool.map(function(b){
+      var saved=(localStorage.getItem('rv_'+b.key)||'').trim();
+      return {b:b, done:saved?1:0, random:Math.random()};
+    }).sort(function(a,b){return a.done-b.done||a.random-b.random;})
+      .slice(0,3).map(function(x){return x.b;});
 
     pick.forEach(function (b) {
-      localStorage.setItem('rv_done_' + b.key, new Date().toISOString());
       list.appendChild(buildItem(b));
     });
 

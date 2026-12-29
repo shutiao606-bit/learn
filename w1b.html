@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="checkpoints.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -120,7 +121,7 @@
 </details>
 
 <h2>七、答题区</h2>
-<p class="hint">写完点 <strong>「提交到云端」</strong>，下次开课我直接读。答不完整没关系，<strong>写"我不确定"也比空着好</strong>。</p>
+<p class="hint">答案暂存在当前浏览器。需要老师查看时，可先核对并隐去个人信息，再自行选择复制或提交。未填写只代表暂时没有作答记录。</p>
 
 <div class="answer-box">
   <label><span class="lv lv-s">必会</span> Q1. 用「取号机 / 服务生 / 厨师」这套说法，说清终端、shell、程序各干什么。别背名词，讲你自己的话。</label>
@@ -186,7 +187,7 @@ function gen() {
   });
   const out = document.getElementById('out');
   out.value = text;
-  document.getElementById('msg').textContent = '已生成，点「提交到云端」；不行再点「复制」。';
+  document.getElementById('msg').textContent = '已生成。复制或提交前请检查并隐去个人信息。';
 }
 
 function copyOut() {

@@ -3,178 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>本周热门</title>
+<title>往期精选</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
 <header class="topbar">
   <a href="index.html">← 主页</a>
-  <span class="where">本周热门</span>
+  <span class="where">往期精选</span>
 </header>
 
-<h1>本周热门</h1>
-<p class="sub">第 1 期 ｜ 2026-11-13 更新 ｜ 每周日刷新</p>
-
-<h2>这页是干什么的</h2>
-<div class="card">
-  <p>一个人闷头学，最大的风险不是学得慢，是<strong>学了半年才发现方向早就变了</strong>。</p>
-  <p>所以每周花 <strong>10 分钟</strong>，看一眼这个圈子里在发生什么。</p>
-  <p><strong>三条规则：</strong></p>
-  <ol>
-    <li>只看和主线有关的，别的刷到也划走</li>
-    <li><strong>不 clone、不安装、不跑</strong>。这页只是"知道你站在哪"</li>
-    <li>10 分钟到点就关，不追更</li>
-  </ol>
-</div>
-
-<h2>先学会一件事：看目录</h2>
-<div class="card">
-  <p>下面每个项目，我都给了<strong>顶层目录</strong>。这不是凑字数——<strong>看目录是一个项目最快的读法</strong>。</p>
-  <p>一个成熟仓库的目录名，基本就说明了它的世界观：</p>
-  <table>
-    <tr><th>看到这个</th><th>大概率放什么</th></tr>
-    <tr><td><code>src/</code></td><td>真正的源代码</td></tr>
-    <tr><td><code>docs/</code> <code>start_here/</code></td><td>给人看的说明。愿意写这个的，通常比较成熟</td></tr>
-    <tr><td><code>scripts/</code></td><td>一次性小工具，装环境、批量跑</td></tr>
-    <tr><td><code>tests/</code></td><td>自动检查代码有没有坏</td></tr>
-    <tr><td><code>examples/</code> <code>baselines/</code></td><td>可以直接照着跑的样例</td></tr>
-  </table>
-  <p class="hint">这跟你第 1 周学的「路径与目录」是同一件事：<strong>目录结构 = 作者脑子里的结构</strong>。</p>
-</div>
-
-<h2>本期 5 条</h2>
-
-<div class="hot">
-  <h3>1. aerial-autonomy-stack（AAS）</h3>
-  <p class="meta">660 ★ ｜ C++ ｜ 最后更新 2026-11-12（就是昨天）｜ <a href="https://github.com/JacopoPan/aerial-autonomy-stack" target="_blank" rel="noopener">GitHub</a></p>
-
-  <p class="why"><strong>它是什么：</strong>一个"电池已装好"的无人机自主性开发栈。官方介绍就三句话：<strong>开发</strong>多机自主（PX4 / ArduPilot / Betaflight）、<strong>仿真</strong>感知与控制（YOLO + 3D 激光雷达，快于实时）、<strong>部署</strong>到真机（JetPack / DeepStream / NVIDIA Orin）。</p>
-
-  <p class="why"><strong>顶层目录说明了什么：</strong></p>
-  <table>
-    <tr><td><code>start_here/</code></td><td>入门文档，里面有 BOM（物料清单）和"为什么这么设计"的说明</td></tr>
-    <tr><td><code>aircraft/</code></td><td>机型：四旋翼、垂直起降（VTOL）、尾座式、固定翼</td></tr>
-    <tr><td><code>simulation/</code></td><td>仿真世界的配置</td></tr>
-    <tr><td><code>ground/</code></td><td>地面侧的东西（监控、地面站）</td></tr>
-    <tr><td><code>aas-gym/</code></td><td>强化学习训练环境，按 gymnasium 的接口做</td></tr>
-  </table>
-
-  <p class="why"><strong>为什么和你有关：</strong>这就是<strong>你 6 周之后要一步步自己搭出来的东西的"标准答案版本"</strong>。你现在不用懂它，但可以先认识这几个词：PX4 是飞控、Gazebo 是仿真世界、YOLO 是视觉、Jetson 是机载小电脑——<strong>这四个词会陪你走完整个研一</strong>。</p>
-
-  <p class="why"><strong>这周能做什么（5 分钟）：</strong>只看 <code>start_here/</code> 里那份 BOM。那是"造一台能自主飞的四旋翼要买什么"，看完你会第一次有"这东西有实体的"的感觉。</p>
-</div>
-
-<div class="hot">
-  <h3>2. Langostino</h3>
-  <p class="meta">553 ★ ｜ Python ｜ 最后更新 2026-02 ｜ <a href="https://github.com/swarm-subnet/Langostino" target="_blank" rel="noopener">GitHub</a></p>
-
-  <p class="why"><strong>它是什么：</strong>一个用 ROS2 + AI 做自主飞行的开源参考平台，目标是"一个能读懂、能复制、能改"的真实无人机自主系统。</p>
-
-  <p class="why"><strong>顶层目录说明了什么：</strong></p>
-  <table>
-    <tr><td><code>src/</code></td><td>核心代码</td></tr>
-    <tr><td><code>model/</code></td><td>训练好的模型文件</td></tr>
-    <tr><td><code>scripts/</code></td><td>装环境、启动用的脚本</td></tr>
-    <tr><td><code>mapproxy/</code></td><td>地图服务（它需要地理数据）</td></tr>
-    <tr><td><code>inav-custom-firmware/</code></td><td><strong>自己改过的飞控固件</strong></td></tr>
-  </table>
-
-  <p class="why"><strong>最有价值的一点，不在代码里：</strong>它走的是<strong>树莓派 + iNav 固件 + GPS + 激光雷达</strong>这条路，而不是 PX4。<br>
-  也就是说，同样叫"无人机自主飞行"，业界至少有<strong>两种完全不同的搭法</strong>：一种是 AAS 那种 PX4/ROS2 的重型方案，一种是 Langostino 这种树莓派上的轻量方案。<strong>知道有两条路，比只会一条重要得多。</strong></p>
-
-  <p class="why"><strong>这周能做什么（5 分钟）：</strong>把它的顶层目录和上面 AAS 的顶层目录对照着看。同样是无人机项目，为什么这边有 <code>mapproxy/</code> 和 <code>model/</code>，那边有 <code>simulation/</code> 和 <code>aircraft/</code>？<strong>这个差别，就是两条路线的差别。</strong></p>
-
-  <p class="hint">注意：这个仓库 2026 年 2 月之后没再更新，相对不活跃。它适合用来"看结构"，不适合当"跟着做"的教程。</p>
-</div>
-
-<div class="hot">
-  <h3>3. FlowPilot —— 让无人机"边想边飞"（论文）</h3>
-  <p class="meta">arXiv 预印本 ｜ 2026-11-02 接收 ｜ 北京理工大学等 ｜ <a href="https://arxiv.org/abs/2608.00635" target="_blank" rel="noopener">arXiv</a></p>
-
-  <p class="why"><strong>它是什么：</strong>一篇讲"敏捷无人机导航"的论文，用的是<strong>世界-动作模型</strong>（world-action model）的路子：不再拆成"先感知、再规划、再控制"三段，而是让一个模型<strong>直接输出该怎么飞</strong>。作者承诺开源代码。</p>
-
-  <p class="why"><strong>为什么这个思路值得你知道：</strong></p>
-  <ul>
-    <li>传统无人机自主：<strong>感知 → 规划 → 控制</strong>，三个模块，接口清晰，但中间每一环都可能丢信息</li>
-    <li>大模型这一派：<strong>看到画面，直接给出动作</strong>，中间不拆</li>
-    <li>这就是"具身智能"进到无人机领域的方式，也是你说的 VLA 的同一个思路</li>
-  </ul>
-
-  <p class="why"><strong>为什么和你有关：</strong>你的方向是<strong>集群 + VLA</strong>。这类工作就是那个交叉点上的东西。<strong>你现在不需要看懂方法，只需要知道：这个圈子里有一批人正在把"大模型直接控制无人机"这件事往前推。</strong>等你到 VLA 小项目时，你会回来找这类论文。</p>
-
-  <p class="why"><strong>这周能做什么（3 分钟）：</strong>只看摘要的第一句和最后一句结论。看不动没关系——<strong>能感觉到"看不懂但知道它在干什么"，就已经是进步了。</strong></p>
-</div>
-
-<div class="hot">
-  <h3>4. Xiaomi-Robotics-0 —— 国内开源 VLA 的代表（背景补课）</h3>
-  <p class="meta">2026-02 开源 ｜ 约 47 亿参数 ｜ Apache-2.0 ｜ <a href="https://arxiv.org/abs/2602.12684" target="_blank" rel="noopener">arXiv</a></p>
-
-  <p class="why"><strong>它是什么：</strong>小米的第一代机器人 VLA 大模型，代码和权重都开源了。结构上是"<strong>视觉语言大脑 + 扩散动作专家</strong>"：一个模型负责看懂画面和指令，另一个负责把"要干什么"变成平滑连续的动作。</p>
-
-  <p class="why"><strong>它解决什么问题：</strong>机器人在真实环境里做动作，最怕的是<strong>卡顿和抖动</strong>——模型算得再准，动作一卡一顿也没法用。这类工作很大一部分精力花在"怎么让动作连贯、实时"上，而不是"怎么更聪明"。</p>
-
-  <p class="why"><strong>为什么和你有关：</strong>这是目前国内最有代表性的开源 VLA 之一。你要记住的最重要一句话是：</p>
-  <div class="analogy" style="margin-top:var(--s2)">
-    <strong>2026 年做 VLA，不是"从头造一个模型"，是"拿一个开源模型来微调"。</strong>
-  </div>
-  <p class="why">这直接决定了你以后小项目的样子：不是训练，而是<strong>准备数据 → 微调 → 部署 → 评估</strong>。现在知道这一点，你学 Python 和数据处理的时候会更有方向感。</p>
-
-  <p class="why"><strong>这周能做什么（2 分钟）：</strong>什么都别做，就记住上面那句话。</p>
-</div>
-
-<div class="hot">
-  <h3>5. Psi0（Ψ₀）—— 人形机器人 VLA，RSS'26 收录</h3>
-  <p class="meta">2887 ★ ｜ Python ｜ 最后更新 2026-11-11 ｜ <a href="https://github.com/physical-superintelligence-lab/Psi0" target="_blank" rel="noopener">GitHub</a> ｜ <a href="https://arxiv.org/abs/2603.12263" target="_blank" rel="noopener">arXiv</a></p>
-
-  <p class="why"><strong>它是什么：</strong>一个人形机器人的开源基础模型，目标是"通用的全身移动 + 操作"（loco-manipulation）。仓库里带了模型、数据、训练脚本和 Docker 配置。</p>
-
-  <p class="why"><strong>顶层目录说明了什么：</strong></p>
-  <table>
-    <tr><td><code>src/</code></td><td>模型与训练代码</td></tr>
-    <tr><td><code>real/</code></td><td>真机部署部分（和仿真分开写，这是个好习惯）</td></tr>
-    <tr><td><code>baselines/</code></td><td>对照方法，用来证明"我这版更好"</td></tr>
-    <tr><td><code>docker-compose.yml</code></td><td>一键把环境跑起来</td></tr>
-    <tr><td><code>flake.nix</code> <code>nix/</code></td><td>另一种环境固化方式（更硬核，知道有这么回事就行）</td></tr>
-  </table>
-
-  <p class="why"><strong>为什么和你有关：</strong>你的课题里有<strong>双机械臂</strong>。人形 VLA 和双臂操作，在"两只手怎么配合"这一层是相通的。以后你查资料，<code>loco-manipulation</code>、<code>dual-arm</code>、<code>bimanual</code> 这几个词会反复出现。</p>
-
-  <p class="why"><strong>另外注意一个细节：</strong>它把 <code>real/</code>（真机）和仿真代码分开放在顶层。这是个很成熟的工程习惯——<strong>真机代码和仿真代码混在一起，早晚出事</strong>。你现在不用照做，先记住这个分法。</p>
-
-  <p class="why"><strong>这周能做什么（5 分钟）：</strong>看 README 里的动图或视频链接，感受一下"人形机器人 VLA"现在能做到什么程度。</p>
-</div>
-
-<h2>一句话连回你这周</h2>
-<div class="card">
-  <p>这五条看着离你很远，其实都站在<strong>同一个地基</strong>上：</p>
-  <p>上周你学的 PX4、Gazebo、YOLO 节点，都是<strong>独立进程</strong>，靠<strong>话题</strong>和<strong>端口</strong>互相说话。上面这些项目，说到底就是<strong>把这些进程组织得更好</strong>——目录怎么分、谁先启动、出错怎么查。</p>
-  <p>所以这周读 ③ 进程、④ 路径的时候，别觉得"跟无人机没关系"。关系就是：<strong>所有这些项目跑起来之后，你都要靠这几样本事去认它们、停它们、修它们。</strong></p>
-</div>
-
-<h2>术语小抄（看不懂论文时翻这里）</h2>
-<div class="card">
-  <table>
-    <tr><th>词</th><th>一句话</th></tr>
-    <tr><td><strong>PX4</strong></td><td>开源飞控软件，管飞机怎么稳定地飞</td></tr>
-    <tr><td><strong>SITL</strong></td><td>软件在环：飞控跑在电脑里，接仿真世界</td></tr>
-    <tr><td><strong>HITL</strong></td><td>硬件在环：真飞控板接电脑仿真</td></tr>
-    <tr><td><strong>VLA</strong></td><td>视觉-语言-动作模型：看画面 + 听指令 → 出动作</td></tr>
-    <tr><td><strong>世界模型</strong></td><td>模型先在"脑内"预测未来几帧，再决定怎么动</td></tr>
-    <tr><td><strong>sim2real</strong></td><td>仿真里学会的，搬到真机上还能用</td></tr>
-    <tr><td><strong>loco-manipulation</strong></td><td>一边走一边操作（人形机器人的核心难题）</td></tr>
-  </table>
-</div>
-
-<h2>怎么更新</h2>
-<div class="card">
-  <p>每周日你打开电脑，我搜一遍当周的热门项目和论文，挑 3～5 条写进这一页，然后推到 GitHub Pages。</p>
-  <p class="hint">往期内容从第 2 期开始，会留在这页下方。</p>
-</div>
-
-<p class="foot">第 1 期 · 2026-11-13</p>
-
+<h1>5 份材料，5 种读法</h1>
+<p class="sub">2026 年 11 月选材 · 2026 年 12 月 29 日复核链接与读法</p>
+<div class="card"><p>这是供回看的选读材料。任选一个问题，从作者的原文里找一处证据，再说出一个材料没能回答的问题。只需阅读，看到安装或设备操作步骤就先停下。</p>
+<p><a href="atlas.html">从更多专业与生活案例中选读</a>　<a href="index.html#today">回到今天</a></p></div>
+<h2>从目录猜到验证</h2>
+<div class="card"><p>打开仓库首页，在 README（项目说明）里查一个输入示例，再看目录。<code>src</code> 常放源代码，<code>tests</code> 常放检查用例，<code>docs</code> 常放文档。作者可能另有命名习惯。</p>
+<p>假设两个目录里都有 <code>demo.py</code>。即使看见文件名，也不能判定示例运行哪一个。先找示例约定的起点和相对路径，拼出完整位置。找不到时保留疑问。</p>
+<a href="bench.html">回到模拟实验试同名文件</a></div>
+<h2>对照作者的说法</h2>
+<div class="hot"><h3>1. Aerial Autonomy Stack · 先辨别模块</h3><p>项目把多种飞控与机器人软件放在同一个框架中讨论。</p><p><strong>查一查</strong>　打开项目说明，分别找一处与仿真和通信有关的内容，标出它们的目录或文档位置。</p><details><summary>看完再对照</summary><p>一个目录不一定只对应一个运行进程。ROS 2 的多个节点可以放在同一进程里。</p></details><p><a href="https://github.com/JacopoPan/aerial-autonomy-stack" target="_blank" rel="noopener noreferrer">查看原始材料 ↗</a></p></div>
+<div class="hot"><h3>2. Langostino · 认识接口</h3><p>这是一个使用 ROS 2 的无人机平台案例。</p><p><strong>查一查</strong>　沿说明里的一个功能名往下找。你能找到数据由谁产生、发向哪里吗？缺哪条证据？</p><details><summary>看完再对照</summary><p>两个模块都出现了同一个名称，仍需确认消息类型、时间与实际收发记录。</p></details><p><a href="https://github.com/swarm-subnet/Langostino" target="_blank" rel="noopener noreferrer">查看原始材料 ↗</a></p></div>
+<div class="hot"><h3>3. FlowPilot · 分开输入和目标</h3><p>作者研究根据深度信息进行无人机导航，深度信息描述物体离相机多远。</p><p><strong>查一查</strong>　在摘要中分别圈出传感器输入、预测内容和评估条件，哪一项能判断任务难度？</p><details><summary>看完再对照</summary><p>单机导航结果不能直接证明多机协同效果。引用时同时记下任务和对照对象。</p></details><p><a href="https://arxiv.org/abs/2608.00635" target="_blank" rel="noopener noreferrer">查看原始材料 ↗</a></p></div>
+<div class="hot"><h3>4. Xiaomi-Robotics-0 · 拆开时间指标</h3><p>论文讨论如何让视觉、语言与动作模型更快、更平滑地执行任务。</p><p><strong>查一查</strong>　把一次任务分成接收输入、模型计算、动作执行三段。论文展示的时间指标从哪里算起？</p><details><summary>看完再对照</summary><p>假设一次计算从 40 毫秒降到 20 毫秒，其他环节共 60 毫秒且不重叠。总耗时从 100 降到 80 毫秒，只降了 20%。数字仅为练习示例。</p></details><p><a href="https://arxiv.org/abs/2602.12684" target="_blank" rel="noopener noreferrer">查看原始材料 ↗</a></p></div>
+<div class="hot"><h3>5. Psi0 · 确认适用范围</h3><p>人形机器人移动和操作物体的任务，需要协调不同动作。</p><p><strong>查一查</strong>　找一个示例，写下平台、任务和判断成功的标准。标准没给出时要怎么补问？</p><details><summary>看完再对照</summary><p>演示说明某次出现了一个结果。想知道是否可靠，还需要尝试总次数、失败条件和比较基准。</p></details><p><a href="https://github.com/physical-superintelligence-lab/Psi0" target="_blank" rel="noopener noreferrer">查看原始材料 ↗</a></p></div>
+<p class="foot">这些链接需要联网。材料不列入每日专业课或复现任务。</p>
 <script src="nav.js"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 <title>第 1 周 · 开课：这一周怎么学</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -15,7 +16,7 @@
 </header>
 
 <h1>第 1 周 · 开课</h1>
-<p class="sub">第一次来就从这里开始。读过基础课的话，回首页点「调整起点」接着学。</p>
+<p class="sub">这里是基础课导览。日常学习回到 <a href="index.html#today">今天</a>，从「开始学习」或「继续学习」进入。</p>
 <h2>一、这一周要学会什么</h2>
 <div class="card">
   <p>你在电脑上存了一份练习文件。换一个文件夹打开终端，你能找到那份文件，说清它在哪里吗？</p>
@@ -23,11 +24,11 @@
 </div>
 <h2>二、今天做到哪里</h2>
 <div class="card">
-  <p>只有几分钟，回首页做一次路径热身就可以停。准备正式学习时，按下面的顺序往下走。</p>
+  <p>按今天可用时间选一档。考试期沿用旧知识，下面的周考和电脑练习留待恢复后接续。</p>
   <ul>
-    <li>1 小时先把一个概念讲清，做一次小练习。</li>
-    <li>3 小时可以读完一张卡，独立答题，回看卡住的地方。</li>
-    <li>有 4 小时就换个例子再试一次，记录遇到的问题。</li>
+    <li>忙时 30 分钟，先完成一组旧题，改一个条件再解释一次。</li>
+    <li>平日 60 分钟，把两个情境连起来，独立排错后复述依据。</li>
+    <li>有余力再加到 90 或 120 分钟，换条件练习，检查结论还能否成立。</li>
   </ul>
   <p>上次学过的内容继续算数。中间休息几天，回来从原来的位置接着读。</p>
 </div>
@@ -60,7 +61,7 @@
 <p class="hint">这几题用于安排自己的节奏，可以选答。</p>
 
 <div class="answer-box">
-  <label><span class="lv lv-b">知道</span> Q1. 这周你大概率用哪一档时间？（1、3 或 4 小时）大概在一天里的什么时候？</label>
+  <label><span class="lv lv-b">知道</span> Q1. 这周哪档时间最合适？可以选 30、60、90 或 120 分钟，你大概什么时候方便？</label>
   <textarea id="q1" placeholder="我大概用…档，一般是…（早上/睡前/课间）"></textarea>
 </div>
 
@@ -114,7 +115,7 @@ function gen() {
   });
   const out = document.getElementById('out');
   out.value = text;
-  document.getElementById('msg').textContent = '已生成，点「提交到云端」；不行再点「复制」。';
+  document.getElementById('msg').textContent = '已生成。复制或提交前请检查并隐去个人信息。';
 }
 
 function copyOut() {

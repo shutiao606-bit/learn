@@ -6,6 +6,7 @@
 <title>第 1 周 · Windows 路径 vs Linux 路径</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -54,7 +55,7 @@
 
 <div class="card">
   <p><strong>大小写那条最容易翻车。</strong></p>
-  <p>你写 <code>import Numpy</code>，Windows 上可能还能跑，Linux 上直接报错，因为真的包叫 <code>numpy</code>。以后跑 ROS2 的时候，这种错误一找就是半小时。</p>
+  <p>在区分大小写的文件系统中，<code>cam</code> 和 <code>Cam</code> 可指两个目录。挂载进来的盘可能遵循不同规则。保留原名的大小写，避免换环境后读错。Python 包名也按文档拼写，如 <code>numpy</code>。</p>
 </div>
 
 <h2>四、Linux 里天天见的几个符号</h2>
@@ -72,8 +73,8 @@
 
 <h2>五、你这台电脑上的桥梁：WSL</h2>
 <div class="card">
-  <p>你这台机器已经装了 WSL，终端列表里那两个 <strong>Ubuntu-22.04</strong> 就是它。也就是说：<strong>不用装双系统，你现在就能开 Linux。</strong></p>
-  <p>WSL 里的 Linux 能看到 Windows 的盘，位置固定：</p>
+  <p>WSL 是 Windows 上的 Linux 子系统。在已安装 WSL Ubuntu 的电脑上，先确认当前终端是 Ubuntu 的 Bash 还是 Windows PowerShell。</p>
+  <p>默认设置会把 Windows 本地固定磁盘挂载到 <code>/mnt/</code> 下。位置可以自定义，下面按默认情况举例。</p>
   <table>
     <tr><th>Windows</th><th>WSL 里写成</th></tr>
     <tr><td><code>C:\Users\Student\学习</code></td><td><code>/mnt/c/Users/Student/学习</code></td></tr>
@@ -100,7 +101,7 @@
   接在哪，哪就"长出"那棵树的内容。拆掉挂载（<code>umount</code>），那个目录又变回空文件夹。
 </div>
 <div class="card">
-  <p><strong>为什么这件事现在就要知道：</strong>以后跑仿真，你会用到 Docker。Docker 的 <code>-v 本地目录:容器内目录</code>，<strong>干的完全是同一件事</strong>——把一个目录挂到另一个"树"里。</p>
+  <p>容器也会用到挂载。以后看容器配置时，先辨认宿主机上的目录和容器内看到的目录，二者的写法可以不同。</p>
   <p>到时候别人说"把工作空间挂进容器"，你脑子里得有这根枝。</p>
 </div>
 
@@ -108,9 +109,9 @@
 <div class="card">
   <ol>
     <li><strong>把 <code>C:\...</code> 原样粘进 Linux</strong> → 找不到文件。要先翻译成 <code>/mnt/c/...</code></li>
-    <li><strong>在 Linux 里写 <code>cd C:\Users</code></strong> → 反斜杠在 Linux 里是"转义符"，不是分隔符，整行意思全变</li>
-    <li><strong>大小写随手写</strong> → <code>Desktop.txt</code> 和 <code>desktop.txt</code> 在 Linux 里是两个不同文件</li>
-    <li><strong>路径里有空格不加引号</strong> → <code>cd My Folder</code> 会被当成两个参数，报"找不到 My"</li>
+    <li><strong>在 Bash 里写 <code>cd C:\Users</code></strong> → 没引号时反斜杠转义下一个字符，传给 cd 的成了 <code>C:Users</code>，不再是盘符路径。</li>
+    <li><strong>大小写混写</strong> → 区分大小写时 <code>Desktop.txt</code> 和 <code>desktop.txt</code> 是两个名字。</li>
+    <li><strong>路径里有空格</strong> → 在 Bash 中，<code>cd My Folder</code> 被分成两个参数，可用 <code>cd "My Folder"</code> 传一个路径。</li>
   </ol>
 </div>
 
@@ -124,7 +125,7 @@
     <tr><td>跑 PX4 用 Docker，把 <code>~/px4</code> 挂进容器</td><td>挂载</td></tr>
     <tr><td>Gazebo 找不到模型，路径里带空格</td><td>引号与空格</td></tr>
   </table>
-  <p><strong>为什么这条最值钱：</strong>PX4、ROS2、Gazebo 全在 Ubuntu 上。你现在这一周在 Windows 上练的所有命令，<strong>搬过去只差一个路径写法</strong>。练的是同一个能力。</p>
+  <p>换系统后先确认终端，再确认路径。进入、查看和核对位置的思路可以复用，命令与选项要按所在环境检查。</p>
 </div>
 
 <h2>九、自测（先自己想，再点开）</h2>
@@ -140,8 +141,8 @@
 </details>
 
 <details>
-  <summary>3. 在 Windows 里写 <code>cd D:</code> 会发生什么？在 Linux 里写呢？</summary>
-  <p>两者意义不同：Windows 的 <code>D:</code> 是切到 D 盘；Linux 里根本没有 <code>D:</code> 这种东西，会当成一个不存在的目录。</p>
+  <summary>3. 在 Windows 的 cmd 里写 <code>cd D:</code> 会怎样？在 Bash 里呢？</summary>
+  <p>在 cmd 里 <code>cd D:</code> 显示 D 盘当前目录。输入 <code>D:</code> 才切盘，<code>cd /d D:\</code> 切到 D 盘根目录。Bash 会把 <code>D:</code> 当相对目录名来找，目录恰好存在时也可进入。<a href="https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/cd" rel="noopener noreferrer">核对 cmd 文档</a></p>
 </details>
 
 <details>
@@ -160,7 +161,7 @@
 </details>
 
 <h2>十、答题区</h2>
-<p class="hint">写完点 <strong>「提交到云端」</strong>，下次开课我直接读。提交不了再点「复制」贴回对话框。答案同时存在你手机本地，刷新不会丢。</p>
+<p class="hint">答案暂存在当前浏览器。需要老师查看时，可先核对并隐去个人信息，再自行选择复制或提交。未填写只代表暂时没有作答记录。</p>
 
 <div class="answer-box">
   <label><span class="lv lv-s">必会</span> Q1. 用一句话说清：为什么 Windows 有盘符、Linux 没有？</label>
@@ -205,7 +206,7 @@
   <h2>周考后再到电脑上观察 Linux</h2>
   <p>电脑上打开 Windows Terminal，选 <strong>Ubuntu-22.04</strong> 那个标签，敲三条：</p>
   <ul>
-    <li><code>pwd</code> —— 看你现在在树的哪个位置（应该是 <code>/home/你的用户名</code>）</li>
+    <li><code>pwd</code> 只显示当前位置。可能在家目录，也可能从某个 Windows 文件夹进入，先读实际输出。</li>
     <li><code>ls /</code> —— 看树的最顶上长了哪些东西</li>
     <li><code>ls /mnt/c/Users/Student</code> —— 看你的 Windows 家目录在 Linux 里长什么样</li>
   </ul>
@@ -240,7 +241,7 @@ function gen() {
   });
   const out = document.getElementById('out');
   out.value = text;
-  document.getElementById('msg').textContent = '已生成，点「提交到云端」；不行再点「复制」。';
+  document.getElementById('msg').textContent = '已生成。复制或提交前请检查并隐去个人信息。';
 }
 
 function copyOut() {

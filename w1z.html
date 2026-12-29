@@ -6,6 +6,7 @@
 <title>第 1 周 · 复盘与综合测验</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -42,7 +43,7 @@
     <li><strong>绝对从根写，相对从脚下写</strong> —— 站错位置，相对路径就指错</li>
     <li><strong>终端传话、shell 找路、进程干活</strong> —— 一条命令的三个角色</li>
     <li><strong>Windows 几栋楼，Linux 一棵树</strong> —— 盘符 vs <code>/</code></li>
-    <li><strong>程序是菜谱，进程是做出来的菜</strong> —— 一个程序可以开很多份</li>
+    <li><strong>程序是菜谱，进程是正在进行的烹饪</strong>　同一个程序可以有多个运行实例。</li>
   </ol>
 </div>
 
@@ -52,7 +53,7 @@
   <table>
     <tr><th>词</th><th>一句话</th><th>在哪张卡</th></tr>
     <tr><td><strong>扩展名</strong></td><td>名字末尾的标签，不是身份证明</td><td>路径与目录</td></tr>
-    <tr><td><strong>退出码</strong></td><td>进程结束时留下的数字，0 = 成功</td><td>电脑怎么找到程序</td></tr>
+    <tr><td><strong>退出码</strong></td><td>0 通常表示程序报告成功，仍要核对输出</td><td>电脑怎么找到程序</td></tr>
     <tr><td><strong>端口</strong></td><td>进程向系统要的"房间号"</td><td>程序与进程</td></tr>
     <tr><td><strong>挂载</strong></td><td>把一块设备接到树上的某个目录</td><td>两种系统的路径</td></tr>
     <tr><td><strong>历史命令</strong></td><td><code>↑</code> 和 <code>Ctrl+R</code>，别再重敲</td><td>电脑实操</td></tr>
@@ -60,7 +61,7 @@
 </div>
 
 <h2>四、综合测验</h2>
-<p class="hint">这些题故意混着考，用来检查你是"背下来了"还是"真串起来了"。答不上来就先别翻前面的卡，想三分钟再看。写完点 <strong>「提交到云端」</strong>。</p>
+<p class="hint">答案暂存在当前浏览器。需要老师查看时，可先核对并隐去个人信息，再自行选择复制或提交。未填写只代表暂时没有作答记录。</p>
 
 <div class="answer-box">
   <label><span class="lv lv-s">必会</span> Q1. 下面两个路径分别属于哪个系统？各自从哪一层开始读？<br>A. <code>/home/px4/PX4-Autopilot</code><br>B. <code>E:\研究生\研一\学习资料\练习</code></label>
@@ -103,7 +104,7 @@
 </div>
 
 <div class="answer-box">
-  <label><span class="lv lv-b">知道</span> Q8. 一条命令跑完，屏幕上一片空白。你在 Windows 和 Linux 上分别敲什么来确认结果？0 和 1 各代表什么？</label>
+  <label><span class="lv lv-b">知道</span> Q8. 外部程序执行后没有输出。在 Windows 的 cmd 和 Linux 的 Bash 各怎样查询刚才的退出状态？状态 1 一定代表程序出错吗？</label>
   <textarea id="q9" placeholder="Windows 敲...，Linux 敲...&#10;0 代表...，1 代表..."></textarea>
 </div>
 
@@ -176,7 +177,7 @@ function gen() {
   });
   const out = document.getElementById('out');
   out.value = text;
-  document.getElementById('msg').textContent = '已生成，点「提交到云端」；不行再点「复制」。';
+  document.getElementById('msg').textContent = '已生成。复制或提交前请检查并隐去个人信息。';
 }
 
 function copyOut() {

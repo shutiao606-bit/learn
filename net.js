@@ -42,7 +42,7 @@
   // 等用户写完答案再点提交时，连接已经是热的了。
   var warmed = false;
   function warm() {
-    if (warmed || !configured()) return;
+    if (warmed || !configured() || navigator.onLine===false) return;
     warmed = true;
     try {
       fetch(root(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })

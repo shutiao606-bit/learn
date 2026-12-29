@@ -179,13 +179,15 @@ const Explore=(()=>{
     {"id":"device","term":"前沿技术","title":"手机离线也能用 AI，计算在哪里发生？","scene":"同一个摘要按钮可能采用不同架构。","idea":"端侧指计算发生在用户设备上。混合应用可能按任务切换。","edge":"","why":"","ask":"断网能用就证明从不上传吗？","answer":"不能。还要核对联网后的同步行为与产品说明。","choices":[["端侧模型","端侧模型","模型已经在设备上，部分功能可本地运行，但受内存和算力限制。"],["云端模型","云端模型","请求通过网络交给服务器计算，还要考虑传输等待。"]],"source":["Google端侧模型","https://research.google/blog/accelerating-gemini-nano-models-on-pixel-with-frozen-multi-token-prediction/"]}
     ],
   ];
+  if(typeof LifeAdditions!=='undefined')LifeAdditions.extend(sections,chapters);
   // Interleave topics so the full library also shows shorter subjects near the top.
   const cards=Array.from({length:Math.max(...sections.map(s=>s.length))},
     (_,i)=>sections.map(section=>section[i]).filter(Boolean)).flat();
   const category=c=>sections.findIndex(section=>section.includes(c));
   const url=c=>'#read-'+c.id;
   const find=id=>cards.find(c=>c.id===id);
-  const featured=()=>cards[Math.floor(Date.parse(day())/86400000)*7%cards.length];
+  const stride=cards.length%7?7:1;
+  const featured=()=>cards[Math.floor(Date.parse(day())/86400000)*stride%cards.length];
   const saved=c=>active().find(r=>r.article===c.id);
   let alternate=null;
   function home(){
@@ -194,7 +196,7 @@ const Explore=(()=>{
     const top=el(hero,'div','','row');
     el(top,'p',Number(day().slice(5,7))+' 月 '+Number(day().slice(8))+' 日　·　'+groups[category(c)]);
     btn(top,'换一篇 ↻',()=>{
-      alternate=cards[(cards.indexOf(c)+7)%cards.length];render();
+      alternate=cards[(cards.indexOf(c)+stride)%cards.length];render();
     },'swap');
     el(hero,'h1',c.title);
     link(hero,'读一读　→',url(c),'read-now');
@@ -238,6 +240,7 @@ const Explore=(()=>{
       financeIndex();return;
     }
     heading(title,'回到今天',()=>location.hash='today');
+    link(main,'知识地图 · 跨领域、工程与 AI →','atlas.html','secondary');
     const tabs=el(main,'div','','subjects');
     [['全部','#explore'],['收藏','#saved'],...groups.map((x,i)=>[x,'#field-'+i])].forEach(([name,u])=>{
       const a=link(tabs,name,u);
@@ -363,7 +366,7 @@ const Explore=(()=>{
     fraud:[['可以证明','还不能证明'],1,'想想冒用真实机构名称的可能。']
   };
   function check(page,c){
-    const [options,right,hint]=checks[c.id];
+    const [options,right,hint]=c.check||checks[c.id];
     const box=el(page,'section','','card self-check');
     el(box,'small','换个情况，试试判断');
     el(box,'strong',c.ask);
@@ -393,13 +396,14 @@ const Explore=(()=>{
     demo(box,c);
     el(page,'h2','为什么会这样？');el(page,'p',c.idea);if(c.why)el(page,'p',c.why);
     if(c.edge)el(page,'p',c.edge,'limit');if(g===4)el(page,'small','适用范围：中国大陆。仅作普法，具体情况请核对现行规定。');
-    if(g===0)check(page,c);
+    if(g===0||c.check)check(page,c);
     else {
       const d=el(page,'details','','card');el(d,'summary',c.ask);el(d,'p',c.answer);
     }
     if(g===0)el(page,'small','教学示例 · 资料核对于 2026 年 12 月');
     const ref=link(page,'延伸阅读 · '+c.source[0]+' ↗',c.source[1],'link');
     ref.target='_blank';ref.rel='noreferrer noopener';
+    if(c.related)link(page,c.related[0]+' →',c.related[1],'link');
     const action=el(page,'div','','filter');
     const note=saved(c);
     btn(action,note?'看我的笔记':'收藏到知识笔记',async e=>{
@@ -419,5 +423,5 @@ const Explore=(()=>{
     }
     library(key);
   }
-  return {home,show,find,catalog:cards};
+  return {home,show,find,catalog:cards,groups,category};
 })();

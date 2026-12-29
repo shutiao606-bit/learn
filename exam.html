@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <title>周考</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -22,7 +23,7 @@
   <p><strong>判定规则（两条都要满足）：</strong></p>
   <ul>
     <li>标 <span class="lv lv-s">必会</span> 的题<strong>全部答对</strong></li>
-    <li>总分（不算简答）<strong>≥ 80%</strong></li>
+    <li>计分题正确率（简答不计分）<strong>≥ 80%</strong></li>
   </ul>
   <p class="hint">没通过就重考，次数不限，但每次都要重新答一遍——不能只改错的那道。</p>
 </div>
@@ -71,6 +72,20 @@
     document.querySelector('.foot').textContent='交卷后可回看讲解，今天不用再做一份。';
     try {state=JSON.parse(localStorage.getItem(draftKey)||'{}')||{};} catch(e){}
   }
+  // v1 按旧题干与旧下标保存。换序题按选项内容迁移，换义题保留原话待本人确认。
+  if(daily && state._bank !== 2){
+    var draft = state, held = {};
+    state = {_bank:2, _held:held};
+    E.questions.forEach(function(item){
+      var key=item.legacyQ || item.q;
+      var val=draft[key];
+      if(item.type==='choice'){
+        if(!Number.isInteger(val)||val<0||val>=item.options.length)return;
+        if(item.originalChoices)held[item.q]=item.originalChoices[val];
+        else state[item.q]=item.legacyIndex ? item.legacyIndex[val] : val;
+      }else if(typeof val==='string')state[item.q]=val;
+    });
+  }
   var submitted = false;
   var graded = [];   // 参与计分的题（非简答）
 
@@ -90,7 +105,7 @@
     return false;
   }
 
-  var LV = { s: '必会', a: '该懂', b: '知道' };
+  var LV = { s: '必会', a: '该懂', b: '知道', short:'简答 · 不计分' };
 
   function updateProgress() {
     if(daily&&!submitted)try {localStorage.setItem(draftKey,JSON.stringify(state));}catch(e){}
@@ -114,6 +129,12 @@
       wrap.appendChild(head);
 
       if (item.type === 'choice') {
+        var prior = document.createElement('p');
+        if(state._held && state._held[item.q]){
+          prior.className='hint';
+          prior.textContent='题意已更新。旧题中你选了「'+state._held[item.q]+'」，请重新选一次。';
+          wrap.appendChild(prior);
+        }
         var box = document.createElement('div');
         box.className = 'qz-opts';
         item.options.forEach(function (opt, idx) {
@@ -125,6 +146,8 @@
           b.addEventListener('click', function () {
             if (submitted) return;
             state[item.q] = idx;
+            if(state._held)delete state._held[item.q];
+            prior.remove();
             Array.prototype.forEach.call(box.children, function (x) { x.classList.remove('on'); });
             b.classList.add('on');
             updateProgress();
@@ -158,6 +181,8 @@
 
   function grade() {
     if (submitted) return;
+    var pending = list.querySelector('.qz .hint');
+    if(pending){pending.scrollIntoView({block:'center'});return;}
     document.getElementById('submit').disabled=true;
     submitted = true;
     graded = E.questions.filter(function (q) { return q.type !== 'short'; });
@@ -174,7 +199,12 @@
     whyBox.style.display = '';
     Array.prototype.forEach.call(list.querySelectorAll('.qz'), function (q, i) {
       var item = E.questions[i];
-      if (item.type === 'short') return;
+      if (item.type === 'short') {
+        q.querySelector('textarea').disabled=true;
+        var tip=document.createElement('p');
+        tip.className='hint';tip.textContent=item.why;
+        q.appendChild(tip);return;
+      }
       var ok = isRight(item);
       q.classList.add(ok ? 'right' : 'wrong');
       if (item.type === 'choice') {
@@ -235,9 +265,9 @@
     if (!rec) return;
     var d = new Date(rec.t);
     box.style.display = '';
-    box.innerHTML = '<p>' + (rec.pass ? '✅ 上次通过' : '❌ 上次未通过') +
+    box.textContent = (rec.pass ? '✅ 上次通过' : '❌ 上次未通过') +
       '（' + (d.getMonth() + 1) + '/' + d.getDate() + '，计分题 ' + rec.right + '/' + rec.total +
-      '，必会 ' + rec.sRight + '/' + rec.sAll + '）</p>';
+      '，必会 ' + rec.sRight + '/' + rec.sAll + '）' + (rec.total===14?'旧版误计了简答，保留原始摘要。新版只计 12 题。':'');
   }
 
   document.getElementById('submit').addEventListener('click', grade);
@@ -283,7 +313,7 @@
   render();
   showStatus();
 
-  // 把通过状态同步给首页（首页据此显示是否解锁第 2 周）
+  // 把通过状态同步给首页（电脑实操须独立核验）
   function buildIndexGate() {
     try {
       var rec = JSON.parse(localStorage.getItem('exam_w1') || 'null');

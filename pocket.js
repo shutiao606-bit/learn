@@ -2,7 +2,8 @@
 window.PocketBackup=(()=>{
   const daily='flight.daily.v1',archive='flight.archive.v1',practice='flight.sessions.v1';
   const format='flight-pocket',stamp='flight.backupRequested';
-  const keys=[daily,archive,practice,JobFit.key,'flight.career.v1','exam_w1','flight.lab1','flight.studyStart','flight.resume',
+  const atlas='flight.atlas.v1';
+  const keys=[atlas,daily,archive,practice,JobFit.key,'flight.career.v1','exam_w1','flight.lab1','flight.studyStart','flight.resume',
     ...['w1a','w1','w1b','w1b2','w1c','w1d','w1z','w1e'].map(k=>'done_'+k+'.html')];
   const map=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
   const int=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
@@ -43,6 +44,7 @@ window.PocketBackup=(()=>{
   }
   function valid(k,x){
     if(!safe(x))return false;
+    if(k===atlas)return window.AtlasStore&&AtlasStore.valid(x);
     if(k===daily)return map(x)&&Object.entries(x).every(([d,r])=>validDate(d)&&validDay(r));
     if(k===archive)return Array.isArray(x)&&x.every(e=>int(e?.area,3)&&validDate(e.date)&&
       [e.name,e.detail,e.todo].every(s=>typeof s==='string')&&e.name.length<=80&&e.detail.length<=1500&&e.todo.length<=150&&
@@ -61,7 +63,7 @@ window.PocketBackup=(()=>{
   const encode=(k,obj)=>k.startsWith('done_')?obj:JSON.stringify(obj);
   function summarize(data){
     const bag=data.local;
-    return '生活 '+data.entries.length+' 条 · 每日学习 '+Object.keys(bag[daily]||{}).length+' 天 · 成长档案 '+(bag[archive]?.length||0)+' 条 · 热身 '+(bag[practice]?.length||0)+' 次'+(bag[JobFit.key]?' · 招聘对照':'')+(bag[Career.key]?' · 岗位草稿':'')+(bag.exam_w1?' · 周考摘要':'');
+    return '生活 '+data.entries.length+' 条 · 地图笔记与练习 '+Object.keys(bag[atlas]||{}).length+' 条 · 每日学习 '+Object.keys(bag[daily]||{}).length+' 天 · 成长档案 '+(bag[archive]?.length||0)+' 条 · 热身 '+(bag[practice]?.length||0)+' 次'+(bag[JobFit.key]?' · 招聘对照':'')+(bag[Career.key]?' · 岗位草稿':'')+(bag.exam_w1?' · 周考摘要':'');
   }
   async function pack(){
     const local={},entries=(await list()).filter(e=>!e.deleted).map(decode);
@@ -91,7 +93,7 @@ window.PocketBackup=(()=>{
       if(raw!==null){
         const old=parse(k,raw);
         if(!valid(k,old))throw Error(k);
-        if(k===daily){
+        if(k===daily||k===atlas){
           merged={...x,...old};skipped+=Object.keys(x).filter(d=>Object.hasOwn(old,d)).length;
           if(Object.keys(merged).length===Object.keys(old).length)continue;
         }else if(k===archive||k===practice){
@@ -129,7 +131,7 @@ window.PocketBackup=(()=>{
     }
   }
   function panel(){
-    const box=card('换机备份','包含生活记录、每日练习和草稿、成长档案、岗位对比、热身、首周课程标记、周考摘要和实操自查。');
+    const box=card('换机备份','包含生活记录、知识地图笔记与练习、每日练习和草稿、成长档案、岗位对比、热身、首周课程标记、周考摘要和实操自查。');
     el(box,'p','明文文件，仅保存在你的设备。请妥善保管。回收站、本地书籍、待发送内容和未交周考不包含在内。');
     let last;
     try{last=localStorage.getItem(stamp);}catch{}
@@ -154,7 +156,7 @@ window.PocketBackup=(()=>{
         const plan=await preview(data);
         sheet('导入前核对');
         el(body,'p','文件中有 '+summarize(data));
-        el(body,'p','新增生活记录 '+plan.fresh.length+' 条，合并 '+plan.local.size+' 组学习或岗位数据，跳过 '+plan.skipped+' 项。相同编号、已有日期和已有成绩保留本机版本。不会发送记录。');
+        el(body,'p','新增生活记录 '+plan.fresh.length+' 条，合并 '+plan.local.size+' 组学习或岗位数据，跳过 '+plan.skipped+' 项。相同编号、同一地图案例、已有日期和成绩保留本机版本。不会发送记录。');
         if(plan.local.size||plan.fresh.length)btn(body,'确认合并',async e=>{
           e.currentTarget.disabled=true;
           try{await apply(plan);modal.close();await reload();tell('已完成合并，请核对记录。');}

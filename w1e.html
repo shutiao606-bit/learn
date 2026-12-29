@@ -6,6 +6,7 @@
 <title>第 1 周 · 电脑实操：进目录、列文件、看路径</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -33,10 +34,10 @@
   <tr><td>这里有什么？</td><td><code>ls</code> 或 <code>dir</code></td><td><code>dir</code></td><td><code>ls</code></td></tr>
   <tr><td>去某个目录</td><td><code>cd 路径</code></td><td><code>cd 路径</code></td><td><code>cd 路径</code></td></tr>
   <tr><td>回上一层</td><td><code>cd ..</code></td><td><code>cd ..</code></td><td><code>cd ..</code></td></tr>
-  <tr><td>回家目录</td><td><code>cd ~</code></td><td><code>cd %USERPROFILE%</code></td><td><code>cd ~</code></td></tr>
+  <tr><td>回家目录</td><td><code>cd ~</code></td><td><code>cd /d "%USERPROFILE%"</code></td><td><code>cd ~</code></td></tr>
 </table>
 <div class="card">
-  <p><strong>好消息：</strong><code>cd</code> 和 <code>cd ..</code> 三个系统完全一样。你只在 Windows 上练，迁到 Linux 时这部分不用重学。</p>
+  <p>三个环境都能用 <code>cd ..</code> 回上一层。跨盘时 cmd 用 <code>cd /d 路径</code>，PowerShell 用 <code>cd 路径</code>。下面练习按 PowerShell 编写。</p>
   <p><strong>注意：</strong>PowerShell 里 <code>ls</code> 和 <code>dir</code> 都能用（它是 <code>Get-ChildItem</code> 的别名）。cmd 里只有 <code>dir</code>。</p>
 </div>
 
@@ -45,7 +46,7 @@
   <p><strong>方法一（推荐）</strong>：<code>Win + X</code> → 选「终端」（普通权限即可）</p>
   <p><strong>方法二</strong>：<code>Win + R</code> → 输入 <code>powershell</code> → 回车</p>
   <p><strong>方法三</strong>：在任意文件夹的地址栏里直接输入 <code>powershell</code> 回车 —— <strong>终端会直接开在这个文件夹里</strong>，这个技巧以后很省事。</p>
-  <p>先用 <code>pwd</code> 确认位置。示例中的 Student 代表你的用户名，请替换为自己的目录名。示例主目录为 <code>C:\Users\Student</code>。</p>
+  <p>认准 Windows PowerShell 后再试。<code>pwd</code> 显示当前位置，<code>ls</code> 列出该目录内容，<code>cd</code> 只改变当前窗口的位置。示例从 <code>C:\Users\Student</code> 出发，请按实际目录替换。起点不同时先记录原位置，确认有目标文件夹再继续。</p>
 </div>
 
 <h2>四、五步走（每一步先猜，再看）</h2>
@@ -53,28 +54,28 @@
   <ol>
     <li><strong>看自己在哪</strong> —— 敲 <code>pwd</code>。<br><span class="hint">先猜会打印什么，再看实际结果。</span></li>
     <li><strong>看这儿有什么</strong> —— 敲 <code>ls</code>。<br>找找有没有「学习」这个文件夹。</li>
-    <li><strong>走进去</strong> —— 敲 <code>cd 学习</code>，然后再 <code>pwd</code> 确认。<br>如果 <code>pwd</code> 变了，说明你真的进去了。</li>
-    <li><strong>再看一眼</strong> —— <code>ls</code>，找 <code>进度.md</code> 在不在。<br>在，就证明你这个"位置"是对的。</li>
+    <li><strong>走进去</strong>　有学习文件夹时敲 <code>cd 学习</code>，再用 <code>pwd</code> 对照完整路径，预期为 <code>C:\Users\Student\学习</code>。</li>
+    <li><strong>再看一眼</strong>　用 <code>ls</code> 查找预期文件 <code>进度.md</code>。即使有同名文件，也要和上一步的位置一起判断。</li>
     <li><strong>退回来</strong> —— <code>cd ..</code>，再 <code>pwd</code>，应该回到 <code>C:\Users\Student</code>。</li>
   </ol>
 </div>
 <div class="analogy">
   <code>pwd</code> 是看路牌，<code>ls</code> 是看货架，<code>cd</code> 是走进一扇门，<code>cd ..</code> 是往回走一层。<br>
-  <strong>永远先看路牌，再走路。</strong>迷路的人都是不看路牌就开始走的。
+  找不到目标时，先确认所在目录，按实际列出的名字重试。这里只练查找，不需要新建文件或提升权限。
 </div>
 
 <h2>五、Tab 补全：效率的分水岭</h2>
 <div class="card">
-  <p>敲 <code>cd 学</code>，然后按 <strong>Tab</strong> 键 —— 会自动补成 <code>cd 学习</code>。</p>
-  <p>如果补全了，说明名字对；如果没反应或补成别的，说明你打错了。这是<strong>最便宜的纠错方式</strong>。</p>
-  <p>长路径尤其有用：<code>cd C:\Users\Student\学习\site</code> 敲成 <code>cd C:\Us</code> + Tab + <code>学</code> + Tab 就行。</p>
-  <p>已经敲错一个字母，Tab 救不了你 —— 它是补全，不是纠错。但它会<strong>立刻暴露</strong>你敲错了。</p>
+  <p>在有「学习」文件夹的父目录中输入 <code>cd 学</code>，按 Tab，观察候选项。先核对名称再按回车。</p>
+  <p>多个名字开头相同、起点有误、补全设置不同，都可能导致提示和预期不同。用 <code>ls</code> 核实名字。</p>
+  <p>长路径可以逐层补全。每次确认一层，再输入分隔符和下一层名称。</p>
+  <p>补全只说明有匹配的候选项，最终位置要用 <code>pwd</code> 核实。</p>
 </div>
 
 <h2>六、历史命令：别再重敲一遍</h2>
 <div class="card">
   <p>长路径敲错一个字母，就要从头再来一遍？一天下来手指头先废了。</p>
-  <p>shell 其实<strong>把你敲过的每一条命令都记着</strong>，就在这次会话里。会调用历史，是新手和老手最明显的分界线。</p>
+  <p>大多数交互终端支持查询历史命令，能保留多少取决于设置。先看调用出来的内容，再决定是否执行。</p>
   <table>
     <tr><th>按键</th><th>干什么</th></tr>
     <tr><td><code>↑</code> / <code>↓</code></td><td>上一条 / 下一条命令，翻出来直接回车</td></tr>
@@ -125,11 +126,11 @@
     <tr><td><code>↑</code> 翻回上一条 <code>ros2 launch</code> 重跑</td><td>历史命令</td></tr>
     <tr><td>按 Tab 补全那一长串 launch 文件名</td><td>Tab 补全</td></tr>
   </table>
-  <p><strong>一句话：</strong>今天你在 Windows 上练的，不是"Windows 命令"，是<strong>跟命令行打交道的能力</strong>。换个系统，只换几个单词。</p>
+  <p>到另一个系统时也可以沿用同一思路。先看所在位置，再查内容、切换目录、核实完整路径。</p>
 </div>
 
 <h2>十、答题区</h2>
-<p class="hint">做完实操再来填。写完点 <strong>「提交到云端」</strong>，下次开课我直接读；提交不了再点「复制」。卡住的地方也写下来。</p>
+<p class="hint">答案暂存在当前浏览器。需要老师查看时，可先核对并隐去个人信息，再自行选择复制或提交。未填写只代表暂时没有作答记录。</p>
 
 <div class="answer-box">
   <label><span class="lv lv-s">必会</span> Q1. <code>pwd</code> 和 <code>ls</code> 分别回答什么问题？用你自己的话说。</label>
@@ -214,7 +215,7 @@ function gen() {
   });
   const out = document.getElementById('out');
   out.value = text;
-  document.getElementById('msg').textContent = '已生成，点「提交到云端」；不行再点「复制」。';
+  document.getElementById('msg').textContent = '已生成。复制或提交前请检查并隐去个人信息。';
 }
 
 function copyOut() {

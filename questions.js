@@ -8,7 +8,8 @@ window.BANK = [
   "title": "第 1 周 · 开课：这一周怎么学",
   "key": "w1a_q1",
   "lv": "b",
-  "q": "Q1. 这周你大概率用哪一档时间？（1、3 或 4 小时）大概在一天里的什么时候？"
+  "q": "Q1. 这周哪档时间最合适？可以选 30、60、90 或 120 分钟，你大概什么时候方便？",
+  "revised": true
  },
  {
   "file": "w1a.html",
@@ -125,7 +126,8 @@ window.BANK = [
   "title": "第 1 周 · ②B 它凭什么找得到",
   "key": "w1bb_q1",
   "lv": "s",
-  "q": "Q1. ros2 topic list 这一行，哪个词是程序名、哪些是参数？分别去哪里找？"
+  "q": "Q1. 在 Bash 中执行 ros2 topic list，哪个词是程序名？其他两个词是文件路径吗？",
+  "revised": true
  },
  {
   "file": "w1b2.html",
@@ -134,7 +136,8 @@ window.BANK = [
   "title": "第 1 周 · ②B 它凭什么找得到",
   "key": "w1bb_q2",
   "lv": "a",
-  "q": "Q2. where python 打印出两行不同路径。这说明什么？实际会跑哪个？"
+  "q": "Q2. 在 cmd 中 where.exe python 打印出两行路径。这能说明什么？怎样确认实际使用的解释器？",
+  "revised": true
  },
  {
   "file": "w1b2.html",
@@ -170,7 +173,8 @@ window.BANK = [
   "title": "第 1 周 · 进程是什么",
   "key": "w1c_q2",
   "lv": "s",
-  "q": "Q2. 你开了 Gazebo 和 PX4，Gazebo 卡死了，PX4 还在跑。你要关哪个？怎么确认关对了？"
+  "q": "Q2. Gazebo 的窗口停住，PX4 仍有输出。先看哪两条证据判断影响范围？",
+  "revised": true
  },
  {
   "file": "w1c.html",
@@ -197,7 +201,8 @@ window.BANK = [
   "title": "第 1 周 · 进程是什么",
   "key": "w1c_q5",
   "lv": "b",
-  "q": "变式题. 如果 PID 会重复使用，为什么电脑不怕搞混？"
+  "q": "变式题. 为什么今天不能只凭昨天的 PID 确认进程身份？",
+  "revised": true
  },
  {
   "file": "w1c.html",
@@ -233,7 +238,7 @@ window.BANK = [
   "title": "第 1 周 · Windows 路径 vs Linux 路径",
   "key": "w1d_q3",
   "lv": "s",
-  "q": "Q3. 下面三个路径，哪些是 Linux 的？A. /home/px4/ros2_wsB. D:\\code\\test.pyC. ~/catkin_ws/src"
+  "q": "Q3. 下面三个路径，哪些是 Linux 的？ A. /home/px4/ros2_ws B. D:\\code\\test.py C. ~/catkin_ws/src"
  },
  {
   "file": "w1d.html",
@@ -332,7 +337,7 @@ window.BANK = [
   "title": "第 1 周 · 复盘与综合测验",
   "key": "w1z_q1",
   "lv": "s",
-  "q": "Q1. 下面两个路径分别属于哪个系统？各自从哪一层开始读？A. /home/px4/PX4-AutopilotB. E:\\研究生\\研一\\学习资料\\练习"
+  "q": "Q1. 下面两个路径分别属于哪个系统？各自从哪一层开始读？ A. /home/px4/PX4-Autopilot B. E:\\研究生\\研一\\学习资料\\练习"
  },
  {
   "file": "w1z.html",
@@ -404,7 +409,8 @@ window.BANK = [
   "title": "第 1 周 · 复盘与综合测验",
   "key": "w1z_q9",
   "lv": "b",
-  "q": "Q8. 一条命令跑完，屏幕上一片空白。你在 Windows 和 Linux 上分别敲什么来确认结果？0 和 1 各代表什么？"
+  "q": "Q8. 外部程序执行后没有输出。在 Windows 的 cmd 和 Linux 的 Bash 各怎样查询刚才的退出状态？状态 1 一定代表程序出错吗？",
+  "revised": true
  },
  {
   "file": "w1z.html",

@@ -357,7 +357,8 @@ function todayPage(){
   if(typeof Explore!=='undefined'){
     const shelf=el(main,'details','','today-shelf');
     shelf.open=!!todayPage.browse;
-    el(shelf,'summary','生活通识 · 选读与专题');
+    el(shelf,'summary','知识地图与生活通识 · 自选');
+    link(main,'知识地图 · 社会、工程和 AI →','atlas.html','secondary');
     link(main,'找工作 · 比较两个岗位 →','#career','secondary');
     Explore.home();
     while(shelf.nextElementSibling)shelf.append(shelf.nextElementSibling);
@@ -421,7 +422,14 @@ function searchAcross(panel,term,year){
     const experiments=window.FlightBench?Object.values(g.rig||{}).map(FlightBench.summary):[];
     hits('每日练习',d,tags.join(' · '),[...Object.values(g.notes),...experiments,...wrong].join(' '),'studio.html#growth');
   }
-  for(const c of Explore.catalog)hits('生活通识','',c.title,c.term+' '+c.scene+' '+c.idea,'#read-'+c.id);
+  for(const c of Explore.catalog)hits('生活通识','',c.title,[c.term,c.scene,c.idea,c.why,c.edge,c.ask,c.answer,c.choices,c.source,Explore.groups[Explore.category(c)]].flat(3).join(' '),'#read-'+c.id);
+  if(window.AtlasStore){
+    const records=AtlasStore.read()||{};
+    for(const c of AtlasStore.cards){
+      const r=records[c.id];
+      hits('知识地图 · '+c.group,r?.date||'',c.title,[c.why,c.group,c.example,c.change,c.task,r?.note].join(' '),'atlas.html#'+c.id);
+    }
+  }
   el(panel,'p','其他相关内容 · '+groups.length+' 条');
   for(const [tag,date,title,text,url] of groups){
     const a=link(panel,'',url,'search-hit');
@@ -431,7 +439,7 @@ function searchAcross(panel,term,year){
 function archivePage(){
   const bar=heading('全部记录','生活月历',()=>location.hash='memories');
   bar.firstChild.style.fontSize='24px';
-  const search=el(main,'input');search.type='search';search.placeholder='搜索记录、复述、错题和通识';search.value=filters.term;search.setAttribute('aria-label','搜索记录');
+  const search=el(main,'input');search.type='search';search.placeholder='搜索笔记、错题、课程与通识';search.value=filters.term;search.setAttribute('aria-label','搜索记录');
   const controls=el(main,'div','','filter');
   const type=select(controls,[['','所有类型'],...Object.entries(kinds)],filters.type,'记录类型');
   const y=select(controls,[['','全部年份'],...yearOptions()],filters.year,'年份');
@@ -534,6 +542,7 @@ async function restore(file){
 }
 function mine(){
   el(main,'h1','我的');
+  link(main,'知识地图 · 我的疑问与笔记 →','atlas.html#saved','secondary');
   link(main,'随身书架　→','reader.html','secondary');
   const shelf=el(main,'div','','quick');
   for(const [text,url,name] of [['生活账本','#money','money'],['年度回顾','#year','moment'],['学习档案','studio.html#growth','book']])icon(link(shelf,text,url),name);
@@ -578,7 +587,7 @@ function install(){
 async function offlineStatus(node){
   try{
     const names=(await caches.keys()).filter(k=>k.startsWith('learn-'));
-    const keys=['explore.js','lake.svg','life.html','life.css','life.js','reader.html','reader.css','reader.js','guides.js','app-192.png','index.html','daily.js','daily-content.js'];
+    const keys=['atlas.html','atlas.css','atlas.js','atlas-store.js','world.js','ai.js','engineering.js','life-additions.js','explore.js','lake.svg','life.html','life.css','life.js','reader.html','reader.css','reader.js','guides.js','app-192.png','index.html','daily.js','daily-content.js'];
     for(const name of names){
       const cache=await caches.open(name);
       if(navigator.serviceWorker.controller&&(await Promise.all(keys.map(k=>cache.match(k)))).every(Boolean)){

@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <title>选择填空</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -163,6 +164,9 @@
       var card = document.createElement('div');
       card.className = 'card qz-why' + (ok ? ' ok' : '');
       card.innerHTML = '<p><strong>' + (ok ? '✅ 对' : '❌ 错') + '：</strong></p><p></p>';
+      var stem=document.createElement('p');
+      stem.textContent=item.q;
+      card.firstChild.after(stem);
       card.lastChild.textContent = item.why;
       whyBox.appendChild(card);
     });
@@ -178,7 +182,7 @@
       '得分：<strong>' + right + ' / ' + total + '</strong>';
     document.getElementById('lv-line').textContent =
       sAll.length ? ('其中「必会」' + sRight + ' / ' + sAll.length + ' 题。' +
-        (sRight === sAll.length ? '必会全对，这周这块可以放下。' : '必会没全对——这几道要回去重看卡，别跳过。')) : '';
+        (sRight === sAll.length ? '本轮必会全对。周考与电脑实操分开核验。' : '必会没全对——这几道要回去重看卡，别跳过。')) : '';
     document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
     try {

@@ -6,6 +6,7 @@
 <title>第 1 周 · ②B 它凭什么找得到</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -24,37 +25,37 @@
 
 <h2>一、两个现象，一个原因</h2>
 <div class="card">
-  <p><strong>现象一：</strong><code>ls</code>（Windows 上是 <code>dir</code>）你在<strong>任何目录下敲都能用</strong>。</p>
-  <p><strong>现象二：</strong><code>python 进度.md</code> 换个目录敲，就报"找不到文件"。</p>
-  <p>同一条命令里的两半，规矩完全不一样：</p>
+  <p>现象一。在 Bash 里输入 <code>ls</code>，换到另一个目录，仍能找到这个程序。</p>
+  <p>现象二。用 <code>python3 demo.py</code> 读脚本时，换个目录后可能找不到脚本，也可能读到同名的另一份。</p>
+  <p>这里假设 python3 是通过 PATH 找到的外部程序，shell 中没有同名别名或函数，PATH 只含绝对目录。</p>
   <table>
     <tr><th></th><th>去哪找</th><th>跟你站在哪有关吗</th></tr>
-    <tr><td><strong>第一个词</strong>（程序名）</td><td>去 <code>PATH</code> 清单里的目录逐个找</td><td><strong>无关</strong></td></tr>
-    <tr><td><strong>后面的词</strong>（参数）</td><td>按<strong>当前目录</strong>或你写的路径找</td><td><strong>完全有关</strong></td></tr>
+    <tr><td><strong>python3</strong></td><td>按 PATH 中的目录顺序查找</td><td>在这个例子中无关</td></tr>
+    <tr><td><strong>demo.py</strong></td><td>Python 从当前工作目录查相对路径</td><td>换目录可能改变结果</td></tr>
   </table>
 </div>
 
 <div class="analogy">
-  <strong>一句话：</strong>程序名靠「通讯录」找，参数靠「你现在站哪儿」找。
+  <strong>再换一个条件。</strong>把程序写成 <code>./python3</code>，Bash 就直接用指定路径。参数也可以是数字、选项或子命令，未必是文件名。
 </div>
 
 <h2>二、PATH 是什么</h2>
 <div class="card">
-  <p><code>PATH</code> 就是一串目录名，shell 拿着它<strong>按顺序</strong>挨个翻，翻到就停。</p>
+  <p>PATH 是存放一串目录名的环境变量。Bash 按名字查外部程序时会用它。别名、内置命令、函数和缓存可能影响结果。</p>
   <p>它是电脑里的<strong>通讯录</strong>：名字在里面，报个名就能联系上；不在里面，你得写清楚"他住哪"（完整路径）才行。</p>
-  <p class="hint">所以"装了软件却用不了"，绝大多数不是没装，是<strong>装的位置没写进这张通讯录</strong>。</p>
+  <p class="hint">找不到命令可能因为拼写、安装位置、当前环境或 PATH 不对。先查当前终端实际会找到什么，再考虑其他改动。</p>
 </div>
 
-<h2>三、命令 = 程序名 + 参数</h2>
+<h2>三、简单命令里的命令名和参数</h2>
 <div class="card">
   <p>把一行命令拆开看：</p>
   <table>
-    <tr><th>你敲的</th><th>程序名</th><th>参数</th></tr>
+    <tr><th>示例</th><th>命令名</th><th>参数</th></tr>
     <tr><td><code>python 实验.py</code></td><td><code>python</code></td><td><code>实验.py</code></td></tr>
     <tr><td><code>cd D:\研究生</code></td><td><code>cd</code></td><td><code>D:\研究生</code></td></tr>
     <tr><td><code>ros2 topic list</code></td><td><code>ros2</code></td><td><code>topic</code>、<code>list</code></td></tr>
   </table>
-  <p>带 <code>-</code> 或 <code>--</code> 的参数叫<strong>选项</strong>，是给程序的一种"要求"：<code>ls -l</code> 里的 <code>-l</code> 意思是"列详细一点"。</p>
+  <p>这里 <code>cd</code> 在 cmd 中由命令解释器内置处理。很多工具用 <code>-</code> 或 <code>--</code> 标记选项。例如 <code>ls -l</code> 里的 <code>-l</code> 表示显示详细信息。参数的实际含义要查工具说明。</p>
 </div>
 
 <div class="analogy">
@@ -67,19 +68,21 @@
   <p>想知道 shell 从哪儿找到某个程序，直接问它：</p>
   <table>
     <tr><th>系统</th><th>查程序在哪</th><th>看通讯录</th></tr>
-    <tr><td>Windows</td><td><code>where python</code></td><td><code>echo %PATH%</code></td></tr>
-    <tr><td>Linux / WSL</td><td><code>which python3</code></td><td><code>echo $PATH</code></td></tr>
+    <tr><td>Windows 命令提示符（cmd）</td><td><code>where.exe python</code></td><td><code>echo %PATH%</code></td></tr>
+    <tr><td>Windows PowerShell</td><td><code>Get-Command python</code></td><td><code>$env:Path</code></td></tr>
+    <tr><td>WSL 中的 Bash</td><td><code>command -v python3</code></td><td><code>echo "$PATH"</code></td></tr>
   </table>
-  <p><strong>如果 <code>where python</code> 打印出好几行</strong>——说明通讯录里有好几个同名的人，shell 会用<strong>第一个</strong>。</p>
+  <p>这些查询只显示信息。cmd 的 where.exe 会列出候选位置，可能包括当前目录。PowerShell 的 where 常是筛选命令的别名。先认清窗口，再看结果。候选列表不能证明上一次脚本用了哪个解释器。</p>
+  <p>恢复上机后，可在已经打开的 Python 交互窗口输入 <code>import sys</code>，再输入 <code>print(sys.executable)</code>。这只显示本次运行的解释器位置，某些环境可能没有可用路径。<a href="https://docs.python.org/3/library/sys.html#sys.executable">查 Python 文档</a></p>
 </div>
 
 <h2>五、命令跑完，成没成？——退出码</h2>
 <div class="card">
   <p>很多命令跑完屏幕一个字都不出。那你凭什么判断它成功了？</p>
-  <p>凭<strong>退出码</strong>：每个进程结束时会交给 shell 一个数字。</p>
+  <p>退出码是程序向系统报告的状态。先看报告，再对照文件内容和目标。</p>
   <ul>
-    <li><code>0</code> —— <strong>成功</strong></li>
-    <li><strong>非 0</strong> —— 失败，不同数字代表不同原因</li>
+    <li><strong>0</strong> 通常表示程序报告成功，即使它读错了批次。</li>
+    <li><strong>非 0</strong> 看具体工具。例如用 GNU grep 查文字，通常 1 表示未匹配，2 表示出错。</li>
   </ul>
   <p>反直觉的地方：<strong>屏幕上没字 ≠ 成功</strong>。有的程序失败了也一声不吭，只在退出码里留个 1。</p>
 </div>
@@ -90,33 +93,33 @@
 </div>
 
 <div class="card">
-  <p><strong>怎么查：</strong>紧接着上一条命令敲下面这句：</p>
+  <p>下表针对已经启动的外部程序。紧接着查询，避免后来的命令覆盖状态。PowerShell 的 $LASTEXITCODE 来自最近一次原生程序或相应脚本，不能据此判断每个内置命令。</p>
   <table>
     <tr><th>系统</th><th>命令</th></tr>
     <tr><td>Linux / WSL</td><td><code>echo $?</code></td></tr>
     <tr><td>Windows PowerShell</td><td><code>echo $LASTEXITCODE</code></td></tr>
     <tr><td>Windows cmd</td><td><code>echo %errorlevel%</code></td></tr>
   </table>
-  <p>日常还有一个用法：<code>命令A &amp;&amp; 命令B</code> —— 只有 A 返回 0，B 才会跑。</p>
+  <p>Bash 和 cmd 中，<code>A &amp;&amp; B</code> 表示 A 成功才运行 B。PowerShell 7 起也支持类似写法，Windows PowerShell 5.1 不支持。</p>
 </div>
 
 <h2>六、以后在无人机里怎么用</h2>
 <div class="card">
   <table>
     <tr><th>以后你会打出来的字</th><th>这张卡的哪一块</th></tr>
-    <tr><td><code>source /opt/ros/humble/setup.bash</code></td><td><strong>往 PATH 里加目录</strong>——这条命令干的就是这件事</td></tr>
-    <tr><td><code>ros2: command not found</code></td><td>PATH 里还没有 ros2，说明你忘了 source</td></tr>
+    <tr><td><code>source /opt/ros/humble/setup.bash</code></td><td>让当前 Bash 会话获得 ROS 2 的多项环境设置，包括程序搜索路径</td></tr>
+    <tr><td><code>ros2: command not found</code></td><td>先核对拼写、所在系统、是否安装及当前会话环境，不能只认定漏了 source</td></tr>
     <tr><td><code>cd ws &amp;&amp; colcon build</code></td><td>退出码 + <code>&amp;&amp;</code></td></tr>
-    <tr><td>训练脚本跑了一夜没人看，成没成？</td><td>退出码，不是"屏幕没报错"</td></tr>
+    <tr><td>训练脚本跑了一夜，成没成？</td><td>对照退出状态、日志和预期输出文件</td></tr>
   </table>
-  <p><strong>为什么这跟你有关：</strong>你以后每天开工的第一条命令，多半就是 <code>source</code>。它不神秘——就是<strong>把新目录加进通讯录</strong>。</p>
+  <p>先看当前终端能否解析到目标程序。只判断这次会话，不改全局设置。 <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence" target="_blank" rel="noopener">查 PowerShell 命令顺序</a></p>
 </div>
 
 <h2>七、自测（先自己想，再点开）</h2>
 
 <details>
-  <summary>1. 为什么 <code>ls</code> 在哪都能用，<code>python 进度.md</code> 却不行？</summary>
-  <p><code>ls</code> 是程序名，在 PATH 里，跟你在哪无关；<code>进度.md</code> 是参数，按当前目录算，换个目录就指错了。</p>
+  <summary>1. 换到别的目录，为什么 python3 还能找到，demo.py 却找不到？</summary>
+  <p>这里 python3 按给定 PATH 查找，demo.py 从当前目录查找。换目录还可能找到错误的同名脚本，要把完整路径和内容一起核对。</p>
 </details>
 
 <details>
@@ -126,19 +129,19 @@
 
 <details>
   <summary>3. 装了 Python 却报 <code>command not found</code>，最可能的原因？</summary>
-  <p>装了，但它的安装目录没写进 PATH。这时候重装也没用，要改的是 PATH。</p>
+  <p>可能装在另一个环境，也可能命令名是 python3，或目录不在当前 PATH 中。先查命令名的解析结果，避免盲目重装。</p>
 </details>
 
 <h2>八、答题区</h2>
-<p class="hint">写完点 <strong>「提交到云端」</strong>。不确定就写你猜的，<strong>猜错也比不猜有用</strong>——我知道你卡在哪才能补。</p>
+<p class="hint">答案暂存在当前浏览器。需要老师查看时，可先核对并隐去个人信息，再自行选择复制或提交。未填写只代表暂时没有作答记录。</p>
 
 <div class="answer-box">
-  <label><span class="lv lv-s">必会</span> Q1. <code>ros2 topic list</code> 这一行，哪个词是程序名、哪些是参数？分别去哪里找？</label>
+  <label><span class="lv lv-s">必会</span> Q1. 在 Bash 中执行 ros2 topic list，哪个词是程序名？其他两个词是文件路径吗？</label>
   <textarea id="q1" placeholder="程序名是…，去…找；参数是…，按…算"></textarea>
 </div>
 
 <div class="answer-box">
-  <label><span class="lv lv-a">该懂</span> Q2. <code>where python</code> 打印出两行不同路径。这说明什么？实际会跑哪个？</label>
+  <label><span class="lv lv-a">该懂</span> Q2. 在 cmd 中 where.exe python 打印出两行路径。这能说明什么？怎样确认实际使用的解释器？</label>
   <textarea id="q2" placeholder="说明…；会跑…"></textarea>
 </div>
 
@@ -164,9 +167,9 @@
 <div class="todo">
   <h2>选做 · 留到周考后上机</h2>
   <ul>
-    <li>敲 <code>where python</code>，看它从哪个目录被找到的</li>
-    <li>敲 <code>echo %PATH%</code>，数一数通讯录里有几个目录</li>
-    <li>敲一条命令，然后立刻 <code>echo %errorlevel%</code>，看它交了几号</li>
+    <li>这是 Windows 的 cmd 窗口。在本机已有 Python 的前提下，输入 <code>where.exe python</code> 查看候选，未找到时先核对当前环境。</li>
+    <li>核对候选是自己安装且信任的 Python 后，<code>python -c "import sys; print(sys.executable)"</code> 让解释器自己报告可执行文件位置，不会写入练习文件。</li>
+    <li>立即输入 <code>echo %errorlevel%</code>，把状态码与真实输出对照。若命令无法启动，保留报错，回到第一步核对。</li>
   </ul>
 </div>
 
@@ -176,7 +179,7 @@
 const ids = ['q1','q2','q3','q4'];
 const labels = {
   q1: 'Q1 拆 ros2 topic list',
-  q2: 'Q2 where python 两行',
+  q2: 'Q2 cmd 中的解释器候选',
   q3: 'Q3 装了却找不到',
   q4: 'Q4 退出码判断成败'
 };
@@ -196,7 +199,7 @@ function gen() {
   });
   const out = document.getElementById('out');
   out.value = text;
-  document.getElementById('msg').textContent = '已生成，点「提交到云端」；不行再点「复制」。';
+  document.getElementById('msg').textContent = '已生成。复制或提交前请检查并隐去个人信息。';
 }
 
 function copyOut() {

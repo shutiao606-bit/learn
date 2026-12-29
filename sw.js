@@ -1,9 +1,10 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-reader1-v19-bench';
+const CACHE = 'learn-reader1-v20-atlas';
 const PLAYER = 'maic-path.html';
 
 const CORE = [
+  './atlas.html','./atlas.css','./atlas-store.js','./atlas.js','./world.js','./ai.js','./engineering.js','./life-additions.js',
   './classroom.html', './bench.html', './bench.css', './bench-engine.js', './bench-ui.js', './bench-page.js',
   './reader.html', './reader.css', './reader.js', './guides.js',
   './',
@@ -71,7 +72,8 @@ self.addEventListener('fetch', function (e) {
       }
       return res;
     }).catch(function () {
-      return caches.match(req).then(function (hit) {
+      const page=req.mode==='navigate' && url.pathname.endsWith('.html');
+      return caches.open(CACHE).then(c=>c.match(req,{ignoreSearch:page})).then(function (hit) {
         return hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error());
       });
     })

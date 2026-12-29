@@ -6,6 +6,7 @@
 <title>第 1 周 · 进程是什么</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="app-192.png">
 </head>
 <body>
 
@@ -28,7 +29,7 @@
     <li><strong>YOLO 检测节点</strong> —— 在一帧一帧地看画面</li>
   </ul>
   <p>其中一个卡死了，你要单独把它关掉、重启，别的不能动。可任务管理器里那一列名字你一个都不认识，只能<strong>全部关掉重来</strong>——十分钟又没了。</p>
-  <p>懂进程，你才知道<strong>该杀哪一个</strong>。</p>
+  <p>先区分哪个进程在忙、哪个窗口暂时没响应，再判断任务是否受影响。</p>
 </div>
 
 <h2>二、程序 ≠ 进程</h2>
@@ -42,7 +43,7 @@
     <p>跑起来之后那份「活的副本」：有 PID、吃内存、会结束。<br><em>像正在炒的那锅菜</em></p>
   </div>
 </div>
-<p class="figcap">同一个程序可以同时有好几个进程——这就是任务管理器里出现三个 python.exe 的原因。</p>
+  <p>同一个程序能同时运行多次。三个 python.exe 可能来自不同脚本，也可能是同一任务启动的多个进程。</p>
 
 <div class="card">
   <table>
@@ -50,7 +51,7 @@
     <tr><td>在哪</td><td>硬盘上的一个文件</td><td>内存里活着的一份</td></tr>
     <tr><td>长什么样</td><td><code>chrome.exe</code>、<code>train.py</code></td><td>任务管理器里那一行</td></tr>
     <tr><td>不跑的时候</td><td>躺着，不占 CPU 内存</td><td>不存在</td></tr>
-    <tr><td>能有几份</td><td>就一个文件</td><td><strong>可以同时开很多份</strong></td></tr>
+  <tr><td>能有几份</td><td>可以有多份副本</td><td>同一份文件可启动多个进程</td></tr>
   </table>
 </div>
 <div class="analogy">
@@ -62,9 +63,9 @@
 <h3>一个程序开多个进程，很常见</h3>
 <div class="card">
   <ul>
-    <li>Chrome 浏览器：<strong>每个标签页一个进程</strong>。所以一个标签崩了，别的还能用</li>
-    <li>Gazebo 你开两个窗口，任务管理器里就是两个进程</li>
-    <li>你跑两次 <code>python train.py</code>，就是两个 Python 进程在抢显卡</li>
+    <li>Chrome 会用多个进程。标签可能共享进程，同一页的不同部分也可能由不同进程处理。</li>
+    <li>Gazebo 的窗口与后台仿真能分开。不能用窗口数量推算进程数量。</li>
+    <li>同一个训练脚本启动两次，可能各有主进程。是否还启动子进程、占用显卡，得看实际记录。</li>
   </ul>
   <p>反过来：<strong>看到三个 python.exe，不代表装了三个 Python</strong>。</p>
 </div>
@@ -74,11 +75,11 @@
   <tr><th>东西</th><th>是什么</th><th>在哪看</th></tr>
   <tr><td><strong>PID</strong></td><td>进程的身份证号，一个数字</td><td>任务管理器 →「详细信息」那列 PID</td></tr>
   <tr><td><strong>CPU / 内存</strong></td><td>它现在占多少资源</td><td>任务管理器主界面</td></tr>
-  <tr><td><strong>状态</strong></td><td>在跑 / 在等 / 卡死</td><td>「未响应」就是卡死</td></tr>
-  <tr><td><strong>父进程</strong></td><td>是谁把它启动的</td><td>结束父进程，子进程一般跟着死</td></tr>
+  <tr><td><strong>状态</strong></td><td>运行、等待等</td><td>未响应时继续看日志是否更新</td></tr>
+  <tr><td><strong>父进程</strong></td><td>启动它的进程</td><td>父进程退出时，子进程可能仍在运行</td></tr>
 </table>
 <div class="analogy">
-  PID 就像工牌号。你要让某个工人停手，不能喊"那个工人"，得喊工号：<strong>kill 4821</strong>。
+  PID 像临时工牌，同一系统里进程结束后编号可能再分配。对照任务名、启动时间和编号，别用昨天的编号认今天的任务。
 </div>
 
 <h2>四、怎么做：看到进程</h2>
@@ -88,16 +89,16 @@
   <p><code>tasklist</code> —— 列出所有进程</p>
   <p><strong>Linux</strong>：</p>
   <p><code>ps aux</code> —— 列一次；<code>top</code> —— 实时刷新</p>
-  <p><strong>结束一个进程</strong>：任务管理器里右键「结束任务」；Linux 里 <code>kill PID</code>。</p>
+  <p>上面都是查看操作。<code>top</code> 按 q 可退出监视。这里只观察，不结束进程，避免丢失数据或干扰其他任务。</p>
 </div>
 
 <h2>五、对上你的项目</h2>
 <div class="card">
   <table>
-    <tr><th>你看到的名字</th><th>它在干什么</th><th>关了会怎样</th></tr>
-    <tr><td><code>px4</code></td><td>算飞机怎么飞</td><td>飞机掉下来，Gazebo 里模型不动了</td></tr>
-    <tr><td><code>gzserver</code> / <code>gzclient</code></td><td>仿真世界的后台 / 画面</td><td>世界没了，但 PX4 还在空转</td></tr>
-    <tr><td><code>python</code>（你的检测节点）</td><td>跑 YOLO</td><td>只有检测停，飞行不受影响</td></tr>
+    <tr><th>仿真中看到的名字</th><th>可能承担的工作</th><th>要核对什么</th></tr>
+    <tr><td><code>px4</code></td><td>在仿真中运行飞控</td><td>输出时间是否仍更新</td></tr>
+    <tr><td><code>gzserver</code> / <code>gzclient</code></td><td>Gazebo Classic 的后台与图形客户端</td><td>画面停住时后台是否仍在推进</td></tr>
+    <tr><td><code>python</code></td><td>可能运行检测脚本</td><td>运行参数、脚本名、依赖它的任务</td></tr>
   </table>
   <p>它们之间<strong>不是互相调用</strong>，而是各自独立跑、靠<strong>话题</strong>传消息。这就是为什么能单独重启一个 —— 这也是「集群」能成立的前提。</p>
 </div>
@@ -106,13 +107,13 @@
 <div class="card">
   <p><strong>「我把终端窗口关了，程序就停了吧？」</strong></p>
   <p>不一定。终端只是<strong>传话窗口</strong>，进程是<strong>工人</strong>。窗口关了，工人可能还在干（尤其是后台启动的）。</p>
-  <p>反过来更常见：<strong>进程卡死了，窗口关不掉</strong>——因为窗口在等工人回话，工人不应答。这时候只能去任务管理器结束进程。</p>
+  <p>例子里，画面停了，但记录数从 40 增到 42。至少这段时间仍在写入。再查采样时间，判断是否还有新数据。</p>
 </div>
 
 <h2>七、进程怎么跟外界说话——端口</h2>
 <div class="card">
   <p>你电脑上同时跑着几十上百个进程，还有一大堆程序在往网络里收东西。那一条消息<strong>怎么才能送到对的那个进程</strong>手上？</p>
-  <p>靠<strong>端口（port）</strong>：一个 0 到 65535 的数字。进程启动时向系统<strong>申请</strong>一个端口，之后别人用「地址 + 端口」就能找到它。</p>
+  <p>在 TCP 或 UDP 网络通信里，<strong>端口（port）</strong>是区分服务端点的数字，还要配合协议和地址来看。一个进程可以使用多个端口，也可以完全不用网络。</p>
   <p><code>127.0.0.1:8080</code> 的意思是：本机（<code>127.0.0.1</code>）的 8080 号端口。</p>
 </div>
 <div class="analogy">
@@ -121,13 +122,13 @@
 </div>
 <div class="card">
   <p><strong>你会撞上的第一个报错：</strong><code>Address already in use</code>（端口已被占用）。</p>
-  <p>原因几乎总是同一个：<strong>上一个进程没死干净</strong>，端口还被它占着。解决办法不是重启电脑，是找到那个进程杀掉。</p>
+  <p>以本机 TCP 服务为例，地址冲突可能来自另一个正常服务、重复启动或连接状态。先核实事实，暂时保留原因判断。</p>
   <table>
-    <tr><th>系统</th><th>查谁占了端口</th></tr>
-    <tr><td>Windows</td><td><code>netstat -ano | findstr :8080</code></td></tr>
-    <tr><td>Linux</td><td><code>ss -tlnp</code> 或 <code>lsof -i:8080</code></td></tr>
+    <tr><th>终端</th><th>查看本机 TCP 监听情况</th></tr>
+    <tr><td>Windows 的 cmd</td><td><code>netstat -ano -p tcp</code></td></tr>
+    <tr><td>Linux 终端</td><td><code>ss -tlnp</code></td></tr>
   </table>
-  <p><strong>和上一节连起来看：</strong>查出来的那个数字就是 PID，拿它去 <code>kill</code>。进程、PID、端口，三样东西在这里接上了。</p>
+  <p>这些命令只读状态。先找本地地址列里的目标端口，辨认监听行，再把进程编号与任务核对。远端地址有 8080 不代表本地监听 8080。看不到归属时记录未知，不贸然提权或停止服务。</p>
 </div>
 
 <h2>八、以后在无人机里怎么用</h2>
@@ -135,12 +136,12 @@
   <table>
     <tr><th>以后你会碰到的</th><th>今天对应的概念</th></tr>
     <tr><td>一个终端里 PX4、Gazebo、三个检测节点同时在跑</td><td>程序 vs 进程、PID</td></tr>
-    <tr><td>Gazebo 卡死，只关它、不关 PX4</td><td>每个节点是独立进程</td></tr>
+    <tr><td>Gazebo 窗口未响应</td><td>分别检查后台与画面，先看时间戳</td></tr>
     <tr><td>起仿真时报 <code>Address already in use</code></td><td>端口</td></tr>
-    <tr><td>浏览器打开 <code>localhost:8080</code> 看 Gazebo 画面</td><td>IP + 端口</td></tr>
-    <tr><td><code>ros2 node list</code> 看到一堆节点名</td><td>进程的另一种叫法</td></tr>
+    <tr><td>在本机提供了网页服务时访问 <code>localhost:8080</code></td><td>地址与端口</td></tr>
+    <tr><td><code>ros2 node list</code> 列出可见节点名</td><td>节点是功能单元，一个进程可容纳多个节点</td></tr>
   </table>
-  <p><strong>为什么要现在懂：</strong>以后仿真起不来，十次里有三次是「有个旧进程还赖在那儿」。会看进程和端口，你自己三分钟能解决；不会，就得重启电脑碰运气。</p>
+  <p>两个节点名和一个 PID 可以同时成立。<code>ros2 topic list</code> 列出的是可见话题，单靠名字无法证明数据在更新。</p>
 </div>
 
 <h2>九、自测（先自己想，再点开）</h2>
@@ -152,31 +153,31 @@
 
 <details>
   <summary>2. 任务管理器里有 5 个 chrome.exe，是中毒了吗？</summary>
-  <p>不是。Chrome 每个标签页、每个插件都单开一个进程。</p>
+  <p>仅凭进程数无法判断。Chrome 会把不同任务分给多个进程，还要核对文件位置和任务来源。</p>
 </details>
 
 <details>
   <summary>3. PID 是干什么用的？</summary>
-  <p>进程的身份证号，用来精确指定"要停的是哪一个"。</p>
+  <p>它能在同一系统的同一时刻区分不同进程。隔一段时间还要重新确认归属。</p>
 </details>
 
 <details>
   <summary>4. 关掉终端窗口，里面跑的程序一定停吗？</summary>
-  <p>不一定。终端是窗口，程序是进程，两回事。</p>
+  <p>不一定。先看实际进程和数据是否还在更新，关闭窗口无法单独证明任务已停止。</p>
 </details>
 
 <details>
   <summary>5. 端口是什么？为什么光有 IP 地址不够？</summary>
-  <p>端口是进程向系统申请的房间号。一台电脑上同时有很多程序在收发数据，光有楼号（IP）分不清该交给谁。</p>
+  <p>同一 IP 地址上可以运行多个服务，结合协议、地址和端口才能进一步区分它们。</p>
 </details>
 
 <details>
   <summary>6. 报 <code>Address already in use</code>，第一步该干什么？</summary>
-  <p>别重启电脑。先查是谁占着这个端口（<code>netstat -ano | findstr :端口号</code>），拿到 PID，把那个进程结束掉。</p>
+  <p>确认是哪项服务报告冲突，核对协议、本机地址与端口，再查监听状态和进程归属。证据不足时记录待查项。</p>
 </details>
 
 <h2>十、答题区</h2>
-<p class="hint">写完点 <strong>「提交到云端」</strong>，下次开课我直接读。提交不了再点「复制」贴回对话框。答案同时存在你手机本地，刷新不会丢。</p>
+<p class="hint">答案暂存在当前浏览器。需要老师查看时，可先核对并隐去个人信息，再自行选择复制或提交。未填写只代表暂时没有作答记录。</p>
 
 <div class="answer-box">
   <label><span class="lv lv-s">必会</span> Q1. 用你自己的话，说说程序和进程的区别（别说"文件"和"内存"这两个词，试着换个说法）</label>
@@ -184,8 +185,8 @@
 </div>
 
 <div class="answer-box">
-  <label><span class="lv lv-s">必会</span> Q2. 你开了 Gazebo 和 PX4，Gazebo 卡死了，PX4 还在跑。你要关哪个？怎么确认关对了？</label>
-  <textarea id="q2" placeholder="关...，确认方法是..."></textarea>
+  <label><span class="lv lv-s">必会</span> Q2. Gazebo 的窗口停住，PX4 仍有输出。先看哪两条证据判断影响范围？</label>
+  <textarea id="q2" placeholder="我会检查……如果仍在更新……"></textarea>
 </div>
 
 <div class="answer-box">
@@ -199,7 +200,7 @@
 </div>
 
 <div class="answer-box">
-  <label><span class="lv lv-b">知道</span> 变式题. 如果 PID 会重复使用，为什么电脑不怕搞混？</label>
+  <label><span class="lv lv-b">知道</span> 变式题. 为什么今天不能只凭昨天的 PID 确认进程身份？</label>
   <textarea id="q5" placeholder="..."></textarea>
 </div>
 
@@ -234,7 +235,7 @@
 const ids = ['q1','q2','q3','q4','q5','q6'];
 const labels = {
   q1: 'Q1 程序 vs 进程',
-  q2: 'Q2 关哪个',
+  q2: 'Q2 怎样缩小未响应的范围',
   q3: 'Q3 Chrome 多进程',
   q4: 'Q4 关窗口后还在跑吗',
   q5: '变式题 PID 复用',
@@ -256,7 +257,7 @@ function gen() {
   });
   const out = document.getElementById('out');
   out.value = text;
-  document.getElementById('msg').textContent = '已生成，点「提交到云端」；不行再点「复制」。';
+  document.getElementById('msg').textContent = '已生成。复制或提交前请检查并隐去个人信息。';
 }
 
 function copyOut() {
