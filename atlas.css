@@ -82,3 +82,19 @@ nav a{font-size:.82rem}
 }
 @media(max-width:365px){.hero svg{width:46%;right:-6px}.hero p{width:90%}.hero{padding-inline:14px}.brand{font-size:14px}header{gap:8px}.line small{font-size:.75rem}nav a{font-size:.77rem}.controls label,.controls select{font-size:.83rem}}
 @media(prefers-reduced-motion:no-preference){.rail span{transition:background .2s ease}}
+.atlas-plot{display:block;margin:14px auto 4px;width:min(100%,410px);background:#fafcf8;border-radius:12px}
+.atlas-plot text{font-size:13px;fill:#315449}
+.forecast{border-left:4px solid #d79432;background:#fffcf5}
+.partitions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.partitions>div{display:flex;flex-direction:column;gap:8px;padding:10px;background:#f8fcf8;border-radius:12px;text-align:center}
+.partitions>div+div{background:#fff8ea}
+.clips{display:grid;gap:8px}
+.clips button{padding:7px 2px;font-size:15px}
+.partitions small{margin-top:auto}
+.note-status{padding:8px 10px;border-radius:9px;background:#eff6f0}
+@media(prefers-reduced-motion:no-preference){
+ .atlas-plot circle{transition:cx .16s ease-out,cy .16s ease-out}
+ .atlas-plot rect{transition:x .16s ease-out,width .16s ease-out}
+ .forecast,.lab{animation:arrive .22s ease-out}
+ @keyframes arrive{from{opacity:.5;transform:translateY(6px)}}
+}

@@ -68,6 +68,12 @@
       return li;
     }));
   }
+  function verification(){
+    show('核对前准备');
+    checks.forEach(t=>node('p','· '+t));
+    node('p','回到学习对话，说明实际做了什么、看到什么、怎样确认结果。隐去个人信息。','note');
+    action('修改自查记录',()=> $('lab').click(),'choice');
+  }
   function refresh(){
     const recent=(Journey.records()||[]).filter(x=>Journey.valid(x?.skill)&&Journey.validRun(x.run)).sort((a,b)=>b.date.localeCompare(a.date));
     const resume=$('last-practice');
@@ -163,12 +169,7 @@
         ['先说清目标、所在系统和成功标志。','自己选步骤，找到文件并确认位置。','解释自己的判断，点实操卡末尾的「自查」。'],
         '允许查笔记。模拟终端练习不计作独立上机。');
     }else{
-      guide('和老师核对实操','回到学习对话','周考已通过，实操已自查。接下来请老师核对你的实际操作。','查看核对清单',()=>{
-        show('核对前准备');
-        checks.forEach(t=>node('p','· '+t));
-        node('p','回到学习对话，说明实际做了什么、看到什么、怎样确认结果。隐去个人信息。','note');
-        action('修改自查记录',()=> $('lab').click(),'choice');
-      },['选一段真实的操作记录。','用自己的话解释目标、步骤和结果。','把脱敏后的证据发到学习对话中。'],'自查不会自动开启下一周。');
+      guide('和老师核对实操','回到学习对话','周考已通过，实操已自查。接下来请老师核对你的实际操作。','查看核对清单',verification,['选一段真实的操作记录。','用自己的话解释目标、步骤和结果。','把脱敏后的证据发到学习对话中。'],'自查不会自动开启下一周。');
     }
   }
   $('lab').onclick = () => {
@@ -234,7 +235,7 @@
   $('quick').onclick=start;
   function nav(){
     const hash=location.hash;
-    const tab=['#cards','#route'].includes(hash)?'cards':['#tools','#warmup'].includes(hash)?'tools':'today';
+    const tab=['#cards','#route','#verify'].includes(hash)?'cards':['#tools','#warmup'].includes(hash)?'tools':'today';
     $('today').hidden=tab!=='today';
     if(tab==='today')window.Daily?.show();
     $('library').hidden=tab!=='cards';
@@ -244,9 +245,18 @@
     }
     if(hash==='#self'&&!sheet.open)$('lab').click();
     if(hash==='#warmup'&&!sheet.open)start();
+    if(hash==='#verify'){
+      $('schedule').open=true;
+      refresh();
+      const lab=read('flight.lab1');
+      if(!sheet.open&&today()>='2027-01-11'&&read('exam_w1')?.pass===true&&checks.every((_,i)=>lab?.[i]===true))verification();
+      else if(!sheet.open)$('schedule').scrollIntoView();
+      return;
+    }
     if(hash==='#route')$('route').scrollIntoView();else window.scrollTo({top:0,behavior:'instant'});
   }
   sheet.addEventListener('close',()=>{
+    if(location.hash==='#verify'){history.replaceState(null,'',location.pathname+'#cards');nav();$('schedule').scrollIntoView();return;}
     if(['#self','#warmup'].includes(location.hash)){history.replaceState(null,'',location.pathname+'#today');nav();}
   });
   addEventListener('hashchange',nav);

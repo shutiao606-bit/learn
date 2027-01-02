@@ -19,12 +19,14 @@
 <h1>近 7 天的学习回顾</h1>
 <p class="sub">含今天 · 按北京时间 · 仅读取当前浏览器的记录</p>
 <div class="card"><p id="overview" role="status">正在读取本机记录…</p>
-<p class="hint">跨天接续可能出现相同的草稿。下方只显示各日保留的内容，不按条数判断学习水平。</p>
+<p class="hint">同一练习跨天接续时，同一处文字只展示最近保留的版本。组数按实际完成日统计，实验只代表页面模拟。</p>
 <a href="index.html#today">回到今天的学习</a>　<a href="studio.html#growth">查看成长档案</a></div>
 <section id="entries"></section>
 <h2>再给自己一个问题</h2>
 <div class="card"><p>找一条当时的判断，遮住解释。只改一个条件，还能得到原来的结果吗？再写下你最想确认的一个问题。</p><a href="bench.html">试一次独立排错</a></div>
 <script src="daily-content.js"></script>
+<script src="daily-route.js"></script>
+<script src="bench-engine.js"></script>
 <script>
 (function(){
   var root=document.getElementById('entries'), status=document.getElementById('overview');
@@ -32,29 +34,62 @@
   try{
     var data=JSON.parse(localStorage.getItem('flight.daily.v1')||'{}');
     if(!data||typeof data!=='object'||Array.isArray(data))throw Error();
-    var count=0,done=0;
-    for(var i=0;i<7;i++){
-      var key=new Date(Date.now()+(8-i*24)*3600000).toISOString().slice(0,10);
-      var row=data[key];
+    const seen=new Set();
+    let count=0,done=0,groups=0;
+    for(let i=0;i<7;i++){
+      const key=new Date(Date.now()+(8-i*24)*3600000).toISOString().slice(0,10);
+      const row=data[key];
       if(!row||!Number.isInteger(row.topic)||!DayLessons[row.topic])continue;
-      var g=row.guide,finished=row.phase==='done';
-      var notes=Object.entries(g?.notes||{}).filter(([k,n])=>typeof n==='string'&&n.trim());
-      if(!finished&&row.phase==='intro'&&!notes.length)continue;
-      var title=row.exam?'理论周考':g?.life?'生活决策':DayLessons[row.topic].title;
-      var card=add(root,'article',''); card.className='card';
-      add(card,'p',key+' · '+(finished?'当天流程已结束':'保留了草稿'));
-      add(card,'h2',title);
-      if(row.continued)add(card,'p','接续之前的练习');
-      if(notes.length){
-        var group=add(card,'details','');add(group,'summary','本机留存的文字 · '+notes.length+' 条');
-        for(var [field,note] of notes){
-          add(group,'strong',field.startsWith('talk')?'我的复述':field.startsWith('try')?'独立尝试':'练习记录');
-          var text=add(group,'p',note);text.style.whiteSpace='pre-wrap';text.style.overflowWrap='anywhere';
+      const g=row.guide,finished=row.phase==='done',origin=g?.seed||row.continued||key;
+      const name=n=>g.life?StudyRoute.life[n]:DayLessons[StudyRoute.sequence(row)[n]]?.tag;
+      const section=n=>'第 '+(n+1)+' 组 · '+name(n);
+      const notes=[],events=[];
+      function remember(id,label,body){
+        if(typeof body!=='string'||!body.trim())return;
+        const ref=origin+'|'+id;
+        if(seen.has(ref))return;
+        seen.add(ref);notes.push([label,body]);
+      }
+      for(const [field,note] of Object.entries(row.notes||{}))remember('old'+field,'练习记录',note);
+      for(const [field,note] of Object.entries(g?.notes||{})){
+        const index=/^(?:talk|try)([0-3])$/.exec(field),step=/^case(\d+)\d$/.exec(field);
+        const n=index?Number(index[1]):step?Math.floor(Number(step[1])/5):null;
+        const label=field.startsWith('talk')?'我的复述':field.startsWith('try')?'独立尝试':field==='correction'?'挑战复盘':'练习记录';
+        const slot=index?field.slice(0,-1):step?'case'+(Number(step[1])%5)+field.slice(-1):field;
+        remember(n==null?field:name(n)+' · '+slot,n==null?label:section(n)+' · '+label,note);
+      }
+      for(let n=0;n<(g?.n||0);n++){
+        if(StudyRoute.finished(row,n,key)===key){
+          events.push(name(n));groups++;
         }
-      }else add(card,'p','该日没有留存文字。');
+        const rig=g.rig?.[n];
+        if(!rig)continue;
+        if(!FlightBench.valid(rig)){remember('invalid-'+n,section(n),'实验记录无法读取，请保留原数据。');continue;}
+        rig.rounds.forEach((r,j)=>{
+          const spec=FlightBench.spec(rig.topic,rig.seed,j);
+          const verified=r.result!=='later'&&FlightBench.replay(spec,r).complete;
+          remember('rig-'+name(n)+'-'+j,section(n)+' · 实验第 '+(j+1)+' 轮 · '+(verified?'已验证':'待排查')+
+            (r.help?' · 看过提示':''),r.note);
+        });
+      }
+      if(!finished&&row.phase==='intro'&&!notes.length&&!events.length)continue;
+      const title=row.exam?'理论周考':g?.life?'生活决策':DayLessons[row.topic].title;
+      const card=add(root,'article',''); card.className='card';
+      const state=g?.extra?'计划已结束，加练未完成':finished?'当天流程已结束':notes.length?'保留了草稿':'已打开，流程未结束';
+      add(card,'p',key+' · '+state);
+      add(card,'h2',title);
+      if(row.continued)add(card,'p','接续 '+origin+' 的练习');
+      if(events.length)add(card,'p','当日完成　'+events.join('、'));
+      if(notes.length){
+        const group=add(card,'details','');add(group,'summary','本机留存的文字 · '+notes.length+' 条');
+        for(const [label,note] of notes){
+          add(group,'strong',label);
+          const text=add(group,'p',note);text.style.whiteSpace='pre-wrap';text.style.overflowWrap='anywhere';
+        }
+      }else add(card,'p','没有额外文字。接续练习请看最近一天。');
       count++;if(finished)done++;
     }
-    status.textContent=count?'本机有 '+count+' 天的练习或草稿，其中 '+done+' 天已结束当天流程。周考结果和电脑实操另行核验。':'近 7 天未找到每日练习记录。可能使用了其他设备或入口，不能据此判断学习进度。';
+    status.textContent=count?'本机有 '+count+' 天的练习或草稿，完成 '+groups+' 组，'+done+' 天已结束当天计划。周考结果和电脑实操另行核验。':'近 7 天未找到每日练习记录。可能使用了其他设备或入口，不能据此判断学习进度。';
   }catch(e){status.textContent='当前无法完整读取本机记录。请确认浏览器允许本地存储，先保留现有备份。';}
 })();
 </script>

@@ -1,9 +1,11 @@
 // 离线缓存：网络优先，断网时用缓存。
 // 改版本号可以让旧缓存失效（每次大改内容时 +1）。
-const CACHE = 'learn-reader1-v20-atlas';
+const CACHE = 'learn-reader1-v21-experience';
 const PLAYER = 'maic-path.html';
 
 const CORE = [
+  './experience.html','./experience.css','./experience.js','./experience-store.js','./decision-cases.js',
+  './evidence-lab.js','./evidence-lab.css','./atlas-paths.js',
   './atlas.html','./atlas.css','./atlas-store.js','./atlas.js','./world.js','./ai.js','./engineering.js','./life-additions.js',
   './classroom.html', './bench.html', './bench.css', './bench-engine.js', './bench-ui.js', './bench-page.js',
   './reader.html', './reader.css', './reader.js', './guides.js',
@@ -24,7 +26,7 @@ const CORE = [
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(CORE);
+      return c.addAll(CORE.map(path=>new Request(new URL(path,self.location.href),{cache:'reload'})));
     }).then(function () { return self.skipWaiting(); })
   );
 });

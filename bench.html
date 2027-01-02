@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="daily.css">
 <link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="evidence-lab.css">
 </head>
 <body class="home">
 <header class="mast"><div class="shell">
@@ -26,11 +27,12 @@
       <select id="topic" aria-label="切换练习主题"></select>
     </div>
     <article id="rig" class="d-paper d-session wb-wrap"><h1>动手排错</h1><p>请开启 JavaScript 体验模拟实验。</p></article>
+    <details class="d-paper ev-free"><summary>证据实验 · 先预测，再动一个条件</summary><div id="evidence"></div></details>
     <p id="note" class="d-note">自由练习只在当前标签页暂存。每日学习第 3 步也有同样的实验，会随当天记录保存。</p>
   </div>
 </section>
 </main>
-<script src="bench-engine.js"></script>
+<script src="evidence-lab.js"></script><script src="bench-engine.js"></script>
 <script src="bench-ui.js"></script>
 <script src="bench-page.js"></script>
 </body>

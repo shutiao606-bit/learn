@@ -239,9 +239,11 @@
         tags.forEach((tag,i)=>{
           const lesson=DayLessons[topics[i]],life=StudyLab.decisions[i];
           const block=create(day,'details','');
-          create(block,'summary',tag+(g.reviews[i]==='revisit'?' · 还想再练':''));
+          const finished=StudyRoute.finished(s,i,date);
+          create(block,'summary',tag+(!finished?' · 未完成':g.reviews[i]==='revisit'?' · 还想再练':''));
+          if(finished)create(block,'a','留到个人经验库 →').href='experience.html#study-'+date+'-'+i;
           create(block,'p',g.life?life.rule:lesson.recap);
-          const tests=g.life?[life.test]:lesson.qs;
+          const tests=g.life?[life.test]:StudyRoute.tests(s,i);
           tests.forEach((q,j)=>{
             if(g.picks[i]?.[j]>0)create(block,'p',q[0]+'　'+q[4]);
           });

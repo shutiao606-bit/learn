@@ -133,13 +133,14 @@ window.Career=(()=>{
           ...data.summary,x.conclusion].filter(Boolean).join('\n\n');
       },'primary');
       save.id='save-career';
+      const track=link(last,'带着比较结果，安排一次回访 →','experience.html#career','secondary');
       link(last,'复习怎样比较取舍 →','#read-matrix','link');
       link(last,'整理面试经历 →','studio.html#jobs','link');
       link(last,'回到今天的学习 →','index.html#today','link');
       function update(persist=false){
         report.replaceChildren();questions.replaceChildren();
         const invalid=inputs.find(t=>!t.validity.valid);
-        save.disabled=!!invalid;
+        save.disabled=!!invalid;track.hidden=!!invalid||x.sample||failed;
         if(invalid){
           feedback.textContent=invalid.getAttribute('aria-label')+'请填非负整数，月份限 1 至 24，单程不超过 600 分钟。';
           el(report,'p','请先修正标记的输入。');return;
@@ -149,6 +150,7 @@ window.Career=(()=>{
           try{localStorage.setItem(key,JSON.stringify(x));state=x;}
           catch{failed=true;}
         }
+        if(failed)track.hidden=true;
         if(failed)feedback.textContent='本机草稿无法读写，此页仍可试算，请另存决定。';
         const {rows,summary}=analyze(x);
         const value=v=>v==null?'待确认':v.toLocaleString('zh-CN');

@@ -251,3 +251,8 @@ body:has(#today:not([hidden])) #fab{display:none}
 #daily .g-plan .g-tip{color:var(--muted);font-size:15px;margin-top:8px}
 #daily .g-sheet .g-jobs{display:block;background:var(--accent-soft);padding:14px;color:var(--accent-ink);border-radius:12px;text-align:center;text-decoration:none;font-weight:650;margin:12px 0}
 #daily .g-finished .g-fold p{white-space:pre-line}
+
+.g-contrast{padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin:14px 0;overflow-wrap:anywhere}
+.g-contrast b,.g-contrast span{display:block;line-height:1.65}
+.g-sheet .g-contrast p{margin:8px 0;padding:8px 12px;border-left:3px solid currentColor;background:rgba(49,151,135,.1);font-size:1rem;line-height:1.6}
+.g-contrast span{font-size:.94rem}

@@ -6,7 +6,8 @@ window.AtlasStore=(()=>{
   const date=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
   const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const valid=x=>obj(x)&&Object.entries(x).every(([id,r])=>byId.has(id)&&obj(r)
-    && Object.keys(r).every(k=>['date','note','mark','pick','first'].includes(k))
+    && Object.keys(r).every(k=>['date','note','mark','pick','first','guided'].includes(k))
+    && (!('guided' in r)||typeof r.guided==='boolean')
     && typeof r.note==='string'&&r.note.length<=1400&&typeof r.mark==='boolean'
     && [r.pick,r.first].every(n=>Number.isInteger(n)&&n>=-1&&n<3)
     && typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(Date.parse(r.date))

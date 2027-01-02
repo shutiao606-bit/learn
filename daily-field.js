@@ -1,5 +1,5 @@
 // Offline cases. "AI" text is a deliberately fallible example, never a live model call.
-window.FieldCase=(topic,date)=>{
+window.FieldCase=(topic,date,version=2)=>{
   const k=Math.floor(Date.parse(date)/86400000);
   const a='run'+(2+k%7),b='run'+(3+k%7),num=13+k%37;
   const folder='/mnt/e/survey/',path=folder+b+'/raw/frame.csv';
@@ -27,7 +27,7 @@ window.FieldCase=(topic,date)=>{
     rounds:[
       ['哪条信息就能质疑这条建议？','错误来自 read.py 内部','文件名用的是英文','对方没有报错','脚本已经执行到打开数据的步骤。优先核对这次读的地址。'],
       ['同事的起点是 /work/'+b+'。你执行过 ls /work/'+b+'。先看什么？','pwd','再执行 ls /work/'+b,'问模型哪个目录比较常见','列出另一个目录的内容不会改变当前目录。pwd 才能确认起点。'],
-      ['pwd 输出 /work/'+a+'。只改数据地址，如何从这里读取同事那份？','python3 read.py /work/'+b+'/raw/log.csv','python3 read.py '+b+'/raw/log.csv','python3 /work/'+b+'/raw/log.csv','完整路径从根目录出发。第二条把批次拼进旧目录，第三条把数据当程序。'],
+      ['pwd 输出 /work/'+a+'。只改数据地址，如何从这里读取同事那份？','python3 read.py /work/'+b+'/raw/log.csv','python3 read.py '+b+'/raw/log.csv','python3 /work/'+b+'/raw/log.csv','完整路径从根目录出发。把批次直接拼到旧目录会走错位置，省略 read.py 则会把数据当成程序。'],
       ['程序这次正常结束，怎样说明修复有效？','对照实际读取地址与目标样本内容','只看终端没有红字','再执行一遍同一命令','正常结束只证明这次没有暴露同一错误，不能证明输入正确。']
     ],ask
   };
@@ -43,7 +43,80 @@ window.FieldCase=(topic,date)=>{
     ],ask
   };
   const example=topic===5?process:[2,3,4].includes(topic)?command:topic===6&&k%2?process:file;
-  return {...example,gate};
+  if(version===1)return {...example,gate};
+  file.rounds[0]=['先拿哪条记录核对？','两次实际打开的文件路径','两次最终输出的统计截图','两次采集使用的相机型号',file.rounds[0][4]];
+  file.rounds[1][1]='只确认了两次都读取旧地址';
+  file.rounds[1][2]='说明新批次的数据没有写入';
+  file.rounds[1][3]='能确认两批照片的内容相同';
+  file.rounds[2][2]=folder+'raw/'+b+'/frame.csv';
+  file.rounds[2][4]='盘符 E 对应 /mnt/e，survey 后先选批次，再进 raw。目录顺序也要匹配。';
+  file.rounds[3][1]='核对各批独有的样本标识';
+  file.rounds[3][2]='对比两次统计结果的位数';
+  file.rounds[3][3]='检查两次相机的拍摄距离';
+  command.rounds[0][2]='同事的脚本没有报错';
+  command.rounds[0][3]='两个文件名都使用英文';
+  command.rounds[1][2]='ls';
+  command.rounds[1][3]='cd ..';
+  command.rounds[2][2]='python3 read.py '+b+'/raw/log.csv';
+  command.rounds[2][3]='python3 /work/'+b+'/raw/log.csv read.py';
+  command.rounds[2][4]='紧跟在 python3 后面的应该是 read.py。数据地址要从 /work 开始，否则会从旧目录继续拼接。';
+  command.rounds[3][1]='核对读入地址与样本内容';
+  command.rounds[3][2]='核对终端是否正常返回';
+  command.rounds[3][3]='确认同一命令能连续运行';
+  process.rounds[0][1]='两个任务的运行状态';
+  process.rounds[0][2]='磁盘上程序副本的个数';
+  process.rounds[0][3]='桌面上剩余窗口的数量';
+  process.rounds[2][1]='A 的输入时间和写入记录';
+  process.rounds[2][2]='A 的程序文件大小和版本';
+  process.rounds[2][3]='查看窗口的关闭时间与标题';
+  process.rounds[3][1]='任务都在，A 曾短时没有新增';
+  process.rounds[3][2]='窗口关闭后 A 已被系统重启';
+  process.rounds[3][3]='两项任务全程都在连续写入';
+  const cwd={
+    title:'同一行代码，两台电脑却读到不同样本',
+    scene:'模拟脚本 /tools/read.py 直接打开 raw/x.csv，中途没有切换目录。\n甲读出 '+num+'，乙读出 '+(num+1)+'。',
+    claim:'脚本位置相同，实际输入的完整地址就相同。',
+    rounds:[
+      ['要核对起点，先取什么记录？','两次启动时的工作目录','两份脚本的最后修改时间','两台电脑的系统版本号','未切换目录时，脚本直接打开相对地址会沿用启动起点。'],
+      ['甲从 /set/'+a+'，乙从 /set/'+b+' 启动。乙查找哪里？','/set/'+b+'/raw/x.csv','/set/'+a+'/raw/x.csv','/tools/raw/x.csv','把乙的工作目录与 raw/x.csv 接起来，脚本目录不参与拼接。'],
+      ['想排除起点差异，在同一台电脑上保持脚本和输入文件不变，该怎么做？','固定输入的完整地址，切换工作目录','固定工作目录，轮流换两份输入','保留相对地址，切换脚本和目录','使用固定完整地址，改变起点，检查两次实际打开的路径能否保持一致。'],
+      ['地址核对相同，读数仍有差异。还缺哪种证据？','两次读取时的文件内容','两台电脑的窗口大小','两次命令各有多少字符','同一路径下内容也可能发生变化。比较实际读入的样本，不能仅由地址推断内容一致。']
+    ]
+  };
+  const shell={
+    title:'明明列出了照片，程序怎么还找不到？',
+    scene:'终端在 /lab/'+a+'。执行 ls /lab/'+b+' 看到了 image.jpg，程序随后直接打开相对路径 image.jpg，提示找不到。',
+    claim:'列出过照片，当前目录里就必定有这张图。',
+    rounds:[
+      ['验证“已到达目标目录”应先做什么？','查看 pwd 的输出','再列出目标目录','再核对照片后缀','ls 可以列别处的文件。pwd 给出当前所在目录。'],
+      ['没有其他操作。刚才的程序在哪找图？','/lab/'+a+'/image.jpg','/lab/'+b+'/image.jpg','/image.jpg','查看不改变位置。相对文件名从 /lab/'+a+' 开始。'],
+      ['不能修改程序和文件名，要改变什么？','cd /lab/'+b,'ls /lab/'+b,'cd /lab/'+a,'成功 cd 进入含有目标文件的目录，再确认当前位置。'],
+      ['cd 后提示目录不存在，能确认什么？','当前起点没有变','相机没拍过照片','目标图片已丢失','这次 cd 没有成功。先回看 pwd 和实际目录拼写。']
+    ]
+  };
+  const layers={
+    title:'读完数据以后才失败',
+    scene:'处理日志按顺序显示「已启动」「读取 '+num+' 行」「打开 out/result.csv 写入失败」。',
+    claim:'输入文件不存在，换一个输入重试吧。',
+    rounds:[
+      ['日志里哪条信息直接质疑了建议？','已读取 '+num+' 行','程序已经启动','正在尝试写出','本次已读到数据，先定位当前失败的写入步骤。'],
+      ['最先该核对哪个对象？','实际写出的目标位置','本次读入的数据行数','启动程序的安装日期','先找失败操作正在访问的对象，读数据和写结果涉及不同文件。'],
+      ['起点是 /set/'+b+'，未切目录。结果路径在哪里？','/set/'+b+'/out/result.csv','/set/'+b+'/result.csv','/set/'+a+'/out/result.csv','相对输出路径也从当前工作目录开始，要保留 out 这一层。'],
+      ['目录存在，错误原因还没确认。补哪条证据？','写出失败时的完整错误原文','输入文件末尾的三行数值','同目录下其他程序的版本号','存在这个目录还不足以解释写入失败。要看这一次的错误和被访问的对象。']
+    ]
+  };
+  const verify={
+    title:'两次统计值一样，AI 的结论可靠吗？',
+    scene:'报告甲和乙的计数都是 '+num+'，输入批次编号没有写进报告。',
+    claim:'计数相同，一定是同一批输入。',
+    rounds:[
+      ['哪项是已有的观察？','两份报告的计数相同','脚本打开的文件相同','采集到的样本完全相同','报告只记录了计数。样本是否相同还有待核实。'],
+      ['哪条补充记录可以推翻这个断言？','样本清单不同，计数相同','样本清单相同，计数相同','样本清单不同，计数不同','反例应满足前半句并违背结论。相同数量可以来自不同样本。'],
+      ['AI 给出一个新猜测“取错目录”。怎么验证？','对照实际读入地址和目标目录','对照报告标题和文件创建日期','对照两个模型给出的解释长度','找到能区分猜测真假的记录，优先对照完整路径。'],
+      ['已确认样本清单不同，计数相同。还能断言什么？','本次计数无法唯一识别样本','以后所有批次的计数都相同','计数相同就代表程序写错了','结论只覆盖观察到的反例。要评价程序是否正确，还需核对计数规则。']
+    ]
+  };
+  return {...[file,cwd,shell,command,layers,process,verify][topic],gate,ask};
 };
 
 // Change the example so a quick recall cannot be passed by remembering yesterday's option.

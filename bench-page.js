@@ -14,6 +14,7 @@
     const raw=location.hash.slice(1);
     const topic=/^[0-6]$/.test(raw)?Number(raw):0;
     select.value=String(topic);
+    window.EvidenceLab?.mount(document.getElementById('evidence'),topic,new Date().toISOString().slice(0,10));
     let state=cache.get(topic);
     if(!state)try{state=JSON.parse(sessionStorage.getItem(key(topic)));}catch{}
     if(!engine.valid(state)||state.topic!==topic)state=engine.create(topic,seed);

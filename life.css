@@ -189,3 +189,7 @@ main>.shelf-head{margin:12px 0 4px}
 .job-line[open] .job-pair{margin-top:16px}
 .job-line textarea{white-space:pre-wrap}
 .career .job-line label{margin-top:14px}
+.pocket-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:12em;overflow:auto;padding:.55em;border-left:3px solid currentColor;font:inherit;font-size:14px}
+.pocket-toggle input{width:1.25em;height:1.25em;vertical-align:middle;margin:0 .6em 0 0}
+.pocket-toggle{display:flex;align-items:center;min-height:44px}
+#main .secondary[hidden]{display:none}

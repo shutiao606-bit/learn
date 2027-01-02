@@ -378,16 +378,21 @@ const Explore=(()=>{
       feedback.textContent=i===right?'答对了。'+c.answer:'再想一下。'+hint;
     }));
   }
-  function article(c){
+  function article(c,trail){
     const g=category(c),group=sections[g],index=group.indexOf(c);
     if(g===0){
       try{localStorage.setItem('life.finance.last',c.id);}catch{}
     }
     const head=el(main,'div','','row');
-    link(head,'‹ '+groups[g],'#field-'+g,'link');link(head,'全部通识','#explore','link');
+    if(trail){
+      link(head,'‹ '+trail.label,trail.back,'link');
+      el(head,'small','组合路线　'+trail.at+' / '+trail.total);
+    }else{
+      link(head,'‹ '+groups[g],'#field-'+g,'link');link(head,'全部通识','#explore','link');
+    }
     const page=el(main,'article','','reader');
-    el(page,'small',(g===0?'第 '+(index+1)+' / '+group.length+' 课　·　':'')+c.term);
-    if(g===0){
+    el(page,'small',(g===0&&!trail?'第 '+(index+1)+' / '+group.length+' 课　·　':'')+c.term);
+    if(g===0&&!trail){
       const progress=el(page,'progress','','chapter-progress');
       progress.max=group.length;progress.value=index+1;progress.setAttribute('aria-label','当前篇目位置');
     }
@@ -414,12 +419,19 @@ const Explore=(()=>{
       if(ok)tell('已收藏，可在记录中写下自己的想法');
       else render();
     },'secondary');
-    const next=group[index+1];
-    link(action,next?'下一篇 · '+next.term:'回到专题目录',next?url(next):'#field-'+g,'primary');
+    if(trail){
+      const next=trail.nextId?.startsWith('life-')&&find(trail.nextId.slice(5));
+      link(action,trail.next?'下一例 · '+(next?.term||trail.label):'写下这次判断 →',trail.next||trail.finish,'primary');
+      link(page,'回到「'+trail.label+'」路线',trail.back,'link');
+    }else{
+      const next=group[index+1];
+      link(action,next?'下一篇 · '+next.term:'回到专题目录',next?url(next):'#field-'+g,'primary');
+    }
   }
   function show(key){
     if(key.startsWith('read-')){
-      const c=find(key.slice(5));if(c){article(c);return;}
+      const [id,route]=key.slice(5).split('~'),c=find(id);
+      if(c){article(c,window.AtlasPaths?.resolve('life-'+id,Number(route)));return;}
     }
     library(key);
   }

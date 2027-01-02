@@ -133,7 +133,7 @@ window.StudyLab=(()=>{
     }
   ];
   // A fresh, unprompted transfer problem per topic. Only compare text in this page.
-  function transfer(topic,date){
+  function transfer(topic,date,useNew=false){
     const seed=Math.floor(Date.parse(date)/86400000);
     const drive='DEF'[seed%3],id=2+seed%7,other=id+1;
     const file='frame'+(10+seed%83)+'.jpg',day='day'+id;
@@ -141,6 +141,38 @@ window.StudyLab=(()=>{
     const path=root+'/'+day+'/cam/'+file;
     const csv='log'+id+'.csv',reader='read'+id+'.py';
     const from=40+id,to=60+id;
+    if(useNew&&[4,6].includes(topic)){
+      // Shuffled observations, not a chronological trace. Some sets are inconclusive.
+      const check=topic===4, idx=(seed+topic)%5, correct=String(idx);
+      const trace=check?[
+        '脚本 '+reader+' 内部执行 open(\"'+csv+'\") 时记录到 FileNotFoundError',
+        '操作员说最终没有图表',
+        '本轮工作目录记录为 /work/'+day,
+        '历史记录里有 python3 '+reader+' '+csv
+      ]:[
+        '在 /data/'+day+' 成功打开了采集清单上同一编号的 '+csv,
+        '另一个 AI 也认为文件被删了',
+        '在 /work 读取 '+csv+' 失败',
+        '旧批次有同名文件，但编号不同'
+      ];
+      if(!idx)trace[0]=check?'日志最后一行只有“任务结束”，没有错误详情':'上周备份清单里有这个名字';
+      else trace.splice(idx-1,0,trace.shift());
+      const lines=trace.map((x,j)=>'①②③④'[j]+' '+x).join('\n');
+      return [check?'区分失败位置与后果':'寻找能推翻断言的观测',
+        (check?'以下是同一轮任务的四张记录卡，顺序已打乱。':'AI 说“这份目标文件现在已经不存在了”。下列为本次核查记录。')+'\n'+lines,
+        (check?'哪张卡能直接证明脚本在打开输入文件时失败？':'哪张卡足以推翻 AI 的断言？')+'写编号。证据不足写 0。',correct,
+        check?'找出同时包含具体动作和失败原因的那条记录。只有命令或结果时，要考虑信息是否足够。':'区分同名、同编号和目前实际能打开这三件事。没有直接证据，可以先保留判断。',
+        x=>!(/^[0-4]$/.test(x))?'只填一个数字，0 代表证据不足。':x==='0'?'再看是否有直接记录了一次操作及其结果的卡片。':
+          check?'能确定哪段程序在做哪件事时失败了吗？试着用这张卡排除“脚本没启动”。':'所选信息能证明当前能读到指定批次的文件吗？'];
+    }
+    if(useNew&&topic===5){
+      const runs=[[10,10,2,8],[1,5,8,8],[6,6,2,2]][seed%3];
+      const [a,b,c,d]=runs,who=b>a?from:d>c?to:0;
+      return ['判断最近一次写入','任务 '+from+' 单独负责 A，任务 '+to+' 单独负责 B。\n两次采样　A 从 '+a+' 行到 '+b+' 行，B 从 '+c+' 行到 '+d+' 行。文件只追加。',
+        '哪个任务有新增写入的直接证据？填任务编号，都没有证据填 0。',String(who),
+        '分别对同一份文件比较前后行数。没有增长时，不能直接断定任务已经退出。',
+        x=>'先看变化量，再看文件对应的任务编号。这里不比较 A 和 B 的总行数。'];
+    }
     return [
       ['独立写出下一张图的地址',drive+':\\flight\\'+day+'\\cam\\'+file,'在默认 WSL 环境，用从 / 开始的完整路径定位它。',path,
         '先把盘符改写成入口，再核对目录层数，最后看文件名和后缀。',

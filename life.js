@@ -359,12 +359,15 @@ function todayPage(){
     shelf.open=!!todayPage.browse;
     el(shelf,'summary','知识地图与生活通识 · 自选');
     link(main,'知识地图 · 社会、工程和 AI →','atlas.html','secondary');
+    link(main,'人生决策练习 · 换个条件再判断 →','experience.html#cases','secondary');
     link(main,'找工作 · 比较两个岗位 →','#career','secondary');
     Explore.home();
     while(shelf.nextElementSibling)shelf.append(shelf.nextElementSibling);
     shelf.ontoggle=()=>{if(shelf.isConnected)todayPage.browse=shelf.open;};
   }else el(main,'p','通识内容尚未加载，请联网刷新后再打开。');
   link(main,'随身书架　→','reader.html','secondary');
+  const due=Object.values(window.ExperienceStore?.read()||{}).filter(x=>!x.archived&&x.due&&x.due<=ExperienceStore.day()).length;
+  if(due)link(main,'有 '+due+' 条经验到了回看日期 →','experience.html#due','link');
   const quick=el(main,'div','','quick');
   icon(btn(quick,'写日记',()=>editor('diary')),'diary');
   icon(btn(quick,'记一笔',()=>editor('expense')),'money');
@@ -416,8 +419,8 @@ function searchAcross(panel,term,year){
     const tags=StudyRoute.sequence(r).slice(0,g.n).map((id,i)=>g.life?StudyRoute.life[i]:DayLessons[id].tag);
     const wrong=[];
     if(!g.life)tags.forEach((t,i)=>{
-      const bank=DayLessons[StudyRoute.sequence(r)[i]];
-      g.picks[i]?.forEach((v,j)=>{if(v>0&&bank.qs[j])wrong.push(bank.qs[j][0],bank.qs[j][4]);});
+      const qs=StudyRoute.tests(r,i);
+      g.picks[i]?.forEach((v,j)=>{if(v>0&&qs[j])wrong.push(qs[j][0],qs[j][4]);});
     });
     const experiments=window.FlightBench?Object.values(g.rig||{}).map(FlightBench.summary):[];
     hits('每日练习',d,tags.join(' · '),[...Object.values(g.notes),...experiments,...wrong].join(' '),'studio.html#growth');
@@ -430,6 +433,9 @@ function searchAcross(panel,term,year){
       hits('知识地图 · '+c.group,r?.date||'',c.title,[c.why,c.group,c.example,c.change,c.task,r?.note].join(' '),'atlas.html#'+c.id);
     }
   }
+  for(const [id,r] of Object.entries(window.ExperienceStore?.read()||{})){
+    hits('个人经验'+(r.archived?' · 已归档':''),r.date,r.title||'未命名经验',ExperienceStore.plain(r),'experience.html#entry-'+id);
+  }
   el(panel,'p','其他相关内容 · '+groups.length+' 条');
   for(const [tag,date,title,text,url] of groups){
     const a=link(panel,'',url,'search-hit');
@@ -439,10 +445,12 @@ function searchAcross(panel,term,year){
 function archivePage(){
   const bar=heading('全部记录','生活月历',()=>location.hash='memories');
   bar.firstChild.style.fontSize='24px';
+  link(main,'个人经验库 · 记录判断与回访 →','experience.html','secondary');
   const search=el(main,'input');search.type='search';search.placeholder='搜索笔记、错题、课程与通识';search.value=filters.term;search.setAttribute('aria-label','搜索记录');
   const controls=el(main,'div','','filter');
   const type=select(controls,[['','所有类型'],...Object.entries(kinds)],filters.type,'记录类型');
-  const y=select(controls,[['','全部年份'],...yearOptions()],filters.year,'年份');
+  const years=new Set([...yearOptions().map(x=>x[0]),...Object.values(window.ExperienceStore?.read()||{}).map(r=>r.date.slice(0,4))]);
+  const y=select(controls,[['','全部年份'],...Array.from(years).sort().reverse().map(y=>[y,y+' 年'])],filters.year,'年份');
   const panel=el(main,'section');
   function show(){
     panel.replaceChildren();
@@ -548,6 +556,7 @@ function mine(){
   for(const [text,url,name] of [['生活账本','#money','money'],['年度回顾','#year','moment'],['学习档案','studio.html#growth','book']])icon(link(shelf,text,url),name);
   link(main,'比较两个工作机会　→','#career','secondary');
   link(main,'通识收藏 · 我的知识笔记','#saved','secondary');
+  link(main,'个人经验库 · 查找与回访 →','experience.html','secondary');
   PocketBackup.panel();
   const box=card('仅生活记录 · '+active().length+' 条','只保存在本机当前浏览器，不会自动同步或加密。清除网站数据、换浏览器或换手机都可能看不到原记录。请定期备份，不要存密码、证件或银行卡号。');
   el(box,'p','备份包含生活记录、打卡和收支，不含回收站、课程进度或学习档案。文件为明文，请单独保管。');
@@ -570,6 +579,7 @@ function mine(){
 }
 function install(){
   el(main,'h1','把飞行笔记放到桌面');
+  el(main,'small','版本 21 · 首次升级请保持联网，确认下方离线状态后再断网。');
   const box=card('安卓手机','用 Chrome 打开此页，点右上角的 ⋮，在菜单中选择“添加到主屏幕”或“安装应用”，再确认安装。若在微信内，请先选择用浏览器打开。');
   if(standalone())el(box,'p','当前正在独立窗口中使用。');
   else if(promptInstall)btn(box,'安装飞行笔记',async()=>{
@@ -587,11 +597,11 @@ function install(){
 async function offlineStatus(node){
   try{
     const names=(await caches.keys()).filter(k=>k.startsWith('learn-'));
-    const keys=['atlas.html','atlas.css','atlas.js','atlas-store.js','world.js','ai.js','engineering.js','life-additions.js','explore.js','lake.svg','life.html','life.css','life.js','reader.html','reader.css','reader.js','guides.js','app-192.png','index.html','daily.js','daily-content.js'];
+    const keys=['experience.html','experience.css','experience.js','experience-store.js','decision-cases.js','evidence-lab.js','evidence-lab.css','atlas-paths.js','atlas.html','atlas.css','atlas.js','atlas-store.js','world.js','ai.js','engineering.js','life-additions.js','explore.js','lake.svg','life.html','life.css','life.js','reader.html','reader.css','reader.js','guides.js','app-192.png','index.html','daily.js','daily-content.js'];
     for(const name of names){
       const cache=await caches.open(name);
       if(navigator.serviceWorker.controller&&(await Promise.all(keys.map(k=>cache.match(k)))).every(Boolean)){
-        node.textContent='生活、书架与每日学习的核心资源已缓存。';return;
+        node.textContent='生活、书架、经验库与每日学习的核心资源已缓存。';return;
       }
     }
     node.textContent='尚未确认离线就绪，请联网稍候再检查。';
